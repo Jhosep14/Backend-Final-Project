@@ -1,0 +1,7 @@
+.settings-section { max-width: 800px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; background: var(--surface); scroll-margin-top: 24px; }
+.settings-avatar { border-radius: 50%; background: #c9b8a8; color: var(--ink); font-size: 1.5rem; font-weight: 650; }
+.settings-section .form-hint { max-width: 50ch; }
+
+@media (max-width: 480px) {
+  .settings-section .button { width: 100%; }
+}

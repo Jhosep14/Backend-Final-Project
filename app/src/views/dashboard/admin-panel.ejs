@@ -1,0 +1,94 @@
+<%- include("../partials/header", { title: "Administration" }) %>
+<%
+  const adminStudents = typeof students !== "undefined" && Array.isArray(students) ? students : [];
+  const adminClasses = typeof classes !== "undefined" && Array.isArray(classes) ? classes : [];
+  const adminBooks = typeof books !== "undefined" && Array.isArray(books) ? books : [];
+  const adminStats = typeof stats !== "undefined" && stats ? stats : {};
+%>
+
+<main class="dashboard-page wrap grid items-start gap-10" data-ui>
+  <nav class="dashboard-nav" aria-label="Administration">
+    <p class="dashboard-nav-heading">Administration</p>
+    <div class="dashboard-nav-links flex flex-wrap gap-2">
+      <a href="/admin" aria-current="page">Overview</a>
+      <a href="#students">Students</a>
+      <a href="#class-list">Classes</a>
+      <a href="#book-list">Books</a>
+      <a href="/settings">Settings</a>
+    </div>
+    <p class="dashboard-nav-note">One place to keep your classroom in order.</p>
+  </nav>
+
+  <div class="min-w-0">
+    <header class="dashboard-heading">
+      <h1 class="page-title">Classroom overview.</h1>
+      <p class="page-description mt-4">Keep track of your students, classes, and learning materials.</p>
+    </header>
+
+    <dl class="admin-summary mt-8 grid gap-4 sm:grid-cols-3">
+      <div><dt>Students</dt><dd><%= adminStats.studentCount ?? (adminStudents.length || '—') %></dd></div>
+      <div><dt>Classes</dt><dd><%= adminStats.classCount ?? (adminClasses.length || '—') %></dd></div>
+      <div><dt>Books</dt><dd><%= adminStats.bookCount ?? (adminBooks.length || '—') %></dd></div>
+    </dl>
+
+    <section id="students" class="dashboard-section mt-10" aria-labelledby="students-heading">
+      <h2 id="students-heading" class="page-section-title">Students</h2>
+      <div class="dashboard-table-scroll mt-5" tabindex="0" role="region" aria-label="Student records">
+        <table class="dashboard-table w-full text-left">
+          <caption class="sr-only">Student names, email addresses, and assigned classes</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Email address</th><th scope="col">Class</th></tr></thead>
+          <tbody>
+            <% if (adminStudents.length) { adminStudents.forEach((student) => { %>
+              <tr>
+                <th scope="row"><%= [student.user_name, student.user_last_name].filter(Boolean).join(' ') || 'Student' %></th>
+                <td><%= student.user_email || '—' %></td>
+                <td><%= student.class_name || student.class_level || 'Not assigned' %></td>
+              </tr>
+            <% }) } else { %>
+              <tr><td colspan="3" class="dashboard-empty">No student records to display.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="class-list" class="dashboard-section mt-10" aria-labelledby="admin-classes-heading">
+      <div class="flex flex-wrap items-center justify-between gap-4"><h2 id="admin-classes-heading" class="page-section-title">Classes</h2><a class="page-text-link" href="/classes">View schedule</a></div>
+      <div class="dashboard-table-scroll mt-5" tabindex="0" role="region" aria-label="Class records">
+        <table class="dashboard-table w-full text-left">
+          <caption class="sr-only">Class names, teachers, and monthly prices</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">Teacher</th><th scope="col">Monthly price</th></tr></thead>
+          <tbody>
+            <% if (adminClasses.length) { adminClasses.forEach((item) => { %>
+              <tr><th scope="row"><%= item.level %></th><td><%= item.teacher %></td><td><%= item.price %></td></tr>
+            <% }) } else { %>
+              <tr><td colspan="3" class="dashboard-empty">No class records to display.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="book-list" class="dashboard-section mt-10" aria-labelledby="admin-books-heading">
+      <div class="flex flex-wrap items-center justify-between gap-4"><h2 id="admin-books-heading" class="page-section-title">Books</h2><a class="page-text-link" href="/book">View library</a></div>
+      <ul class="admin-book-list mt-5">
+        <% if (adminBooks.length) { adminBooks.forEach((book) => { %>
+          <li class="flex flex-wrap items-center justify-between gap-4"><div><span class="admin-book-level"><%= book.level %></span><h3><%= book.title %></h3></div><span class="admin-book-status"><%= book.pdfKey ? 'PDF available' : 'PDF coming soon' %></span></li>
+        <% }) } else { %>
+          <li class="dashboard-empty">No book records to display.</li>
+        <% } %>
+      </ul>
+    </section>
+
+    <aside class="admin-access mt-10" aria-labelledby="access-heading">
+      <h2 id="access-heading" class="page-section-title">Access at a glance</h2>
+      <dl class="mt-5 grid gap-5 sm:grid-cols-3">
+        <div><dt>Students</dt><dd>Read books, posts, and general information.</dd></div>
+        <div><dt>Teachers</dt><dd>Access learning materials and update students’ names.</dd></div>
+        <div><dt>Administrators</dt><dd>Manage all classroom information and features.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

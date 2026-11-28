@@ -1,0 +1,10 @@
+.error-page { grid-template-columns: .8fr 1.2fr; min-height: 74vh; padding-block: 72px; }
+.error-code { margin: 0; color: var(--contrast); font: 400 clamp(8rem, 20vw, 18rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.error-content { max-width: 620px; }
+.error-content .page-title { font-size: clamp(2.75rem, 4.2vw, 4rem); }
+.error-help { max-width: 49ch; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .error-page { grid-template-columns: 1fr; min-height: 70vh; padding-block: 40px 56px; gap: 28px; }
+  .error-code { font-size: clamp(7rem, 23vw, 10rem); }
+}

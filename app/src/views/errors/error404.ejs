@@ -1,0 +1,16 @@
+<%- include("../partials/header", { title: "Page not found" }) %>
+
+<main class="error-page wrap grid items-center gap-10" aria-labelledby="error-heading">
+  <p class="error-code" aria-hidden="true">404</p>
+  <div class="error-content">
+    <h1 id="error-heading" class="page-title">Page not found.</h1>
+    <p class="page-description mt-6">We couldn’t find that page. The address may be incomplete, or the page may have moved.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a class="button button-accent" href="/home">Back to Home</a>
+      <a class="button button-outline" href="/book">Explore the library</a>
+    </div>
+    <p class="error-help mt-8">Looking for your next lesson? <a class="page-text-link" href="/classes">See the class schedule.</a></p>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

@@ -3,15 +3,25 @@ services:
     runtime: node
     name: Backend-Final-Project
     repo: https://github.com/Jhosep14/Backend-Final-Project.git
-    buildCommand: npm install && npm run css:build
-    startCommand: node server.js
+    buildCommand: npm ci --include=dev && npm run css:build
+    startCommand: npm start
+    healthCheckPath: /home
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: 10000
+        value: "10000"
+      - key: PGHOST
+        sync: false
+      - key: PGPORT
+        sync: false
+      - key: PGDATABASE
+        sync: false
+      - key: PGUSER
+        sync: false
+      - key: PGPASSWORD
+        sync: false
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
-

@@ -1,0 +1,19 @@
+.login-page { grid-template-columns: 1fr 1fr; min-height: 76vh; padding-block: 64px; }
+.login-story { padding: clamp(28px, 4vw, 50px); border-radius: 16px; background: #c9b8a8; color: var(--ink); overflow: hidden; }
+.login-story h2 { max-width: 12ch; margin: 0; font: 400 clamp(2.75rem, 4.5vw, 4.5rem)/1.06 Georgia, "Times New Roman", serif; letter-spacing: -.035em; text-wrap: balance; }
+.login-story > p { max-width: 35ch; margin-top: 20px; line-height: 1.65; }
+.login-books { min-height: 240px; margin-top: 36px; }
+.login-books img { width: 40%; max-width: 160px; max-height: 220px; object-fit: contain; }
+.login-books img:first-child { transform: rotate(-7deg) translateY(-12px); }
+.login-books img:last-child { transform: rotate(7deg); }
+.login-form-section { width: 100%; max-width: 430px; margin-inline: auto; }
+.login-form-section .page-title { font-size: clamp(2.75rem, 4vw, 4rem); }
+.login-help, .login-library-link { color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+.login-library-link { text-underline-offset: 5px; }
+.login-library-link:hover { color: var(--text); text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .login-page { grid-template-columns: 1fr; padding-block: 48px; }
+  .login-story { display: none; }
+  .login-form-section { max-width: 480px; }
+}

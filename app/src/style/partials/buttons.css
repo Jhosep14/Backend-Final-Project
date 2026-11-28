@@ -2,3 +2,8 @@
 .button:hover { transform: translateY(-2px); }
 .button-dark { color: white; background: var(--ink); }
 .button-dark:hover { background: #394344; }
+.button-accent { justify-content: center; gap: 12px; background: var(--contrast); color: #171719; }
+.button-accent:hover { background: #ffbd4a; }
+.button-outline { justify-content: center; gap: 12px; border: 1px solid #56565b; color: var(--text); background: transparent; }
+.button-outline:hover { background: var(--raised); }
+.button:disabled { cursor: not-allowed; opacity: .55; transform: none; }

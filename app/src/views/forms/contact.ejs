@@ -1,0 +1,66 @@
+<%- include("../partials/header", { title: "Contact" }) %>
+<%
+  const contactValues = typeof formData !== "undefined" && formData ? formData : {};
+  const contactError = typeof errorMessage === "string" ? errorMessage : "";
+  const contactSuccess = typeof successMessage === "string" ? successMessage : "";
+%>
+
+<main class="contact-page wrap grid items-start gap-12">
+  <section class="contact-intro" aria-labelledby="contact-heading">
+    <h1 id="contact-heading" class="page-title">Let’s talk.</h1>
+    <p class="page-description mt-6">A question about your class, your books, or your account? Tell us what you need a hand with.</p>
+
+  </section>
+
+  <section class="contact-form-panel" aria-labelledby="message-heading">
+    <h2 id="message-heading" class="page-section-title">Send a message.</h2>
+    <p class="form-hint mt-3">If your question is about a class, include its name in your message.</p>
+    <% if (contactError) { %><p class="form-feedback mt-6" role="alert"><%= contactError %></p><% } %>
+    <% if (contactSuccess) { %><p class="form-feedback form-feedback-success mt-6" role="status"><%= contactSuccess %></p><% } %>
+
+    <form class="mt-8 grid gap-6" action="/contact" method="post">
+      <% if (typeof csrfToken === "string" && csrfToken) { %><input type="hidden" name="_csrf" value="<%= csrfToken %>"><% } %>
+      <div class="form-field">
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" name="name" autocomplete="name" maxlength="120" value="<%= contactValues.name || '' %>" required>
+      </div>
+      <div class="form-field">
+        <label for="contact-email">Email address</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="<%= contactValues.email || '' %>" required>
+      </div>
+      <div class="form-field">
+        <label for="contact-topic">What is your question about?</label>
+        <select id="contact-topic" name="topic" required>
+          <option value="" <%= !contactValues.topic ? 'selected' : '' %> disabled>Choose a topic</option>
+          <option value="classes" <%= contactValues.topic === 'classes' ? 'selected' : '' %>>Classes and schedules</option>
+          <option value="books" <%= contactValues.topic === 'books' ? 'selected' : '' %>>Books and resources</option>
+          <option value="account" <%= contactValues.topic === 'account' ? 'selected' : '' %>>Account access</option>
+          <option value="general" <%= contactValues.topic === 'general' ? 'selected' : '' %>>Something else</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="contact-message">Your message</label>
+        <textarea id="contact-message" name="message" rows="6" maxlength="3000" required><%= contactValues.message || '' %></textarea>
+      </div>
+      <button class="button button-accent justify-self-start" type="submit">Send message</button>
+    </form>
+  </section>
+
+  <aside class="contact-help" aria-labelledby="contact-help-heading">
+    <h2 id="contact-help-heading" class="page-section-title">A quick place to start.</h2>
+    <details class="mt-6">
+      <summary>Where can I find my schedule?</summary>
+      <p>Open the <a class="page-text-link" href="/classes">Classes page</a> to see your teacher, meeting times, and course dates.</p>
+    </details>
+    <details>
+      <summary>Where are the course books?</summary>
+      <p>Visit the <a class="page-text-link" href="/book">library</a> and search by title or level.</p>
+    </details>
+    <details>
+      <summary>What if I can’t sign in?</summary>
+      <p>Choose “Account access” in the form and describe what happens when you try to sign in.</p>
+    </details>
+  </aside>
+</main>
+
+<%- include("../partials/footer") %>

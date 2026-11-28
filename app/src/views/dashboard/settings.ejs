@@ -1,0 +1,73 @@
+<%- include("../partials/header", { title: "Account settings" }) %>
+<%
+  const account = typeof user !== "undefined" && user ? user : {};
+  const settingsError = typeof errorMessage === "string" ? errorMessage : "";
+  const settingsSuccess = typeof successMessage === "string" ? successMessage : "";
+  const accountPhoto = typeof profilePhotoUrl === "string" ? profilePhotoUrl : "";
+  const accountInitials = [account.user_name, account.user_last_name].filter(Boolean).map((name) => String(name).slice(0, 1)).join('').toUpperCase() || 'EL';
+%>
+
+<main class="dashboard-page settings-page wrap grid items-start gap-10" data-ui>
+  <nav class="dashboard-nav" aria-label="Account settings">
+    <p class="dashboard-nav-heading">Your account</p>
+    <div class="dashboard-nav-links flex flex-wrap gap-2">
+      <a href="#profile-details">Profile details</a>
+      <a href="#profile-photo">Profile photo</a>
+      <a href="#password">Password</a>
+    </div>
+    <p class="dashboard-nav-note">Keep your information up to date.</p>
+  </nav>
+
+  <div class="min-w-0">
+    <header class="dashboard-heading"><h1 class="page-title">Your settings.</h1><p class="page-description mt-4">Make this space yours.</p></header>
+    <% if (settingsError) { %><p class="form-feedback mt-6" role="alert"><%= settingsError %></p><% } %>
+    <% if (settingsSuccess) { %><p class="form-feedback form-feedback-success mt-6" role="status"><%= settingsSuccess %></p><% } %>
+
+    <section id="profile-details" class="settings-section mt-10" aria-labelledby="profile-heading">
+      <h2 id="profile-heading" class="page-section-title">Profile details</h2>
+      <p class="form-hint mt-3">The name and email address associated with your account.</p>
+      <form class="mt-6 grid gap-6" action="/settings/profile" method="post">
+        <% if (typeof csrfToken === "string" && csrfToken) { %><input type="hidden" name="_csrf" value="<%= csrfToken %>"><% } %>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="form-field"><label for="settings-first-name">First name</label><input id="settings-first-name" name="firstName" autocomplete="given-name" maxlength="80" value="<%= account.user_name || '' %>" required></div>
+          <div class="form-field"><label for="settings-last-name">Last name</label><input id="settings-last-name" name="lastName" autocomplete="family-name" maxlength="80" value="<%= account.user_last_name || '' %>" required></div>
+        </div>
+        <div class="form-field"><label for="settings-email">Email address</label><input id="settings-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="<%= account.user_email || '' %>" required></div>
+        <button class="button button-accent justify-self-start" type="submit">Save profile</button>
+      </form>
+    </section>
+
+    <section id="profile-photo" class="settings-section mt-8" aria-labelledby="photo-heading">
+      <h2 id="photo-heading" class="page-section-title">Profile photo</h2>
+      <div class="mt-6 flex flex-wrap items-center gap-6">
+        <% if (accountPhoto) { %>
+          <img class="settings-avatar size-20 shrink-0 object-cover" src="<%= accountPhoto %>" alt="Your current profile photo" width="80" height="80">
+        <% } else { %>
+          <span class="settings-avatar flex size-20 shrink-0 items-center justify-center" aria-label="Your profile initials"><%= accountInitials %></span>
+        <% } %>
+        <p class="form-hint">Choose a photo that helps your teacher and classmates recognize you.</p>
+      </div>
+      <form class="mt-6 grid gap-6" action="/settings/photo" method="post" enctype="multipart/form-data">
+        <% if (typeof csrfToken === "string" && csrfToken) { %><input type="hidden" name="_csrf" value="<%= csrfToken %>"><% } %>
+        <div class="form-field"><label for="settings-photo">Choose a new photo</label><input id="settings-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint" required><p id="photo-hint" class="form-hint">JPG, PNG, or WebP. Up to 5 MB.</p></div>
+        <button class="button button-accent justify-self-start" type="submit">Update photo</button>
+      </form>
+    </section>
+
+    <section id="password" class="settings-section mt-8" aria-labelledby="password-heading">
+      <h2 id="password-heading" class="page-section-title">Change password</h2>
+      <p class="form-hint mt-3">Enter your current password to choose a new one.</p>
+      <form class="mt-6 grid gap-6" action="/settings/password" method="post">
+        <% if (typeof csrfToken === "string" && csrfToken) { %><input type="hidden" name="_csrf" value="<%= csrfToken %>"><% } %>
+        <div class="form-field"><label for="settings-current-password">Current password</label><input id="settings-current-password" name="currentPassword" type="password" autocomplete="current-password" required></div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="form-field"><label for="settings-new-password">New password</label><input id="settings-new-password" name="newPassword" type="password" autocomplete="new-password" required></div>
+          <div class="form-field"><label for="settings-confirm-password">Confirm new password</label><input id="settings-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required></div>
+        </div>
+        <button class="button button-accent justify-self-start" type="submit">Update password</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>
