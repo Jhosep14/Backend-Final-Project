@@ -1,22 +1,15 @@
-<%- include("../partials/header", { title: "Sign in" }) %>
 <%
   const loginValues = typeof formData !== "undefined" && formData ? formData : {};
   const loginError = typeof errorMessage === "string" ? errorMessage : "";
 %>
 
-<main class="login-page wrap grid items-center gap-12">
-  <section class="login-story" aria-labelledby="login-story-heading">
-    <h2 id="login-story-heading">Your next lesson is waiting.</h2>
-    <p>Your class, your course books, and a little more English every day.</p>
-    <div class="login-books flex items-end justify-center gap-6" aria-hidden="true">
-      <img src="/images/covers/gateway-a1.jpg" alt="" width="300" height="400">
-      <img src="/images/covers/voices-a2.jpg" alt="" width="300" height="400">
-    </div>
-  </section>
-
+<dialog id="login-dialog" class="login-dialog" aria-labelledby="login-heading" aria-describedby="login-description" data-login-error="<%= Boolean(loginError) %>">
+  <button class="login-dialog-close flex items-center justify-center" type="button" data-login-close aria-label="Close sign in">
+    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+  </button>
   <section class="login-form-section" aria-labelledby="login-heading">
-    <h1 id="login-heading" class="page-title">Welcome back.</h1>
-    <p class="page-description mt-4">Sign in to your English Land account.</p>
+    <h2 id="login-heading" class="page-title">Welcome back.</h2>
+    <p id="login-description" class="page-description mt-4">Sign in to your English Land account.</p>
 
     <% if (loginError) { %>
       <p class="form-feedback mt-6" role="alert"><%= loginError %></p>
@@ -28,7 +21,7 @@
       <% } %>
       <div class="form-field">
         <label for="login-email">Email address</label>
-        <input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= loginValues.email || '' %>" required>
+        <input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= loginValues.email || '' %>" autofocus required>
       </div>
       <div class="form-field">
         <label for="login-password">Password</label>
@@ -40,6 +33,4 @@
     <p class="login-help mt-6">Need help with your account? <a class="page-text-link" href="/contact">Contact us</a></p>
     <a class="login-library-link mt-8 inline-block" href="/book">Explore the library</a>
   </section>
-</main>
-
-<%- include("../partials/footer") %>
+</dialog>
