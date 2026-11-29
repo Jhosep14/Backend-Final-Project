@@ -18,6 +18,8 @@
     --text-base--line-height: calc(1.5 / 1);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
     --font-weight-semibold: 600;
@@ -251,6 +253,12 @@
   .min-h-\[70vh\] {
     min-height: 70vh;
   }
+  .w-32 {
+    width: calc(var(--spacing) * 32);
+  }
+  .w-36 {
+    width: calc(var(--spacing) * 36);
+  }
   .w-full {
     width: 100%;
   }
@@ -271,6 +279,9 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -347,6 +358,9 @@
   .p-6 {
     padding: calc(var(--spacing) * 6);
   }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
@@ -362,8 +376,15 @@
   .pb-25 {
     padding-bottom: calc(var(--spacing) * 25);
   }
+  .text-center {
+    text-align: center;
+  }
   .text-left {
     text-align: left;
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
   }
   .text-base {
     font-size: var(--text-base);
@@ -380,6 +401,10 @@
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
@@ -402,11 +427,27 @@
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
   @media (width >= 40rem) {
+    .sm\:w-36 {
+      width: calc(var(--spacing) * 36);
+    }
+    .sm\:w-44 {
+      width: calc(var(--spacing) * 44);
+    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+    .sm\:gap-5 {
+      gap: calc(var(--spacing) * 5);
+    }
+    .sm\:text-5xl {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
     }
   }
 }
@@ -453,27 +494,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   margin-inline: auto;
 }
 body > header {
-  min-height: 72px;
+  min-height: 80px;
   padding: 0 max(40px, calc((100vw - 1280px) / 2));
   gap: 30px;
   background: #09090b;
 }
-.brand, .footer-brand {
-  font-size: 1.22rem;
-  font-weight: 800;
-  letter-spacing: -.04em;
-}
-.brand::before {
-  content: "E";
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-right: 12px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #161616;
-  font-weight: 900;
+.brand-logo {
+  height: auto;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: #f9f2e6;
 }
 body > header nav {
   gap: 35px;
@@ -911,9 +941,6 @@ body > header nav a:last-child {
   border-top: 1px solid #303033;
   padding: 30px 0;
 }
-.footer-brand span {
-  color: var(--accent);
-}
 .footer-inner > a:last-child {
   font-size: .85rem;
   color: #ffbf42;
@@ -935,6 +962,10 @@ body > header nav a:last-child {
   }
   body > header {
     padding: 0 20px;
+    column-gap: 20px;
+  }
+  body > header nav {
+    gap: clamp(15px, 3vw, 35px);
   }
   .hero-inner {
     min-height: 500px;
@@ -966,21 +997,13 @@ body > header nav a:last-child {
     padding-bottom: 12px;
   }
   body > header nav {
-    gap: 15px;
+    gap: clamp(10px, 3.6vw, 15px);
   }
   body > header nav a {
     font-size: .78rem;
   }
   body > header nav a:last-child {
     padding: 7px 10px;
-  }
-  .brand {
-    font-size: 1rem;
-  }
-  .brand::before {
-    width: 31px;
-    height: 31px;
-    margin-right: 7px;
   }
   .hero-inner {
     grid-template-columns: 1fr;
@@ -1084,15 +1107,6 @@ body > header nav a:last-child {
   align-items: center;
   justify-content: center;
   background-color: #5caebc;
-}
-.classes-banner-content {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 5);
-  font-size: var(--text-5xl);
-  line-height: var(--tw-leading, var(--text-5xl--line-height));
-  --tw-font-weight: var(--font-weight-bold);
-  font-weight: var(--font-weight-bold);
 }
 .classes-filter, .class-card {
   background: var(--surface);

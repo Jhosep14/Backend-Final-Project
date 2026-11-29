@@ -2,11 +2,6 @@
   @apply w-full h-80 bg-[#5caebc] flex justify-center items-center;
 }
 
-.classes-banner-content {
-  @apply text-5xl font-bold flex items-center gap-5;
-}
-
-
 .classes-filter,
 .class-card {
   background: var(--surface);
