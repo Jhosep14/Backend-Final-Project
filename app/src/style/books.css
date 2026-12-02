@@ -1,38 +1,117 @@
-.library-intro { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding: 38px; background: #1b1b1d; border-radius: 16px; }
-.library-intro h1 { margin: 0; font-size: clamp(2.5rem, 4.2vw, 4rem); letter-spacing: -.05em; line-height: 1; }
-.library-intro h1 span { color: var(--accent); }
-.library-intro > div > p:last-child { color: #c1bfc1; margin: 16px 0 0; }
-.search-form { width: min(100%, 300px); border: 1px solid #4a4a4e; border-radius: 10px; background: #252528; }
-.search-form input { width: 100%; min-width: 0; padding: 14px; color: white; background: transparent; border: 0; outline: 0; }
-.search-form input::placeholder { color: #b6b5b8; }
-.search-form:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
-.search-form button { padding: 0 14px; color: white; background: transparent; border: 0; cursor: pointer; }
-.library-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
-.filters { background: var(--surface); border: 1px solid #29292c; border-radius: 14px; padding: 23px; }
-.filter-heading { color: #c6c3c5; margin: 0 0 18px; }
-.filter-list { display: grid; gap: 7px; }
-.filter-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 8px; color: black; font-size: .88rem; font-weight: 700; background-color: white; }
-.filter-link:hover { background: var(--contrast); } 
-.filter-link.is-active { color: #17130c; background: var(--accent); }
-.filter-count { display: grid; place-items: center; min-width: 25px; height: 23px; border-radius: 99px; background: #353538; color: #f7f5f0; font-size: .72rem; }
-.is-active .filter-count { background: #d78600; color: #1a1300; }
-.filter-note { border-top: 1px solid #38383b; margin-top: 28px; padding-top: 21px; }
-.filter-note strong { color: #ffc047; font-size: .88rem; }
-.filter-note p { color: #c2bfc1; font-size: .84rem; line-height: 1.5; margin: 8px 0 0; }
-.catalogue-heading { min-height: 30px; margin: 0 0 18px; align-items: center; }
-.catalogue-heading h2 { margin: 0; font-size: 1.05rem; }
-.catalogue-heading p { margin: 0; color: #c0bec0; font-size: .84rem; }
-.book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.book-card { background: var(--surface); border: 1px solid #2b2b2f; border-radius: 14px; padding: 14px; }
-.book-image { height: 220px; padding: 14px; border-radius: 9px; background: var(--raised); }
-.book-image img { box-shadow: 0 5px 20px #0006; }
-.book-series, .book-level { position: absolute; top: 12px; z-index: 1; border-radius: 4px; padding: 5px 7px; font-size: .75rem; font-weight: 800; }
-.book-series { left: 12px; background: #e7a015; color: #211700; }
-.book-level { right: 12px; background: #080809; color: white; }
-.book-card-body { padding: 15px 3px 2px; }
-.book-type { color: #b9b6b8; margin: 0 0 5px; font-size: .75rem; }
-.book-card h3 { min-height: 46px; margin: 0; font-size: .98rem; line-height: 1.4; }
-.book-availability { padding: 10px; margin: 14px 0 0; background: #2b2519; border-radius: 8px; color: #efd192; text-align: center; font-size: .8rem; font-weight: 700; }
-.empty-state { background: var(--surface); border-radius: 14px; padding: 40px; }
-.empty-state h3 { margin: 0; }
-.empty-state p { color: var(--muted); margin: 12px 0 20px; }
+.library-intro {
+  @apply flex items-end justify-between gap-7.5 p-9.5 bg-[#1b1b1d] rounded-2xl;
+}
+.library-intro h1 {
+  @apply m-0 text-[clamp(2.5rem,_4.2vw,_4rem)] tracking-[-.05em] leading-[1];
+}
+.library-intro h1 span {
+  @apply text-accent;
+}
+.library-intro > div > p:last-child {
+  @apply text-[#c1bfc1] mt-4 mx-0 mb-0;
+}
+.search-form {
+  @apply w-[min(100%,_300px)] border border-[#4a4a4e] rounded-[10px] bg-[#252528];
+}
+.search-form input {
+  @apply w-full min-w-0 p-3.5 text-white bg-transparent border-0 outline-0;
+}
+.search-form input::placeholder {
+  @apply text-[#b6b5b8];
+}
+.search-form:focus-within {
+  @apply outline-3 outline-accent outline-offset-1;
+}
+.search-form button {
+  @apply py-0 px-3.5 text-white bg-transparent border-0 cursor-pointer;
+}
+.library-layout {
+  @apply grid-cols-[250px_minmax(0,_1fr)] gap-7;
+}
+.filters {
+  @apply bg-surface border border-[#29292c] rounded-[14px] p-[23px];
+}
+.filter-heading {
+  @apply text-[#c6c3c5] mt-0 mx-0 mb-4.5;
+}
+.filter-list {
+  @apply grid gap-[7px];
+}
+.filter-link {
+  @apply flex justify-between items-center gap-2.5 py-[11px] px-[13px] rounded-lg text-black
+    text-[.88rem] font-bold bg-white;
+}
+.filter-link:hover {
+  @apply bg-contrast;
+}
+.filter-link.is-active {
+  @apply text-[#17130c] bg-accent;
+}
+.filter-count {
+  @apply grid place-items-center min-w-[25px] h-[23px] rounded-[99px] bg-[#353538] text-[#f7f5f0]
+    text-[.72rem];
+}
+.is-active .filter-count {
+  @apply bg-[#d78600] text-[#1a1300];
+}
+.filter-note {
+  @apply border-t border-[#38383b] mt-7 pt-[21px];
+}
+.filter-note strong {
+  @apply text-[#ffc047] text-[.88rem];
+}
+.filter-note p {
+  @apply text-[#c2bfc1] text-[.84rem] leading-[1.5] mt-2 mx-0 mb-0;
+}
+.catalogue-heading {
+  @apply min-h-7.5 mt-0 mx-0 mb-4.5 items-center;
+}
+.catalogue-heading h2 {
+  @apply m-0 text-[1.05rem];
+}
+.catalogue-heading p {
+  @apply m-0 text-[#c0bec0] text-[.84rem];
+}
+.book-grid {
+  @apply grid-cols-3 gap-4.5;
+}
+.book-card {
+  @apply bg-surface border border-[#2b2b2f] rounded-[14px] p-3.5;
+}
+.book-image {
+  @apply h-55 p-3.5 rounded-[9px] bg-raised;
+}
+.book-image img {
+  @apply shadow-[0_5px_20px_#0006];
+}
+.book-series, .book-level {
+  @apply absolute top-3 z-1 rounded-sm py-[5px] px-[7px] text-[.75rem] font-extrabold;
+}
+.book-series {
+  @apply left-3 bg-[#e7a015] text-[#211700];
+}
+.book-level {
+  @apply right-3 bg-[#080809] text-white;
+}
+.book-card-body {
+  @apply pt-[15px] px-[3px] pb-0.5;
+}
+.book-type {
+  @apply text-[#b9b6b8] mt-0 mx-0 mb-[5px] text-[.75rem];
+}
+.book-card h3 {
+  @apply min-h-11.5 m-0 text-[.98rem] leading-[1.4];
+}
+.book-availability {
+  @apply p-2.5 mt-3.5 mx-0 mb-0 bg-[#2b2519] rounded-lg text-[#efd192] text-center text-[.8rem]
+    font-bold;
+}
+.empty-state {
+  @apply bg-surface rounded-[14px] p-10;
+}
+.empty-state h3 {
+  @apply m-0;
+}
+.empty-state p {
+  @apply text-muted mt-3 mx-0 mb-5;
+}

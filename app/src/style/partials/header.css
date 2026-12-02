@@ -1,15 +1,77 @@
 body > header {
-  min-height: 80px; padding: 0 max(40px, calc((100vw - 1280px) / 2));
-  gap: 30px;
-  background: #09090b;
+  @apply min-h-20 gap-7.5 px-[max(40px,calc((100vw_-_1280px)/2))] bg-[#09090b];
 }
+
 .brand-logo {
-  height: auto;
-  padding: 2px 5px;
-  border-radius: 8px;
-  background: #f9f2e6;
+  @apply h-auto px-[5px] py-0.5 rounded-lg bg-[#f9f2e6];
 }
-body > header nav { gap: 35px; }
-body > header nav a { font-size: .9rem; font-weight: 650; color: #e2e0df; transition: color .2s; }
-body > header nav a:hover { color: var(--accent); }
-body > header nav a:last-child { border: 1px solid #444448; border-radius: 99px; padding: 10px 18px; }
+
+body > header nav {
+  @apply gap-[35px];
+}
+
+body > header nav > a {
+  @apply text-[.9rem] font-[650] text-[#e2e0df] [transition:color_.2s];
+}
+
+body > header nav > a:hover {
+  @apply text-accent;
+}
+
+.account-trigger {
+  @apply inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full
+    border border-[#444448] bg-transparent text-lg;
+}
+
+.account-trigger:hover,
+.account-trigger:has(+ .account-popover:popover-open) {
+  @apply border-[#6a6a70] bg-raised;
+}
+
+.account-popover {
+  /* Popovers start with inset: 0. Reset it so the trigger can set the position. */
+  @apply fixed inset-auto m-0 w-48 max-w-[calc(100vw_-_1.5rem)] max-h-[calc(100dvh_-_1.5rem)]
+    overflow-auto overscroll-contain rounded-xl border border-[#444448] bg-surface p-1.5 text-text
+    shadow-[0_14px_36px_#0007];
+}
+
+.account-popover:popover-open {
+  @apply grid gap-0.5;
+}
+
+.account-popover :is(a, button) {
+  @apply flex min-h-11 w-full cursor-pointer items-center rounded-lg border-0 bg-transparent
+    px-3 py-2 text-left text-[.9rem] font-semibold text-text;
+}
+
+.account-popover :is(a, button):hover {
+  @apply bg-raised;
+}
+
+.account-popover :is(a, button):focus-visible {
+  @apply bg-raised outline-2 outline-contrast -outline-offset-2;
+}
+
+.account-popover form {
+  @apply mt-1 border-t border-[#343438] pt-1;
+}
+
+@supports (position-area: bottom span-left) {
+  .account-popover {
+    /* popovertarget gives the menu an implicit anchor. */
+    @apply mt-2 max-h-[calc(100%_-_1rem)] self-start justify-self-end [position-area:bottom_span-left]
+      [position-try-fallbacks:flip-block,flip-inline];
+  }
+}
+
+@supports not (position-area: bottom span-left) {
+  .account-popover {
+    @apply top-20 right-5;
+  }
+
+  @media (max-width: 480px) {
+    .account-popover {
+      @apply top-34;
+    }
+  }
+}

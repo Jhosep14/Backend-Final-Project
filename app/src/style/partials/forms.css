@@ -1,31 +1,51 @@
-.form-field { min-width: 0; }
-.form-field label { display: block; margin-bottom: 10px; font-size: .9375rem; font-weight: 650; }
+.form-field {
+  @apply min-w-0;
+}
+.form-field label {
+  @apply block mb-2.5 text-[.9375rem] font-[650];
+}
 
 .form-field input,
 .form-field select,
 .form-field textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  border: 1px solid #56565b;
-  border-radius: 8px;
-  padding: 12px 14px;
-  background: var(--page);
-  color: var(--text);
-  font: inherit;
-  line-height: 1.5;
-  caret-color: var(--contrast);
+  @apply [font:inherit];
+  @apply w-full min-w-0 min-h-12.5 border border-[#56565b] rounded-lg py-3 px-3.5 bg-page text-text
+    leading-[1.5] caret-contrast;
 }
 
-.form-field textarea { display: block; min-height: 150px; resize: vertical; }
-.form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); opacity: 1; }
-.form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible { outline: 3px solid var(--contrast); outline-offset: 3px; }
-.form-field input[aria-invalid="true"], .form-field input:user-invalid, .form-field select:user-invalid, .form-field textarea:user-invalid { border-color: #edaa9e; }
-.form-field input:disabled, .form-field select:disabled, .form-field textarea:disabled { opacity: .6; cursor: not-allowed; }
-.form-field input[type="file"] { padding: 10px; font-size: .875rem; }
-.form-field input[type="file"]::file-selector-button { border: 0; border-radius: 5px; padding: 8px 12px; margin-right: 12px; background: var(--raised); color: var(--text); font: inherit; cursor: pointer; }
-.form-field input[type="file"]::file-selector-button:hover { background: #39393e; }
-.form-hint { max-width: 60ch; color: var(--muted); font-size: .875rem; line-height: 1.65; }
-.form-field .form-hint { margin-top: 10px; }
-.form-feedback { padding: 16px 18px; border-radius: 8px; background: #382323; color: #ffc5b9; font-size: .9375rem; line-height: 1.6; overflow-wrap: anywhere; }
-.form-feedback-success { background: #223126; color: #d3e8d7; }
+.form-field textarea {
+  @apply block min-h-37.5 resize-y;
+}
+.form-field input::placeholder, .form-field textarea::placeholder {
+  @apply text-muted opacity-100;
+}
+.form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible {
+  @apply outline-3 outline-contrast outline-offset-[3px];
+}
+.form-field input[aria-invalid="true"], .form-field input:user-invalid, .form-field select:user-invalid, .form-field textarea:user-invalid {
+  @apply border-[#edaa9e];
+}
+.form-field input:disabled, .form-field select:disabled, .form-field textarea:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+.form-field input[type="file"] {
+  @apply p-2.5 text-[.875rem];
+}
+.form-field input[type="file"]::file-selector-button {
+  @apply border-0 rounded-[5px] py-2 px-3 mr-3 bg-raised text-text [font:inherit] cursor-pointer;
+}
+.form-field input[type="file"]::file-selector-button:hover {
+  @apply bg-[#39393e];
+}
+.form-hint {
+  @apply max-w-[60ch] text-muted text-[.875rem] leading-[1.65];
+}
+.form-field .form-hint {
+  @apply mt-2.5;
+}
+.form-feedback {
+  @apply py-4 px-4.5 rounded-lg bg-[#382323] text-[#ffc5b9] text-[.9375rem] leading-[1.6] wrap-anywhere;
+}
+.form-feedback-success {
+  @apply bg-[#223126] text-[#d3e8d7];
+}

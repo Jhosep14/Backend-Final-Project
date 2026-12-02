@@ -12,15 +12,37 @@
 <body>
   <header class="flex items-center justify-between">
     <a class="shrink-0" href="/home" aria-label="ENG4US home">
-      <img class="brand-logo w-32 sm:w-36" src="/images/eng4us-logo.png" width="1858" height="846" alt="ENG4US — Learn English">
+      <img class="brand-logo w-32 sm:w-36" src="/images/eng4us-logo.png" width="1858" height="846"
+        alt="ENG4US — Learn English">
     </a>
     <nav class="flex items-center">
       <a href="/home">Home</a>
       <a href="/about">About Us</a>
       <a href="/classes">Classes</a>
       <a href="/book">Books</a>
-      <button class="login-trigger" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog">
-        Login
-      </button>
+
+      <% if (isAuthenticated) { %>
+        <button class="account-trigger" popovertarget="login-menu" type="button" aria-label="Account menu">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+            stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="6" r="4" />
+            <path
+              d="M19.9975 18C20 17.8358 20 17.669 20 17.5C20 15.0147 16.4183 13 12 13C7.58172 13 4 15.0147 4 17.5C4 19.9853 4 22 12 22C14.231 22 15.8398 21.8433 17 21.5634" />
+          </svg>
+        </button>
+        <div id="login-menu" class="account-popover" popover="auto">
+          <a href="/dashboard/admin-panel">Dashboard</a>
+          <a href="/dashboard/settings">Settings</a>
+          <form action="/login/logout" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit">Logout</button>
+          </form>
+        </div>
+        <% } else { %>
+          <button class="login-trigger" type="button" data-login-open aria-haspopup="dialog"
+            aria-controls="login-dialog">
+            Login
+          </button>
+          <% } %>
     </nav>
   </header>

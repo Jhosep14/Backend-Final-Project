@@ -1,8 +1,25 @@
-.hero { background: #c9b8a8; color: var(--ink); overflow: hidden; }
-.hero-inner { width: min(100% - 80px, 1280px); min-height: 610px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
-.hero-copy { padding: 70px 0; position: relative; z-index: 1; }
-.hero-label, .section-label, .filter-heading { font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
-.hero-label { margin: 0 0 26px; }
-.hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(4.1rem, 6.6vw, 6.9rem); line-height: .98; letter-spacing: -.045em; margin: 0; font-weight: 500; }
-.hero h1 em { font-weight: 400; }
-.hero-description { max-width: 360px; margin: 28px 0 32px; font-size: 1.1rem; line-height: 1.6; }
+.hero {
+  @apply bg-[#c9b8a8] text-ink overflow-hidden;
+}
+.hero-inner {
+  @apply w-[min(100%_-_80px,_1280px)] min-h-152.5 m-auto grid grid-cols-[1fr_1fr] items-center gap-12.5;
+}
+.hero-copy {
+  @apply py-17.5 px-0 relative z-1;
+}
+.hero-label, .section-label, .filter-heading {
+  @apply text-[.72rem] font-extrabold tracking-[.13em];
+}
+.hero-label {
+  @apply mt-0 mx-0 mb-6.5;
+}
+.hero h1 {
+  @apply font-display text-[clamp(4.1rem,_6.6vw,_6.9rem)] leading-[.98] tracking-[-.045em] m-0
+    font-medium;
+}
+.hero h1 em {
+  @apply font-normal;
+}
+.hero-description {
+  @apply max-w-90 mt-7 mx-0 mb-8 text-[1.1rem] leading-[1.6];
+}

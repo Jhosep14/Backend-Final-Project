@@ -1,45 +1,120 @@
 @media (max-width: 850px) {
-  .wrap, .hero-inner { width: min(100% - 40px, 1280px); }
-  body > header { padding: 0 20px; column-gap: 20px; }
-  body > header nav { gap: clamp(15px, 3vw, 35px); }
-  .hero-inner { min-height: 500px; gap: 20px; }
-  .hero-art { min-height: 400px; }
-  .hero-cover { height: 260px; }
-  .home-books { grid-template-columns: repeat(2, 1fr); }
-  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .library-layout { grid-template-columns: 205px minmax(0, 1fr); gap: 18px; }
+  .wrap, .hero-inner {
+    @apply w-[min(100%_-_40px,_1280px)];
+  }
+  body > header {
+    @apply py-0 px-5 gap-x-5;
+  }
+  body > header nav {
+    @apply gap-[clamp(15px,_3vw,_35px)];
+  }
+  .hero-inner {
+    @apply min-h-125 gap-5;
+  }
+  .hero-art {
+    @apply min-h-100;
+  }
+  .hero-cover {
+    @apply h-65;
+  }
+  .home-books {
+    @apply grid-cols-[repeat(2,_1fr)];
+  }
+  .book-grid {
+    @apply grid-cols-2;
+  }
+  .library-layout {
+    @apply grid-cols-[205px_minmax(0,_1fr)] gap-4.5;
+  }
 }
 @media (max-width: 560px) {
-  body > header { min-height: 68px; gap: 12px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
-  body > header nav { gap: clamp(10px, 3.6vw, 15px); }
-  body > header nav a { font-size: .78rem; }
-  body > header nav a:last-child { padding: 7px 10px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 0; }
-  .hero-copy { padding: 62px 0 10px; }
-  .hero h1 { font-size: clamp(3.8rem, 15vw, 5rem); }
-  .hero-art { min-height: 320px; }
-  .hero-orbit { width: 280px; }
-  .hero-cover { height: 210px; }
-  .hero-note { bottom: 35px; right: 5px; }
-  .home-library { padding-top: 65px; padding-bottom: 70px; }
-  .section-heading { align-items: start; flex-direction: column; }
-  .home-books { gap: 12px; margin-top: 28px; }
-  .home-book-cover { height: 220px; padding: 16px; }
-  .library-intro { align-items: start; flex-direction: column; padding: 27px 22px; }
-  .search-form { width: 100%; max-width: none; }
-  .library-layout { grid-template-columns: 1fr; }
-  .filters { padding: 18px; }
-  .filter-list { display: flex; flex-wrap: wrap; }
-  .filter-link { gap: 8px; }
-  .filter-note { display: none; }
-  .book-grid { gap: 12px; }
-  .book-card { padding: 9px; }
-  .book-image { height: 180px; padding: 12px; }
-  .book-series, .book-level { font-size: .7rem; padding: 4px; }
-  .book-card h3 { font-size: .86rem; }
-  .book-availability { font-size: .72rem; }
-  .footer-inner { align-items: flex-start; flex-direction: column; }
+  body > header {
+    @apply min-h-17 gap-3 flex-wrap pt-3 pb-3;
+  }
+  body > header nav {
+    @apply gap-[clamp(10px,_3.6vw,_15px)];
+  }
+  body > header nav > a {
+    @apply text-[.78rem];
+  }
+  .hero-inner {
+    @apply grid-cols-[1fr] gap-0;
+  }
+  .hero-copy {
+    @apply pt-15.5 px-0 pb-2.5;
+  }
+  .hero h1 {
+    @apply text-[clamp(3.8rem,_15vw,_5rem)];
+  }
+  .hero-art {
+    @apply min-h-80;
+  }
+  .hero-orbit {
+    @apply w-70;
+  }
+  .hero-cover {
+    @apply h-52.5;
+  }
+  .hero-note {
+    @apply bottom-[35px] right-[5px];
+  }
+  .home-library {
+    @apply pt-[65px] pb-17.5;
+  }
+  .section-heading {
+    @apply items-start flex-col;
+  }
+  .home-books {
+    @apply gap-3 mt-7;
+  }
+  .home-book-cover {
+    @apply h-55 p-4;
+  }
+  .library-intro {
+    @apply items-start flex-col py-[27px] px-5.5;
+  }
+  .search-form {
+    @apply w-full max-w-none;
+  }
+  .library-layout {
+    @apply grid-cols-[1fr];
+  }
+  .filters {
+    @apply p-4.5;
+  }
+  .filter-list {
+    @apply flex flex-wrap;
+  }
+  .filter-link {
+    @apply gap-2;
+  }
+  .filter-note {
+    @apply hidden;
+  }
+  .book-grid {
+    @apply gap-3;
+  }
+  .book-card {
+    @apply p-[9px];
+  }
+  .book-image {
+    @apply h-45 p-3;
+  }
+  .book-series, .book-level {
+    @apply text-[.7rem] p-1;
+  }
+  .book-card h3 {
+    @apply text-[.86rem];
+  }
+  .book-availability {
+    @apply text-[.72rem];
+  }
+  .footer-inner {
+    @apply items-start flex-col;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    @apply scroll-auto! [transition-duration:.01ms]!;
+  }
 }

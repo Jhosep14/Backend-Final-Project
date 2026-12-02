@@ -9,6 +9,7 @@ import { randomBytes } from "node:crypto";
 import sessionMiddleware from "./middleware/sessionMiddleware.js";
 import errorRoutes from "./routes/errorRoutes.js";
 import { showInternalError } from "./controllers/errorController.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 
 
@@ -24,7 +25,7 @@ if (process.env.NODE_ENV === "production") {
     app.set("trust proxy", 1);
 }
 
-// Parse the fields submitted by your HTML forms.
+// Parse the fields submitted by HTML forms.
 app.use(express.urlencoded({
     extended: false,
     limit: "10kb",
@@ -32,13 +33,13 @@ app.use(express.urlencoded({
 
 app.use(sessionMiddleware);
 
-// Supply the CSRF field your login dialog already supports.
+// Supply the CSRF field and auth status to all views.
 app.use((req, res, next) => {
     req.session.csrfToken ??= randomBytes(32).toString("hex");
     res.locals.csrfToken = req.session.csrfToken;
+    res.locals.isAuthenticated = Boolean(req.session.userId); // true if logged in, false otherwise
     next();
 });
-
 
 // Routing files
 app.use(express.static(path.join(currentDir, "../../public")));
@@ -46,6 +47,7 @@ app.use("/book", bookRoutes);
 app.use("/classes", classRoutes);
 app.use("/about", aboutRoutes)
 app.use("/login", loginRoutes)
+app.use("/dashboard", dashboardRoutes);
 
 app.get("/", (req, res) => {
     res.redirect("/home");
@@ -57,10 +59,6 @@ app.get("/home", (req, res) => {
         title: 'Home Page',
         description: 'Welcome to our website!'
     });
-});
-
-app.get("/test-500", (req, res) => {
-    throw new Error("Intentional test error");
 });
 
 // Error handlers

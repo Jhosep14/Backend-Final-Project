@@ -4,79 +4,64 @@
 
 .classes-filter,
 .class-card {
-  background: var(--surface);
-  border: 1px solid #343438;
-  border-radius: 1rem;
+  @apply bg-surface border border-[#343438] rounded-2xl;
 }
 
 .class-filter-link {
-  min-height: 44px;
-  padding: .5rem .75rem;
-  border-radius: .5rem;
-  background: var(--raised);
-  font-size: .875rem;
-  font-weight: 600;
+  @apply min-h-11 py-2 px-3 rounded-lg bg-raised text-[.875rem] font-semibold;
 }
 
 .class-filter-link:hover {
-  background: #333338;
+  @apply bg-[#333338];
 }
 
 .class-filter-count {
-  min-width: 1.5rem;
-  padding: .125rem .35rem;
-  border-radius: 1rem;
-  background: var(--page);
-  color: var(--text);
-  text-align: center;
+  @apply min-w-6 py-0.5 px-[.35rem] rounded-2xl bg-page text-text text-center;
 }
 
 .class-filter-link[aria-current="page"] {
-  background: #5caebc;
-  color: #101b1d;
+  @apply bg-[#5caebc] text-[#101b1d];
 }
 
 .class-card-title {
-  letter-spacing: -.02em;
-  overflow-wrap: anywhere;
+  @apply tracking-[-.02em] wrap-anywhere;
 }
 
 .class-card-price,
 .class-reset {
-  color: #9bd5de;
+  @apply text-[#9bd5de];
 }
 
 .class-details {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  @apply grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)];
 }
 
 .class-details dt,
 .class-empty-message,
 .class-card-schedule li span:last-child {
-  color: var(--muted);
+  @apply text-muted;
 }
 
 .class-details dd {
-  margin-top: .2rem;
-  overflow-wrap: anywhere;
+  @apply mt-[.2rem] wrap-anywhere;
 }
 
 .class-card-schedule {
-  border-top: 1px solid #343438;
+  @apply border-t border-[#343438];
 }
 
 @media (min-width: 48rem) {
   .classes-layout {
-    grid-template-columns: 13rem minmax(0, 1fr);
+    @apply grid-cols-[13rem_minmax(0,_1fr)];
   }
 
   .classes-levels {
-    display: grid;
+    @apply grid;
   }
 }
 
 @media (min-width: 64rem) {
   .classes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @apply grid-cols-2;
   }
 }

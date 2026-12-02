@@ -1,20 +1,62 @@
-.hero-art { min-height: 510px; position: relative; display: flex; justify-content: center; align-items: center; }
-.hero-orbit { position: absolute; width: min(90%, 450px); aspect-ratio: 1; border: 1px solid #8b786d; border-radius: 50%; }
-.hero-cover { position: absolute; height: 340px; width: auto; object-fit: contain; box-shadow: 0 20px 45px #322a2340; }
-.hero-cover-back { transform: translate(63px, -26px) rotate(11deg); }
-.hero-cover-front { transform: translate(-70px, 35px) rotate(-9deg); }
-.hero-note { position: absolute; right: 0; bottom: 80px; font: italic 1.2rem/1.2 Georgia, serif; transform: rotate(-7deg); }
-.home-library { padding-top: 100px; padding-bottom: 105px; }
-.section-heading, .catalogue-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
-.section-label { color: #e9ad34; margin: 0 0 14px; }
-.section-heading h2 { font-family: Georgia, serif; font-size: clamp(2.1rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; max-width: 600px; margin: 0; }
-.text-link { color: #ffc047; font-size: .9rem; font-weight: 700; white-space: nowrap; }
-.text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
-.home-books { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
-.home-book-cover { height: 300px; background: var(--surface); padding: 24px; border-radius: 14px; }
-.home-book-cover img { box-shadow: 0 10px 25px #0007; transition: transform .25s; }
-.home-book:hover img { transform: translateY(-4px); }
-.home-book-details { padding: 18px 2px; }
-.home-book-details span { font-size: .75rem; color: #ffc047; font-weight: 800; }
-.home-book-details h3 { font-size: 1rem; margin: 6px 0 4px; }
-.home-book-details p, .footer-inner p { color: var(--muted); font-size: .88rem; margin: 0; }
+.hero-art {
+  @apply min-h-127.5 relative flex justify-center items-center;
+}
+.hero-orbit {
+  @apply absolute w-[min(90%,_450px)] aspect-square border border-[#8b786d] rounded-[50%];
+}
+.hero-cover {
+  @apply absolute h-85 w-auto object-contain shadow-[0_20px_45px_#322a2340];
+}
+.hero-cover-back {
+  @apply [transform:translate(63px,_-26px)_rotate(11deg)];
+}
+.hero-cover-front {
+  @apply [transform:translate(-70px,_35px)_rotate(-9deg)];
+}
+.hero-note {
+  @apply absolute right-0 bottom-20 font-display italic text-[1.2rem] leading-[1.2]
+    [transform:rotate(-7deg)];
+}
+.home-library {
+  @apply pt-25 pb-[105px];
+}
+.section-heading, .catalogue-heading {
+  @apply flex justify-between items-end gap-5;
+}
+.section-label {
+  @apply text-[#e9ad34] mt-0 mx-0 mb-3.5;
+}
+.section-heading h2 {
+  @apply font-display text-[clamp(2.1rem,_4vw,_3.5rem)] font-normal leading-[1.08] tracking-[-.035em]
+    max-w-150 m-0;
+}
+.text-link {
+  @apply text-[#ffc047] text-[.9rem] font-bold whitespace-nowrap;
+}
+.text-link:hover {
+  @apply underline underline-offset-[5px];
+}
+.home-books {
+  @apply grid-cols-[repeat(4,_1fr)] gap-4.5 mt-10;
+}
+.home-book-cover {
+  @apply h-75 bg-surface p-6 rounded-[14px];
+}
+.home-book-cover img {
+  @apply shadow-[0_10px_25px_#0007] [transition:transform_.25s];
+}
+.home-book:hover img {
+  @apply [transform:translateY(-4px)];
+}
+.home-book-details {
+  @apply py-4.5 px-0.5;
+}
+.home-book-details span {
+  @apply text-[.75rem] text-[#ffc047] font-extrabold;
+}
+.home-book-details h3 {
+  @apply text-[1rem] mt-1.5 mx-0 mb-1;
+}
+.home-book-details p, .footer-inner p {
+  @apply text-muted text-[.88rem] m-0;
+}

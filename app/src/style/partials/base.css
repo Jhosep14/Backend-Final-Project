@@ -1,20 +1,44 @@
-:root {
-  color-scheme: dark;
-  --page: #0c0c0e;
-  --surface: #171719;
-  --raised: #242427;
-  --text: #f9f7f3;
-  --muted: #b4b2b4;
-  --accent: #f9f7f3;
-  --ink: #252d2e;
-  --contrast: #ffa600;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+@theme {
+  --color-page: #0c0c0e;
+  --color-surface: #171719;
+  --color-raised: #242427;
+  --color-text: #f9f7f3;
+  --color-muted: #b4b2b4;
+  --color-accent: #f9f7f3;
+  --color-ink: #252d2e;
+  --color-contrast: #ffa600;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--text); }
-a { color: inherit; text-decoration: none; }
-button, input { font: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-::selection { background: var(--accent); color: #171719; }
-.wrap { width: min(100% - 80px, 1280px); margin-inline: auto; }
+
+:root {
+  @apply scheme-dark font-sans;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply m-0 bg-page text-text;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+button, input {
+  @apply [font:inherit];
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  @apply outline-3 outline-accent outline-offset-4;
+}
+
+::selection {
+  @apply bg-accent text-surface;
+}
+
+.wrap {
+  @apply mx-auto w-[min(100%_-_80px,1280px)];
+}

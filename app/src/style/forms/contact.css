@@ -1,15 +1,39 @@
-.contact-page { grid-template-columns: 1fr 1fr; padding-block: 72px 96px; }
-.contact-intro > .page-description { max-width: 42ch; }
-.contact-help { grid-column: 1; grid-row: 2; max-width: 450px; }
-.contact-help details { border-bottom: 1px solid #343438; padding-block: 18px; }
-.contact-help summary { padding-block: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-.contact-help summary::marker { color: var(--contrast); }
-.contact-help summary:focus-visible { outline: 3px solid var(--contrast); outline-offset: 5px; border-radius: 2px; }
-.contact-help details p { margin-top: 14px; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
-.contact-form-panel { grid-column: 2; grid-row: 1 / span 2; min-width: 0; padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: var(--surface); }
+.contact-page {
+  @apply grid-cols-[1fr_1fr] pt-18 pb-24;
+}
+.contact-intro > .page-description {
+  @apply max-w-[42ch];
+}
+.contact-help {
+  @apply col-start-1 row-start-2 max-w-112.5;
+}
+.contact-help details {
+  @apply border-b border-[#343438] py-4.5;
+}
+.contact-help summary {
+  @apply py-1 text-[1rem] font-semibold cursor-pointer;
+}
+.contact-help summary::marker {
+  @apply text-contrast;
+}
+.contact-help summary:focus-visible {
+  @apply outline-3 outline-contrast outline-offset-[5px] rounded-xs;
+}
+.contact-help details p {
+  @apply mt-3.5 text-muted text-[.9375rem] leading-[1.7];
+}
+.contact-form-panel {
+  @apply col-start-2 row-start-1 row-span-2 min-w-0 p-[clamp(24px,_3vw,_40px)] rounded-2xl bg-surface;
+}
 
 @media (max-width: 760px) {
-  .contact-page { grid-template-columns: 1fr; padding-block: 48px 64px; }
-  .contact-help { grid-column: auto; grid-row: auto; max-width: none; }
-  .contact-form-panel { grid-column: auto; grid-row: auto; }
+  .contact-page {
+    @apply grid-cols-[1fr] pt-12 pb-16;
+  }
+  .contact-help {
+    @apply col-auto row-auto max-w-none;
+  }
+  .contact-form-panel {
+    @apply col-auto row-auto;
+  }
 }

@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import { timingSafeEqual } from "node:crypto";
 import { findUserByEmail } from "../models/userModel.js";
 
-// Reopen your existing login dialog with an error.
+// Reopen the login dialog with an error.
 function loginError(res, status, email, message) {
     return res.status(status).render("home", {
         title: "Sign in",
@@ -80,5 +80,27 @@ export async function signIn(req, res, next) {
 
             res.redirect(303, "/home");
         });
+    });
+}
+
+export function signOut(req, res, next) {
+    const submittedToken = Buffer.from(
+        typeof req.body?._csrf === "string" ? req.body._csrf : ""
+    );
+    const expectedToken = Buffer.from(req.session.csrfToken ?? "");
+
+    if (
+        !expectedToken.length ||
+        submittedToken.length !== expectedToken.length ||
+        !timingSafeEqual(submittedToken, expectedToken)
+    ) {
+        return res.status(403).redirect("/home");
+    }
+
+    req.session.destroy((error) => {
+        if (error) return next(error);
+
+        res.clearCookie("englishland.sid");
+        res.redirect(303, "/home");
     });
 }

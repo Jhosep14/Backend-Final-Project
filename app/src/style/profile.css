@@ -1,4 +1,13 @@
-.account-page { min-height: 65vh; }
-.account-content { max-width: 680px; padding: 48px; border-radius: 16px; background: #c9b8a8; color: var(--ink); }
-.account-content h1 { font: 400 clamp(2.6rem, 6vw, 4.5rem)/1.05 Georgia, serif; letter-spacing: -.04em; margin: 0; }
-.account-content p { max-width: 460px; line-height: 1.6; }
+.account-page {
+  @apply min-h-[65vh];
+}
+.account-content {
+  @apply max-w-170 p-12 rounded-2xl bg-[#c9b8a8] text-ink;
+}
+.account-content h1 {
+  @apply font-display font-normal text-[clamp(2.6rem,_6vw,_4.5rem)] leading-[1.05] tracking-[-.04em]
+    m-0;
+}
+.account-content p {
+  @apply max-w-115 leading-[1.6];
+}

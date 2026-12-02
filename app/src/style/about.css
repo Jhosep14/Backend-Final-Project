@@ -1,35 +1,93 @@
-.about-page { padding-bottom: 96px; }
-.about-intro { grid-template-columns: 1.1fr .9fr; padding-block: 80px; }
-.about-intro .page-title { max-width: 12ch; }
-.about-intro .page-description { max-width: 47ch; }
-.about-bookshelf { margin: 0; padding: 32px; border-radius: 16px; background: var(--raised); }
-.about-bookshelf img { width: 100%; height: 190px; object-fit: contain; transition: transform .25s ease-out; }
-.about-bookshelf img:nth-child(even) { transform: translateY(8px); }
-.about-bookshelf:hover img:nth-child(odd) { transform: translateY(-4px); }
-.about-bookshelf figcaption { color: var(--muted); text-align: center; font-size: .875rem; }
-.about-learning { grid-template-columns: 1fr 1fr; padding-block: 48px 80px; }
-.about-learning > div { max-width: 43ch; }
-.about-steps { padding-left: 24px; }
-.about-steps li { padding-left: 12px; }
-.about-steps li::marker { color: var(--contrast); font-weight: 650; }
-.about-steps h3 { margin: 0; font-size: 1.125rem; font-weight: 650; }
-.about-steps p { max-width: 49ch; margin-top: 10px; color: var(--muted); line-height: 1.7; }
-.about-levels { padding: 40px; border-radius: 16px; background: var(--surface); }
-.about-levels dt { color: var(--contrast); font-size: 1.5rem; font-weight: 650; }
-.about-levels dd { max-width: 32ch; margin: 12px 0 0; color: var(--muted); line-height: 1.65; }
+.about-page {
+  @apply pb-24;
+}
+.about-intro {
+  @apply grid-cols-[1.1fr_.9fr] py-20;
+}
+.about-intro .page-title {
+  @apply max-w-[12ch];
+}
+.about-intro .page-description {
+  @apply max-w-[47ch];
+}
+.about-bookshelf {
+  @apply m-0 p-8 rounded-2xl bg-raised;
+}
+.about-bookshelf img {
+  @apply w-full h-47.5 object-contain [transition:transform_.25s_ease-out];
+}
+.about-bookshelf img:nth-child(even) {
+  @apply [transform:translateY(8px)];
+}
+.about-bookshelf:hover img:nth-child(odd) {
+  @apply [transform:translateY(-4px)];
+}
+.about-bookshelf figcaption {
+  @apply text-muted text-center text-[.875rem];
+}
+.about-learning {
+  @apply grid-cols-[1fr_1fr] pt-12 pb-20;
+}
+.about-learning > div {
+  @apply max-w-[43ch];
+}
+.about-steps {
+  @apply pl-6;
+}
+.about-steps li {
+  @apply pl-3;
+}
+.about-steps li::marker {
+  @apply text-contrast font-[650];
+}
+.about-steps h3 {
+  @apply m-0 text-[1.125rem] font-[650];
+}
+.about-steps p {
+  @apply max-w-[49ch] mt-2.5 text-muted leading-[1.7];
+}
+.about-levels {
+  @apply p-10 rounded-2xl bg-surface;
+}
+.about-levels dt {
+  @apply text-contrast text-[1.5rem] font-[650];
+}
+.about-levels dd {
+  @apply max-w-[32ch] mt-3 mx-0 mb-0 text-muted leading-[1.65];
+}
 
 @media (max-width: 850px) {
-  .about-intro { gap: 32px; }
-  .about-bookshelf { padding: 22px; }
-  .about-bookshelf img { height: 150px; }
+  .about-intro {
+    @apply gap-8;
+  }
+  .about-bookshelf {
+    @apply p-5.5;
+  }
+  .about-bookshelf img {
+    @apply h-37.5;
+  }
 }
 
 @media (max-width: 640px) {
-  .about-page { padding-bottom: 56px; }
-  .about-intro, .about-learning { grid-template-columns: 1fr; }
-  .about-intro { padding-block: 48px; }
-  .about-bookshelf { max-width: 420px; }
-  .about-bookshelf img { height: 160px; }
-  .about-learning { padding-block: 24px 48px; gap: 28px; }
-  .about-levels { padding: 26px; }
+  .about-page {
+    @apply pb-14;
+  }
+  .about-intro, .about-learning {
+    @apply grid-cols-[1fr];
+  }
+  .about-intro {
+    @apply py-12;
+  }
+  .about-bookshelf {
+    @apply max-w-105;
+  }
+  .about-bookshelf img {
+    @apply h-40;
+  }
+  .about-learning {
+    @apply pt-6 pb-12 gap-7;
+  }
+  .about-levels {
+    @apply p-6.5;
+  }
 }

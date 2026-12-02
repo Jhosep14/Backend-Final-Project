@@ -1,9 +1,28 @@
-.button { @apply inline-flex items-center; gap: 40px; min-height: 54px; padding: 0 23px; border-radius: 99px; font-weight: 700; font-size: .91rem; transition: transform .2s, background .2s; }
-.button:hover { transform: translateY(-2px); }
-.button-dark { color: white; background: var(--ink); }
-.button-dark:hover { background: #394344; }
-.button-accent { justify-content: center; gap: 12px; background: var(--contrast); color: #171719; }
-.button-accent:hover { background: #ffbd4a; }
-.button-outline { justify-content: center; gap: 12px; border: 1px solid #56565b; color: var(--text); background: transparent; }
-.button-outline:hover { background: var(--raised); }
-.button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+.button {
+  @apply inline-flex items-center gap-10 min-h-13.5 py-0 px-[23px] rounded-[99px] font-bold
+    text-[.91rem] [transition:transform_.2s,_background_.2s];
+}
+.button:hover {
+  @apply [transform:translateY(-2px)];
+}
+.button-dark {
+  @apply text-white bg-ink;
+}
+.button-dark:hover {
+  @apply bg-[#394344];
+}
+.button-accent {
+  @apply justify-center gap-3 bg-contrast text-[#171719];
+}
+.button-accent:hover {
+  @apply bg-[#ffbd4a];
+}
+.button-outline {
+  @apply justify-center gap-3 border border-[#56565b] text-text bg-transparent;
+}
+.button-outline:hover {
+  @apply bg-raised;
+}
+.button:disabled {
+  @apply cursor-not-allowed opacity-55 transform-none;
+}
