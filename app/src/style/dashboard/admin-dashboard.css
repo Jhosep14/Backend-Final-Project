@@ -1,0 +1,53 @@
+.admin-dashboard {
+  color-scheme: dark;
+}
+
+.admin-save-notice {
+  padding: 0.75rem 1rem;
+  background: var(--color-raised);
+  border-radius: 0.5rem;
+}
+
+.admin-operations {
+  max-width: 50rem;
+  border-top: 1px solid var(--color-raised);
+}
+
+.admin-operation {
+  border-bottom: 1px solid var(--color-raised);
+}
+
+.admin-operation > summary {
+  padding: 1rem 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.admin-operation > summary::marker {
+  color: var(--color-contrast);
+}
+
+.admin-operation > summary:hover {
+  color: var(--color-contrast);
+}
+
+.admin-operation > summary:focus-visible {
+  outline: 2px solid var(--color-contrast);
+  outline-offset: 2px;
+}
+
+.admin-form {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+}
+
+.admin-meeting {
+  min-inline-size: 0;
+}
+
+.admin-meeting input,
+.admin-meeting select {
+  margin-top: 0.5rem;
+}

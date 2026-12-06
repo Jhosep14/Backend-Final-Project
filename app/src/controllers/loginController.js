@@ -1,17 +1,8 @@
 export function showLogin(req, res) {
-    res.render("forms/login", {
-        title: "Login",
-    });
-}
+    if (res.locals.isAuthenticated) return res.redirect("/home");
 
-export function showDashboard(req, res) {
-    res.render("dashboard/admin-panel", {
-        title: "Dashboard",
-    });
-}
-
-export function showSettings(req, res) {
-    res.render("dashboard/settings", {
-        title: "Settings",
+    res.render("home", {
+        title: "Sign in",
+        openLogin: true,
     });
 }

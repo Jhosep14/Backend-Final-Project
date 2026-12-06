@@ -1,0 +1,17 @@
+<%- include("../partials/header") %>
+
+<main class="error-page wrap grid items-center gap-10" aria-labelledby="error-heading">
+  <p class="error-code" aria-hidden="true"><%= code %></p>
+  <div class="error-content">
+    <h1 id="error-heading" class="page-title"><%= title %></h1>
+    <p class="page-description mt-6"><%= description %></p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <% if (code === 401) { %>
+        <a class="button button-accent" href="/login" data-login-open aria-haspopup="dialog" aria-controls="login-dialog">Sign in</a>
+      <% } %>
+      <a class="button button-outline" href="/home">Go to home</a>
+    </div>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

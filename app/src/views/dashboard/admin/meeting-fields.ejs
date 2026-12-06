@@ -1,0 +1,22 @@
+<fieldset class="admin-meeting grid gap-4 p-4 rounded-lg bg-page" data-meeting>
+  <legend class="form-hint" data-meeting-label>Meeting</legend>
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="form-field">
+      <label>Day
+        <select name="weekday" required>
+          <option value="">Select a day</option>
+          <% ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].forEach((day, index) => { %>
+            <option value="<%= index + 1 %>"><%= day %></option>
+          <% }); %>
+        </select>
+      </label>
+    </div>
+    <div class="form-field">
+      <label>Start time <input name="startTime" type="time" required></label>
+    </div>
+    <div class="form-field">
+      <label>End time <input name="endTime" type="time" required></label>
+    </div>
+  </div>
+  <button class="button button-outline justify-self-start" type="button" data-remove-meeting>Remove meeting</button>
+</fieldset>

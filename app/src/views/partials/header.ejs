@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>English Land</title>
+  <title>
+    <%= typeof title==="string" ? title + " | English Land" : "English Land" %>
+  </title>
   <link rel="icon" href="/favicon-tabby.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="/css/output.css">
 </head>
@@ -13,15 +15,15 @@
   <header class="flex items-center justify-between">
     <a class="shrink-0" href="/home" aria-label="ENG4US home">
       <img class="brand-logo w-32 sm:w-36" src="/images/eng4us-logo.png" width="1858" height="846"
-        alt="ENG4US — Learn English">
+        alt="ENG4US Learn English">
     </a>
     <nav class="flex items-center">
       <a href="/home">Home</a>
       <a href="/about">About Us</a>
       <a href="/classes">Classes</a>
-      <a href="/book">Books</a>
 
       <% if (isAuthenticated) { %>
+        <a href="/book">Books</a>
         <button class="account-trigger" popovertarget="login-menu" type="button" aria-label="Account menu">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
             stroke-width="1.5" aria-hidden="true">
@@ -31,18 +33,23 @@
           </svg>
         </button>
         <div id="login-menu" class="account-popover" popover="auto">
-          <a href="/dashboard/admin-panel">Dashboard</a>
-          <a href="/dashboard/settings">Settings</a>
-          <form action="/login/logout" method="post">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <button type="submit">Logout</button>
-          </form>
+          <p class="px-3 py-2 text-sm font-semibold tracking-[2px] uppercase pt-3 border-b border-gray-200">Your Account
+          </p>
+          <% if (viewerRole==="teacher" ) { %>
+            <a href="/dashboard">Teacher dashboard</a>
+            <% } %>
+              <% if (viewerRole==="admin" ) { %>
+                <a href="/admin-dashboard">Admin dashboard</a>
+                <% } %>
+                  <a href="/dashboard/settings">Settings</a>
+                  <form action="/login/logout" method="post">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit">Sign out</button>
+                  </form>
         </div>
         <% } else { %>
-          <button class="login-trigger" type="button" data-login-open aria-haspopup="dialog"
-            aria-controls="login-dialog">
-            Login
-          </button>
+          <a class="login-trigger inline-flex items-center" href="/login" data-login-open aria-haspopup="dialog"
+            aria-controls="login-dialog">Sign in</a>
           <% } %>
     </nav>
   </header>

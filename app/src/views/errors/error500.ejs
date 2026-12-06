@@ -1,15 +1,13 @@
-<%- include("../partials/header", { title: "Something went wrong" }) %>
+<%- include("../partials/header") %>
 
 <main class="error-page wrap grid items-center gap-10" aria-labelledby="error-heading">
   <p class="error-code" aria-hidden="true">500</p>
   <div class="error-content">
-    <h1 id="error-heading" class="page-title">Something went wrong.</h1>
-    <p class="page-description mt-6">We couldn’t load this page. Please try again in a moment.</p>
+    <h1 id="error-heading" class="page-title">We couldn’t load this page</h1>
+    <p class="page-description mt-6">Refresh the page in a moment or return to the home page.</p>
     <div class="mt-8 flex flex-wrap gap-4">
-      <a class="button button-accent" href="/home">Back to Home</a>
-      <a class="button button-outline" href="/contact">Contact us</a>
+      <a class="button button-accent" href="/home">Go to home</a>
     </div>
-    <p class="error-help mt-8">If the problem continues, contact us and tell us which page you were opening.</p>
   </div>
 </main>
 

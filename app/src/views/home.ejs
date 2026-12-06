@@ -1,13 +1,26 @@
 <%- include("partials/header") %>
 
 <main>
-  <section class="hero">
+  <section class="hero" aria-labelledby="home-heading">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="hero-label">A LITTLE MORE ENGLISH, EVERY DAY</p>
-        <h1>Follow your<br><em>curiosity.</em></h1>
-        <p class="hero-description">Your place to learn, explore, and find your next lesson.</p>
-        <a class="button button-dark" href="/book">Explore the library <span aria-hidden="true">↗</span></a>
+        <% if (isAuthenticated) { %>
+          <h1 id="home-heading" class="wrap-anywhere"><%= userName ? "Welcome, " + userName : "Welcome back" %></h1>
+          <% if (viewerRole === "admin") { %>
+            <p class="hero-description">Find class groups, teachers, and students in the admin directory.</p>
+            <a class="button button-dark" href="/admin-dashboard">Open admin dashboard</a>
+          <% } else if (viewerRole === "teacher") { %>
+            <p class="hero-description">See the class groups assigned to you and when they meet.</p>
+            <a class="button button-dark" href="/dashboard">Open teacher dashboard</a>
+          <% } else { %>
+            <p class="hero-description">Check the class schedule and browse the course books.</p>
+            <a class="button button-dark" href="/book">Browse course books</a>
+          <% } %>
+        <% } else { %>
+          <h1 id="home-heading">English classes</h1>
+          <p class="hero-description">Compare class levels, teachers, weekly meeting times, and monthly prices.</p>
+          <a class="button button-dark" href="/classes">View class schedule</a>
+        <% } %>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-orbit"></div>
@@ -16,24 +29,6 @@
       </div>
     </div>
   </section>
-
-  <section class="home-library wrap" aria-labelledby="library-heading">
-    <div class="section-heading">
-      <div><p class="section-label">YOUR LEARNING SPACE</p><h2 id="library-heading">A little something for every level.</h2></div>
-      <a class="text-link" href="/book">See all books <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="home-books grid">
-      <% if (typeof books !== "undefined") { books.forEach((book) => { %>
-        <article class="min-w-0">
-          <div class="home-book-cover flex items-center justify-center overflow-hidden"><img class="max-h-full max-w-full object-contain" src="<%= book.cover %>" alt="Cover of <%= book.title %>" loading="lazy"></div>
-          <div class="home-book-details"><span><%= book.level %></span><h3><%= book.title %></h3><p><%= book.subtitle %></p></div>
-        </article>
-      <% }) } else { %>
-        <p>Books will appear here when the library is connected.</p>
-      <% } %>
-    </div>
-  </section>
 </main>
 
 <%- include("partials/footer") %>
-

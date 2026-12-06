@@ -11,9 +11,6 @@
 .error-content .page-title {
   @apply text-[clamp(2.75rem,_4.2vw,_4rem)];
 }
-.error-help {
-  @apply max-w-[49ch] text-muted text-[.9375rem] leading-[1.7];
-}
 
 @media (max-width: 760px) {
   .error-page {

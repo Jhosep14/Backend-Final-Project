@@ -1,0 +1,167 @@
+<section id="directory" class="dashboard-section mt-10" aria-labelledby="directory-heading">
+  <h2 id="directory-heading" class="page-section-title">Directory</h2>
+  <p class="form-hint mt-3">Use class and account IDs in the forms below.</p>
+  <div class="admin-operations mt-5">
+    <details class="admin-operation" data-directory-filter="class groups" open>
+      <summary id="directory-classes">Class groups (<%= directory.groups.length %>)</summary>
+      <% if (directory.groups.length) { %>
+        <% const levels=[...new Set(directory.groups.map(group=> group.level))]; %>
+          <div class="mb-4" data-directory-filter-controls hidden>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div class="form-field sm:col-span-2 lg:col-span-1">
+                <label for="directory-class-search">Search class groups</label>
+                <input id="directory-class-search" type="search" placeholder="Name, code, teacher or ID"
+                  autocomplete="off" aria-controls="directory-class-results" data-directory-filter-input>
+              </div>
+              <div class="form-field">
+                <label for="directory-class-level">Level</label>
+                <select id="directory-class-level" aria-controls="directory-class-results"
+                  data-directory-filter-select="level">
+                  <option value="">All levels</option>
+                  <% for (const level of levels) { %>
+                    <option value="<%= level %>">
+                      <%= level %>
+                    </option>
+                    <% } %>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="directory-class-group">Group</label>
+                <select id="directory-class-group" aria-controls="directory-class-results"
+                  data-directory-filter-select="groupId">
+                  <option value="">All groups</option>
+                  <% for (const group of directory.groups) { %>
+                    <option value="<%= group.id %>" data-level="<%= group.level %>">
+                      <%= group.name || "Class " + group.id %>
+                        <%= group.code ? " (" + group.code + ")" : "" %>
+                    </option>
+                    <% } %>
+                </select>
+              </div>
+            </div>
+            <p class="form-hint mt-3" role="status" data-directory-filter-status></p>
+          </div>
+          <div id="directory-class-results" class="dashboard-table-scroll mb-4" tabindex="0" role="region"
+            aria-labelledby="directory-classes" data-directory-filter-results>
+            <table class="dashboard-table w-full text-left">
+              <thead>
+                <tr>
+                  <th scope="col">Class ID</th>
+                  <th scope="col">Group</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Level</th>
+                  <th scope="col">Teacher</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% for (const group of directory.groups) { %>
+                  <tr data-directory-filter-row data-level="<%= group.level %>" data-group-id="<%= group.id %>">
+                    <td>
+                      <%= group.id %>
+                    </td>
+                    <th scope="row">
+                      <%= group.name || "Unnamed class" %>
+                    </th>
+                    <td>
+                      <%= group.code || "—" %>
+                    </td>
+                    <td>
+                      <%= group.level %>
+                    </td>
+                    <td>
+                      <%= group.teacher || "—" %>
+                    </td>
+                  </tr>
+                  <% } %>
+              </tbody>
+            </table>
+          </div>
+          <% } else { %>
+            <p class="dashboard-empty mb-4">No class groups yet.</p>
+            <% } %>
+    </details>
+
+    <details class="admin-operation" data-directory-filter="teachers">
+      <summary id="directory-teachers">Teachers (<%= directory.teachers.length %>)</summary>
+      <% if (directory.teachers.length) { %>
+        <div class="form-field max-w-100 mb-4" data-directory-filter-controls hidden>
+          <label for="directory-teacher-search">Search teachers</label>
+          <input id="directory-teacher-search" type="search" placeholder="Name, email or ID" autocomplete="off"
+            aria-controls="directory-teacher-results" data-directory-filter-input>
+          <p class="form-hint" role="status" data-directory-filter-status></p>
+        </div>
+        <div id="directory-teacher-results" class="dashboard-table-scroll mb-4" tabindex="0" role="region"
+          aria-labelledby="directory-teachers" data-directory-filter-results>
+          <table class="dashboard-table w-full text-left">
+            <thead>
+              <tr>
+                <th scope="col">Teacher ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Class groups</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (const teacher of directory.teachers) { %>
+                <tr data-directory-filter-row>
+                  <td>
+                    <%= teacher.id %>
+                  </td>
+                  <th scope="row">
+                    <%= teacher.name || "—" %>
+                  </th>
+                  <td class="wrap-anywhere">
+                    <%= teacher.email || "—" %>
+                  </td>
+                  <td>
+                    <%= teacher.groupCount %>
+                  </td>
+                </tr>
+                <% } %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+          <p class="dashboard-empty mb-4">No teacher accounts yet.</p>
+          <% } %>
+    </details>
+
+    <details class="admin-operation">
+      <summary id="directory-students">Students (<%= directory.students.length %>)</summary>
+      <% if (directory.students.length) { %>
+        <div class="dashboard-table-scroll mb-4" tabindex="0" role="region" aria-labelledby="directory-students">
+          <table class="dashboard-table w-full text-left">
+            <thead>
+              <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Enrolled group</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (const student of directory.students) { %>
+                <tr>
+                  <td>
+                    <%= student.id %>
+                  </td>
+                  <th scope="row">
+                    <%= student.name || "—" %>
+                  </th>
+                  <td class="wrap-anywhere">
+                    <%= student.email || "—" %>
+                  </td>
+                  <td>
+                    <%= student.groupName || (student.classId ? "Class " + student.classId : "—" ) %>
+                  </td>
+                </tr>
+                <% } %>
+            </tbody>
+          </table>
+        </div>
+        <% } else { %>
+          <p class="dashboard-empty mb-4">No student accounts yet.</p>
+          <% } %>
+    </details>
+  </div>
+</section>

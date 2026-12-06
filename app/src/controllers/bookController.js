@@ -1,5 +1,4 @@
-import { findBooks, getAllBooks, getBookById } from "../models/bookModel.js";
-import supabase from "../db/supabase.js"
+import { findBooks, getAllBooks } from "../models/bookModel.js";
 
 export async function showBooks(req, res) {
   const { search, series: requestedSeries } = res.locals.bookFilters;
@@ -16,10 +15,6 @@ export async function showBooks(req, res) {
     ? requestedSeries
     : "All";
 
-
-
-    
-
   // Filter the records already retrieved from PostgreSQL.
   const books = findBooks(allBooks, {
     search,
@@ -27,7 +22,7 @@ export async function showBooks(req, res) {
   });
 
   res.render("books", {
-    title: "Books",
+    title: "Course books",
     books,
     allBooks,
     series,

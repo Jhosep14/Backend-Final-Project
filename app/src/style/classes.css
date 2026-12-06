@@ -1,5 +1,5 @@
 .classes-banner {
-  @apply w-full h-80 bg-[#5caebc] flex justify-center items-center;
+  @apply w-full h-80 bg-[#5caebc] text-ink flex justify-center items-center;
 }
 
 .classes-filter,
@@ -37,7 +37,6 @@
 }
 
 .class-details dt,
-.class-empty-message,
 .class-card-schedule li span:last-child {
   @apply text-muted;
 }

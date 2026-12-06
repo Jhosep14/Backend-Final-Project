@@ -13,11 +13,13 @@ function formatTime(time) {
   return `${displayHour}:${minutes} ${hour >= 12 ? "PM" : "AM"}`;
 }
 
-export async function getAllClasses() {
+export async function getClasses({ teacherId = null } = {}) {
   const { rows } = await pool.query(`
     SELECT
       c.class_id AS id,
-      ci.class_name AS level,
+      c.class_level AS level,
+      ci.class_name AS name,
+      ci.class_code AS code,
       concat_ws(' ', u.user_name, u.user_last_name) AS teacher,
       c.monthly_price AS price,
       c.duration_months AS duration,
@@ -30,8 +32,9 @@ export async function getAllClasses() {
     JOIN public.class_info AS ci ON ci.class_id = c.class_id
     JOIN public.user_info AS u ON u.user_id = c.teacher_id
     LEFT JOIN public.class_schedule AS s ON s.class_id = c.class_id
+    WHERE ($1::int IS NULL OR c.teacher_id = $1)
     ORDER BY c.class_level, c.class_id, s.weekday, s.start_time
-  `);
+  `, [teacherId]);
 
   const classes = new Map();
 
@@ -41,6 +44,8 @@ export async function getAllClasses() {
       classes.set(row.id, {
         id: row.id,
         level: row.level,
+        name: row.name,
+        code: row.code,
         teacher: row.teacher,
         price: `$${Number(row.price).toFixed(2)} / month`,
         duration: `${row.duration} ${
@@ -87,6 +92,8 @@ export function getClassByLevel(
 
     const searchMatch = [
       cls.level,
+      cls.name,
+      cls.code,
       cls.teacher,
       cls.price,
       cls.duration,

@@ -10,6 +10,8 @@ import sessionMiddleware from "./middleware/sessionMiddleware.js";
 import errorRoutes from "./routes/errorRoutes.js";
 import { showInternalError } from "./controllers/errorController.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
+import { loadViewerRole } from "./middleware/roleAccess.js";
 
 
 
@@ -19,6 +21,11 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
 app.set("view engine", "ejs");
 app.set("views", path.join(currentDir, "views"));
+app.locals.loginEmail = "";
+app.locals.loginError = "";
+app.locals.openLogin = false;
+app.locals.csrfToken = "";
+app.locals.isAuthenticated = false;
 
 // Render forwards HTTPS requests through its proxy.
 if (process.env.NODE_ENV === "production") {
@@ -38,16 +45,20 @@ app.use((req, res, next) => {
     req.session.csrfToken ??= randomBytes(32).toString("hex");
     res.locals.csrfToken = req.session.csrfToken;
     res.locals.isAuthenticated = Boolean(req.session.userId); // true if logged in, false otherwise
+    res.locals.userName = req.session.userName;
+    res.locals.viewerRole = null;
     next();
 });
 
 // Routing files
 app.use(express.static(path.join(currentDir, "../../public")));
+app.use(loadViewerRole);
 app.use("/book", bookRoutes);
 app.use("/classes", classRoutes);
 app.use("/about", aboutRoutes)
 app.use("/login", loginRoutes)
 app.use("/dashboard", dashboardRoutes);
+app.use("/admin-dashboard", adminDashboardRoutes);
 
 app.get("/", (req, res) => {
     res.redirect("/home");
@@ -56,8 +67,7 @@ app.get("/", (req, res) => {
 
 app.get("/home", (req, res) => {
     res.render("home", {
-        title: 'Home Page',
-        description: 'Welcome to our website!'
+        title: "Home",
     });
 });
 

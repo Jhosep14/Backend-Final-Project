@@ -7,18 +7,9 @@
 .hero-copy {
   @apply py-17.5 px-0 relative z-1;
 }
-.hero-label, .section-label, .filter-heading {
-  @apply text-[.72rem] font-extrabold tracking-[.13em];
-}
-.hero-label {
-  @apply mt-0 mx-0 mb-6.5;
-}
 .hero h1 {
   @apply font-display text-[clamp(4.1rem,_6.6vw,_6.9rem)] leading-[.98] tracking-[-.045em] m-0
     font-medium;
-}
-.hero h1 em {
-  @apply font-normal;
 }
 .hero-description {
   @apply max-w-90 mt-7 mx-0 mb-8 text-[1.1rem] leading-[1.6];

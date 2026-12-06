@@ -1,10 +1,11 @@
 import { Router } from "express";
 import { bookFilter } from "../middleware/bookFilter.js";
 import { showBooks } from "../controllers/bookController.js";
+import { requireRole } from "../middleware/roleAccess.js";
 
 const router = Router();
 
-// The middleware runs first, then the controller.
+router.use(requireRole("student", "teacher", "admin"));
 router.get("/", bookFilter, showBooks);
 
 export default router;

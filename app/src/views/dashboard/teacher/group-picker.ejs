@@ -1,0 +1,11 @@
+<form class="teacher-group-picker mt-6" action="/dashboard" method="get">
+  <div class="form-field">
+    <label for="teacher-class-group">Class group</label>
+    <select id="teacher-class-group" name="group">
+      <% for (const item of classes) { %>
+        <option value="<%= item.id %>"<% if (item.id === group.id) { %> selected<% } %>><%= item.name %> (<%= item.code %>)</option>
+      <% } %>
+    </select>
+  </div>
+  <button class="button button-outline" type="submit">View group</button>
+</form>

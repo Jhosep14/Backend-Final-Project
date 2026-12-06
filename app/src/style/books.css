@@ -31,9 +31,6 @@
 .filters {
   @apply bg-surface border border-[#29292c] rounded-[14px] p-[23px];
 }
-.filter-heading {
-  @apply text-[#c6c3c5] mt-0 mx-0 mb-4.5;
-}
 .filter-list {
   @apply grid gap-[7px];
 }
@@ -54,17 +51,8 @@
 .is-active .filter-count {
   @apply bg-[#d78600] text-[#1a1300];
 }
-.filter-note {
-  @apply border-t border-[#38383b] mt-7 pt-[21px];
-}
-.filter-note strong {
-  @apply text-[#ffc047] text-[.88rem];
-}
-.filter-note p {
-  @apply text-[#c2bfc1] text-[.84rem] leading-[1.5] mt-2 mx-0 mb-0;
-}
 .catalogue-heading {
-  @apply min-h-7.5 mt-0 mx-0 mb-4.5 items-center;
+  @apply min-h-7.5 mt-0 mx-0 mb-4.5 flex items-center justify-between gap-5;
 }
 .catalogue-heading h2 {
   @apply m-0 text-[1.05rem];
@@ -101,10 +89,6 @@
 }
 .book-card h3 {
   @apply min-h-11.5 m-0 text-[.98rem] leading-[1.4];
-}
-.book-availability {
-  @apply p-2.5 mt-3.5 mx-0 mb-0 bg-[#2b2519] rounded-lg text-[#efd192] text-center text-[.8rem]
-    font-bold;
 }
 .empty-state {
   @apply bg-surface rounded-[14px] p-10;

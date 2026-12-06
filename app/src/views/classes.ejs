@@ -1,83 +1,83 @@
 <%- include("partials/header") %>
-<%
-  const displayClasses = typeof classes !== "undefined" ? classes : [];
-  const displayAllClasses = typeof allClasses !== "undefined" ? allClasses : [];
-  const displayLevels = typeof levels !== "undefined" ? levels : [];
-  const selectedLevel = typeof activeLevel !== "undefined" ? activeLevel : "All";
-  const searchTerm = typeof search !== "undefined" ? search : "";
-%>
+
 <main>
-    <div class="classes-banner">
-        <div class="flex flex-col items-center gap-4 px-5 text-center text-4xl font-bold sm:flex-row sm:gap-5 sm:text-5xl">
-            <img class="brand-logo w-36 shrink-0 sm:w-44" src="/images/eng4us-logo.png" width="1858" height="846" alt="">
-            <h1>Classes Schedule</h1>
+  <div class="classes-banner">
+    <div class="flex flex-col items-center gap-4 px-5 text-center text-4xl font-bold sm:flex-row sm:gap-5 sm:text-5xl">
+      <h1>Class schedule</h1>
+    </div>
+  </div>
+  <div class="classes-layout wrap flex items-start gap-10 py-10">
+    <nav class="classes-filter flex-1/5 p-5" aria-labelledby="classes-filter-heading">
+      <h2 id="classes-filter-heading" class="mb-4 text-base font-semibold">Browse by level</h2>
+      <ul class="classes-levels flex flex-wrap gap-2">
+        <% for (const level of levels) {
+          const count = level === "All" ? allClasses.length : allClasses.filter(group => group.level === level).length;
+        %>
+          <li>
+            <a class="class-filter-link flex items-center justify-between gap-2"
+              href="/classes?level=<%= encodeURIComponent(level) %><%= search ? '&q=' + encodeURIComponent(search) : '' %>"
+              <% if (level === activeLevel) { %>aria-current="page"<% } %>>
+              <span><%= level === "All" ? "All levels" : level %></span>
+              <span class="class-filter-count text-xs tabular-nums"><%= count %></span>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <section class="min-w-0 flex-4/5" aria-labelledby="classes-results-heading">
+      <h2 id="classes-results-heading" class="sr-only">Class groups</h2>
+      <% if (classes.length) { %>
+        <div class="classes-grid grid gap-4">
+          <% for (const group of classes) { %>
+            <article id="class-<%= group.id %>" class="class-card min-w-0 p-5">
+              <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                <h3 class="class-card-title text-xl font-semibold"><%= group.name %></h3>
+                <p class="class-card-price text-sm font-semibold tabular-nums"><%= group.price %></p>
+              </header>
+
+              <dl class="class-details mt-5 grid gap-3 text-sm">
+                <div><dt>Level</dt><dd><%= group.level %></dd></div>
+                <div><dt>Group code</dt><dd><%= group.code %></dd></div>
+                <div><dt>Teacher</dt><dd><%= group.teacher %></dd></div>
+                <div><dt>Duration</dt><dd><%= group.duration %></dd></div>
+                <div class="col-span-full">
+                  <dt>Dates</dt>
+                  <dd><time datetime="<%= group.startDate %>"><%= group.startDate %></time>
+                    to <time datetime="<%= group.endDate %>"><%= group.endDate %></time></dd>
+                </div>
+              </dl>
+
+              <div class="class-card-schedule mt-5 pt-4 text-sm">
+                <h4 class="mb-2 font-semibold">Weekly meetings</h4>
+                <% if (group.schedule.length) { %>
+                  <ul>
+                    <% for (const meeting of group.schedule) { %>
+                      <li class="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2">
+                        <span><%= meeting.day %></span>
+                        <span class="tabular-nums"><%= meeting.time %></span>
+                      </li>
+                    <% } %>
+                  </ul>
+                <% } else { %>
+                  <p>No meeting times are listed.</p>
+                <% } %>
+              </div>
+            </article>
+          <% } %>
         </div>
-    </div>
-    <div class="classes-layout wrap flex items-start gap-10 py-10">
-        <nav class="classes-filter flex-1/5 p-5" aria-labelledby="classes-filter-heading">
-            <h2 id="classes-filter-heading" class="mb-4 text-base font-semibold">Browse by Level</h2>
-            <ul class="classes-levels flex flex-wrap gap-2">
-                <% displayLevels.forEach((item) => {
-                    const count = item === "All"
-                        ? displayAllClasses.length
-                        : displayAllClasses.filter((c) => c.level === item).length;
-                %>
-                    <li>
-                        <a class="class-filter-link flex items-center justify-between gap-2"
-                           href="/classes?level=<%= encodeURIComponent(item) %><%= searchTerm ? '&q=' + encodeURIComponent(searchTerm) : '' %>"
-                           <% if (item === selectedLevel) { %>aria-current="page"<% } %>>
-                            <span><%= item === "All" ? "All Levels" : item %></span>
-                            <span class="class-filter-count text-xs tabular-nums"><%= count %></span>
-                        </a>
-                    </li>
-                <% }) %>
-            </ul>
-        </nav>
-
-        <section class="min-w-0 flex-4/5" aria-labelledby="classes-results-heading">
-            <h2 id="classes-results-heading" class="sr-only">Class results</h2>
-            <% if (displayClasses.length) { %>
-                <div class="classes-grid grid gap-4">
-                    <% displayClasses.forEach((item) => { %>
-                        <article class="class-card min-w-0 p-5">
-                            <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                                <h3 class="class-card-title text-xl font-semibold"><%= item.level %></h3>
-                                <p class="class-card-price text-sm font-semibold tabular-nums"><%= item.price %></p>
-                            </header>
-
-                            <dl class="class-details mt-5 grid gap-3 text-sm">
-                                <div><dt>Teacher</dt><dd><%= item.teacher %></dd></div>
-                                <div><dt>Duration</dt><dd><%= item.duration %></dd></div>
-                                <div class="col-span-full">
-                                    <dt>Dates</dt>
-                                    <dd><time datetime="<%= item.startDate %>"><%= item.startDate %></time> to <time datetime="<%= item.endDate %>"><%= item.endDate %></time></dd>
-                                </div>
-                            </dl>
-
-                            <% if (Array.isArray(item.schedule) && item.schedule.length) { %>
-                                <div class="class-card-schedule mt-5 pt-4 text-sm">
-                                    <h4 class="mb-2 font-semibold">Schedule</h4>
-                                    <ul>
-                                        <% item.schedule.forEach((s) => { %>
-                                            <li class="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2">
-                                                <span><%= s.day %></span>
-                                                <span class="tabular-nums"><%= s.time %></span>
-                                            </li>
-                                        <% }) %>
-                                    </ul>
-                                </div>
-                            <% } %>
-                        </article>
-                    <% }) %>
-                </div>
-            <% } else { %>
-                <div class="class-card p-6">
-                    <h3 class="text-xl font-semibold">No classes found</h3>
-                    <p class="class-empty-message mb-4 mt-2">Try selecting another level or clearing your filter.</p>
-                    <a class="class-reset font-semibold underline underline-offset-4" href="/classes">Show all classes</a>
-                </div>
-            <% } %>
-        </section>
-    </div>
+      <% } else { %>
+        <div class="class-card p-6">
+          <% if (allClasses.length) { %>
+            <h3 class="text-xl font-semibold">No groups match these filters</h3>
+            <a class="class-reset mt-3 inline-block font-semibold underline underline-offset-4" href="/classes">Show all groups</a>
+          <% } else { %>
+            <h3 class="text-xl font-semibold">No class groups are listed yet</h3>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+  </div>
 </main>
+
 <%- include("partials/footer") %>

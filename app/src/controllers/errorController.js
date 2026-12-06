@@ -10,6 +10,6 @@ export function showInternalError(error, req, res, next) {
         return next(error);
     }
     res.status(500).render("errors/error500", {
-        title: "Internal Server Error",
+        title: "Page unavailable",
     });
 }

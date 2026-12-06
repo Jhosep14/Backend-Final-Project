@@ -54,7 +54,11 @@
     </details>
     <details>
       <summary>Where are the course books?</summary>
-      <p>Visit the <a class="page-text-link" href="/book">library</a> and search by title or level.</p>
+      <% if (isAuthenticated) { %>
+        <p>Visit the <a class="page-text-link" href="/book">library</a> and search by title or level.</p>
+      <% } else { %>
+        <p>Sign in to search the library by title or level.</p>
+      <% } %>
     </details>
     <details>
       <summary>What if I can’t sign in?</summary>

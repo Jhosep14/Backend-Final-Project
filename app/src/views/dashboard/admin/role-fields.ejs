@@ -1,0 +1,16 @@
+<div class="grid gap-5 sm:grid-cols-2">
+  <div class="form-field">
+    <label for="<%= prefix %>-role">Role</label>
+    <select id="<%= prefix %>-role" name="role" required data-account-role>
+      <option value="">Select a role</option>
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+      <option value="admin">Admin</option>
+    </select>
+  </div>
+  <div class="form-field" data-student-group>
+    <label for="<%= prefix %>-class-id">Student’s class ID</label>
+    <input id="<%= prefix %>-class-id" name="classId" type="number" min="1" step="1" aria-describedby="<%= prefix %>-class-note">
+    <p class="form-hint" id="<%= prefix %>-class-note">Required for students.</p>
+  </div>
+</div>

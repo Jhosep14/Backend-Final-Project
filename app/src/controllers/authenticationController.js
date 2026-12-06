@@ -6,8 +6,8 @@ import { findUserByEmail } from "../models/userModel.js";
 function loginError(res, status, email, message) {
     return res.status(status).render("home", {
         title: "Sign in",
-        loginFormData: { email },
-        loginErrorMessage: message,
+        loginEmail: email,
+        loginError: message,
     });
 }
 
@@ -73,6 +73,7 @@ export async function signIn(req, res, next) {
         if (error) return next(error);
 
         req.session.userId = user.id;
+        req.session.userName = user.userName;
 
         // 7. Save to PostgreSQL before redirecting.
         req.session.save((error) => {

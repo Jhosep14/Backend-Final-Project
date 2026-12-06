@@ -1,17 +1,53 @@
-<footer class="site-footer">
-  <div class="wrap footer-inner flex items-center justify-between gap-5">
-    <a class="shrink-0" href="/home" aria-label="ENG4US home">
-      <img class="brand-logo w-32" src="/images/eng4us-logo.png" width="1858" height="846" alt="ENG4US — Learn English">
-    </a>
-    <p>A little more English, every day.</p>
-    <a href="/book">Explore the library ↗</a>
+<footer id="footer">
+  <div class="footer-container">
+    <div class="footer-col footer-brand">
+      <div class="brand-owner">
+        <span class="brand-name">English Land</span>
+        <span class="footer-credit">From Dallas Center Group</span>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Classroom links">
+      <h3>Classroom</h3>
+      <ul>
+        <li><a href="/classes">Class schedule</a></li>
+        <li><a href="/about#levels-heading">English levels</a></li>
+        <% if (isAuthenticated) { %>
+          <li><a href="/book">Course books</a></li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Website links">
+      <h3>Website</h3>
+      <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About us</a></li>
+        <% if (!isAuthenticated) { %>
+          <li><a href="/login">Sign in</a></li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <% if (isAuthenticated) { %>
+      <nav class="footer-col" aria-label="Account links">
+        <h3>Account</h3>
+        <ul>
+          <% if (viewerRole === "teacher") { %>
+            <li><a href="/dashboard">Teacher dashboard</a></li>
+          <% } else if (viewerRole === "admin") { %>
+            <li><a href="/admin-dashboard">Admin dashboard</a></li>
+          <% } %>
+          <li><a href="/dashboard/settings">Account settings</a></li>
+        </ul>
+      </nav>
+    <% } %>
   </div>
 </footer>
-<%- include("../forms/login", {
-  formData: typeof loginFormData !== "undefined" && loginFormData ? loginFormData : {},
-  errorMessage: typeof loginErrorMessage === "string" ? loginErrorMessage : ""
-}) %>
-<script type="module" src="/js/login-dialog.js"></script>
+
+<% if (!isAuthenticated || loginError) { %>
+  <%- include("../forms/login") %>
+  <script type="module" src="/js/login-dialog.js"></script>
+<% } %>
 </body>
 </html>
-

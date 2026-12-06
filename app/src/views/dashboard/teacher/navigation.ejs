@@ -1,0 +1,9 @@
+<nav class="dashboard-nav" aria-label="Teacher dashboard">
+  <p class="dashboard-nav-heading">Teacher dashboard</p>
+  <div class="dashboard-nav-links flex flex-wrap gap-2">
+    <a href="/dashboard<%= group ? '?group=' + group.id : '' %>" aria-current="page">Students</a>
+    <a href="/classes">Class schedule</a>
+    <a href="/book">Course books</a>
+    <a href="/dashboard/settings">Settings</a>
+  </div>
+</nav>

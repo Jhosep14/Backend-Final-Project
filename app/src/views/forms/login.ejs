@@ -1,27 +1,21 @@
-<%
-  const loginValues = typeof formData !== "undefined" && formData ? formData : {};
-  const loginError = typeof errorMessage === "string" ? errorMessage : "";
-%>
-
-<dialog id="login-dialog" class="login-dialog" aria-labelledby="login-heading" aria-describedby="login-description" data-login-error="<%= Boolean(loginError) %>">
+<dialog id="login-dialog" class="login-dialog" aria-labelledby="login-heading" aria-describedby="login-description"
+  data-login-open-on-load="<%= openLogin || Boolean(loginError) %>">
   <button class="login-dialog-close flex items-center justify-center" type="button" data-login-close aria-label="Close sign in">
     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
   </button>
   <section class="login-form-section" aria-labelledby="login-heading">
-    <h2 id="login-heading" class="page-title">Welcome back.</h2>
-    <p id="login-description" class="page-description mt-4">Sign in to your English Land account.</p>
+    <h2 id="login-heading" class="page-title">Sign in</h2>
+    <p id="login-description" class="page-description mt-4">Use the account provided by your course administrator.</p>
 
     <% if (loginError) { %>
       <p class="form-feedback mt-6" role="alert"><%= loginError %></p>
     <% } %>
 
     <form class="mt-8 grid gap-6" action="/login" method="post">
-      <% if (typeof csrfToken === "string" && csrfToken) { %>
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-      <% } %>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <div class="form-field">
         <label for="login-email">Email address</label>
-        <input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= loginValues.email || '' %>" autofocus required>
+        <input id="login-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= loginEmail %>" autofocus required>
       </div>
       <div class="form-field">
         <label for="login-password">Password</label>
@@ -30,7 +24,6 @@
       <button class="button button-accent w-full" type="submit">Sign in</button>
     </form>
 
-    <p class="login-help mt-6">Need help with your account? <a class="page-text-link" href="/contact">Contact us</a></p>
-    <a class="login-library-link mt-8 inline-block" href="/book">Explore the library</a>
+    <p class="login-help mt-6">If you need help signing in, ask the person who gave you your account.</p>
   </section>
 </dialog>

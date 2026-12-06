@@ -17,9 +17,6 @@
   .hero-cover {
     @apply h-65;
   }
-  .home-books {
-    @apply grid-cols-[repeat(2,_1fr)];
-  }
   .book-grid {
     @apply grid-cols-2;
   }
@@ -55,21 +52,6 @@
   .hero-cover {
     @apply h-52.5;
   }
-  .hero-note {
-    @apply bottom-[35px] right-[5px];
-  }
-  .home-library {
-    @apply pt-[65px] pb-17.5;
-  }
-  .section-heading {
-    @apply items-start flex-col;
-  }
-  .home-books {
-    @apply gap-3 mt-7;
-  }
-  .home-book-cover {
-    @apply h-55 p-4;
-  }
   .library-intro {
     @apply items-start flex-col py-[27px] px-5.5;
   }
@@ -88,9 +70,6 @@
   .filter-link {
     @apply gap-2;
   }
-  .filter-note {
-    @apply hidden;
-  }
   .book-grid {
     @apply gap-3;
   }
@@ -105,12 +84,6 @@
   }
   .book-card h3 {
     @apply text-[.86rem];
-  }
-  .book-availability {
-    @apply text-[.72rem];
-  }
-  .footer-inner {
-    @apply items-start flex-col;
   }
 }
 @media (prefers-reduced-motion: reduce) {

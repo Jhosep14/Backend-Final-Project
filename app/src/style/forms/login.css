@@ -29,14 +29,8 @@ html:has(.login-dialog[open]) {
 .login-form-section .page-title {
   @apply text-[clamp(2.5rem,_7vw,_3.25rem)];
 }
-.login-help, .login-library-link {
+.login-help {
   @apply text-muted text-[.9375rem] leading-[1.7];
-}
-.login-library-link {
-  @apply underline-offset-[5px];
-}
-.login-library-link:hover {
-  @apply text-text underline;
 }
 
 @media (max-width: 560px) {

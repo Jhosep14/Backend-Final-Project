@@ -6,7 +6,10 @@ if (dialog instanceof HTMLDialogElement) {
   };
 
   document.querySelectorAll("[data-login-open]").forEach((button) => {
-    button.addEventListener("click", openDialog);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      openDialog();
+    });
   });
 
   dialog.querySelector("[data-login-close]").addEventListener("click", () => {
@@ -22,5 +25,5 @@ if (dialog instanceof HTMLDialogElement) {
     if (outside) dialog.close();
   });
 
-  if (dialog.dataset.loginError === "true") openDialog();
+  if (dialog.dataset.loginOpenOnLoad === "true") openDialog();
 }

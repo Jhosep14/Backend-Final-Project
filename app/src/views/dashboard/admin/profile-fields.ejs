@@ -1,0 +1,18 @@
+<div class="grid gap-5 sm:grid-cols-2">
+  <div class="form-field">
+    <label for="<%= prefix %>-first-name">First name</label>
+    <input id="<%= prefix %>-first-name" name="firstName" maxlength="80" required>
+  </div>
+  <div class="form-field">
+    <label for="<%= prefix %>-last-name">Last name</label>
+    <input id="<%= prefix %>-last-name" name="lastName" maxlength="80" required>
+  </div>
+  <div class="form-field">
+    <label for="<%= prefix %>-email">Email address</label>
+    <input id="<%= prefix %>-email" name="email" type="email" maxlength="254" autocomplete="off" required>
+  </div>
+  <div class="form-field">
+    <label for="<%= prefix %>-dob">Date of birth (optional)</label>
+    <input id="<%= prefix %>-dob" name="dateOfBirth" type="date">
+  </div>
+</div>

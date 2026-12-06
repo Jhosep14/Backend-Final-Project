@@ -1,0 +1,76 @@
+<%- include("../partials/header") %>
+
+<main class="dashboard-page wrap grid items-start gap-10" data-ui>
+  <%- include("teacher/navigation") %>
+
+  <div class="min-w-0">
+    <header class="dashboard-heading">
+      <h1 class="page-title">Students</h1>
+    </header>
+
+    <% if (group) { %>
+      <%- include("teacher/group-picker") %>
+
+      <section class="dashboard-section mt-8" aria-labelledby="teacher-roster-heading" data-directory-filter="students">
+        <h2 id="teacher-roster-heading" class="page-section-title wrap-anywhere"><%= group.name %></h2>
+        <p class="form-hint mt-2"><%= resources.students.length %> enrolled · <%= group.level %> · <%= group.code %></p>
+        <% if (resources.students.length) { %>
+          <div class="form-field max-w-100 mt-6" data-directory-filter-controls hidden>
+            <label for="teacher-student-search">Search students</label>
+            <input id="teacher-student-search" type="search" placeholder="Name, email or ID" autocomplete="off"
+              aria-controls="teacher-student-results" data-directory-filter-input>
+            <p class="form-hint" role="status" data-directory-filter-status></p>
+          </div>
+          <div class="dashboard-table-scroll mt-5" id="teacher-student-results" tabindex="0" role="region"
+            aria-labelledby="teacher-roster-heading" data-directory-filter-results>
+            <table class="dashboard-table w-full text-left">
+              <thead><tr><th scope="col">Student ID</th><th scope="col">Name</th><th scope="col">Email</th></tr></thead>
+              <tbody>
+                <% for (const student of resources.students) { %>
+                  <tr data-directory-filter-row>
+                    <td><%= student.id %></td>
+                    <th scope="row" class="wrap-anywhere"><%= student.name %></th>
+                    <td class="wrap-anywhere"><%= student.email || "—" %></td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <p class="dashboard-empty mt-5">No students are enrolled in this group yet.</p>
+        <% } %>
+      </section>
+
+      <section class="dashboard-section mt-8" aria-labelledby="teacher-group-details">
+        <h2 class="page-section-title" id="teacher-group-details">Group details</h2>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+          <div>
+            <h3 class="text-base font-semibold">Course book</h3>
+            <% if (resources.bookTitle) { %>
+              <p class="mt-2"><a class="page-text-link wrap-anywhere" href="/book?q=<%= encodeURIComponent(resources.bookTitle) %>"><%= resources.bookTitle %></a></p>
+            <% } else { %>
+              <p class="dashboard-empty mt-2">No course book is listed.</p>
+            <% } %>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold">Weekly meetings</h3>
+            <% if (group.schedule.length) { %>
+              <ul class="mt-2 grid gap-2 text-sm">
+                <% for (const meeting of group.schedule) { %>
+                  <li><%= meeting.day %> <span class="tabular-nums"><%= meeting.time %></span></li>
+                <% } %>
+              </ul>
+            <% } else { %>
+              <p class="dashboard-empty mt-2">No meeting times are listed.</p>
+            <% } %>
+          </div>
+        </div>
+      </section>
+      <script type="module" src="/js/directory-filter.js"></script>
+    <% } else { %>
+      <%- include("teacher/no-groups") %>
+    <% } %>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

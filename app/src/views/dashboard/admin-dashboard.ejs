@@ -1,0 +1,162 @@
+<%- include("../partials/header") %>
+
+<main class="dashboard-page admin-dashboard wrap grid items-start gap-10">
+  <nav class="dashboard-nav" aria-label="Admin dashboard">
+    <p class="dashboard-nav-heading">Administration</p>
+    <div class="dashboard-nav-links flex flex-wrap gap-2">
+      <a href="#directory">Directory</a>
+      <a href="#accounts">Accounts</a>
+      <a href="#groups">Class groups</a>
+      <a href="#timetable">Timetable</a>
+    </div>
+  </nav>
+
+  <div class="min-w-0">
+    <header class="dashboard-heading">
+      <h1 class="page-title">Admin dashboard</h1>
+      <p class="page-description mt-4">Look up class groups, teachers, and students.</p>
+    </header>
+    <% if (!enabledForms.length) { %>
+      <p class="admin-save-notice form-hint mt-5">You can browse the directory. Saving changes is currently unavailable.</p>
+    <% } %>
+
+    <%- include("admin/directory") %>
+
+    <section id="accounts" class="dashboard-section mt-10" aria-labelledby="accounts-heading">
+      <h2 id="accounts-heading" class="page-section-title">Accounts</h2>
+      <div class="admin-operations mt-5">
+        <details class="admin-operation" open>
+          <summary>Create an account</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/accounts" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <%- include("admin/profile-fields", { prefix: "new-account" }) %>
+            <%- include("admin/role-fields", { prefix: "new-account" }) %>
+            <div class="form-field">
+              <label for="new-account-password">Initial password</label>
+              <input id="new-account-password" name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" aria-describedby="new-password-note" required>
+              <p id="new-password-note" class="form-hint">Use at least 12 characters.</p>
+            </div>
+            <%- include("admin/save-button", { operation: "createAccount", label: "Create account" }) %>
+          </form>
+        </details>
+
+        <details class="admin-operation">
+          <summary>Edit a profile</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/accounts/profile" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-field">
+              <label for="edit-account-id">Account ID</label>
+              <input id="edit-account-id" name="accountId" type="number" min="1" step="1" required>
+            </div>
+            <%- include("admin/profile-fields", { prefix: "edit-account" }) %>
+            <%- include("admin/save-button", { operation: "editProfile", label: "Save profile" }) %>
+          </form>
+        </details>
+
+        <details class="admin-operation">
+          <summary>Change an account role</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/accounts/role" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-field">
+              <label for="change-role-account">Account ID</label>
+              <input id="change-role-account" name="accountId" type="number" min="1" step="1" required>
+            </div>
+            <%- include("admin/role-fields", { prefix: "change-role" }) %>
+            <%- include("admin/save-button", { operation: "changeRole", label: "Save role" }) %>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section id="groups" class="dashboard-section mt-10" aria-labelledby="groups-heading">
+      <h2 id="groups-heading" class="page-section-title">Class groups</h2>
+      <div class="admin-operations mt-5">
+        <details class="admin-operation">
+          <summary>Create a group</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/groups" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <%- include("admin/group-fields", { prefix: "new-group", includeTeacher: true }) %>
+            <%- include("admin/save-button", { operation: "createGroup", label: "Create group" }) %>
+          </form>
+        </details>
+
+        <details class="admin-operation">
+          <summary>Edit group details</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/groups/details" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-field">
+              <label for="edit-group-id">Class ID</label>
+              <input id="edit-group-id" name="classId" type="number" min="1" step="1" required>
+            </div>
+            <%- include("admin/group-fields", { prefix: "edit-group", includeTeacher: false }) %>
+            <%- include("admin/save-button", { operation: "editGroup", label: "Save group details" }) %>
+          </form>
+        </details>
+
+        <details class="admin-operation">
+          <summary>Assign or replace a teacher</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/groups/teacher" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="form-field">
+                <label for="assign-teacher-group">Class ID</label>
+                <input id="assign-teacher-group" name="classId" type="number" min="1" step="1" required>
+              </div>
+              <div class="form-field">
+                <label for="assign-teacher-id">Teacher ID</label>
+                <input id="assign-teacher-id" name="teacherId" type="number" min="1" step="1" required>
+              </div>
+            </div>
+            <%- include("admin/save-button", { operation: "assignTeacher", label: "Assign teacher" }) %>
+          </form>
+        </details>
+
+        <details class="admin-operation">
+          <summary>Move a student to another group</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/groups/student" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="form-field">
+                <label for="move-student-id">Student ID</label>
+                <input id="move-student-id" name="studentId" type="number" min="1" step="1" required>
+              </div>
+              <div class="form-field">
+                <label for="move-student-group">New class ID</label>
+                <input id="move-student-group" name="classId" type="number" min="1" step="1" required>
+              </div>
+            </div>
+            <%- include("admin/save-button", { operation: "moveStudent", label: "Move student" }) %>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section id="timetable" class="dashboard-section mt-10" aria-labelledby="timetable-heading">
+      <h2 id="timetable-heading" class="page-section-title">Timetable</h2>
+      <div class="admin-operations mt-5">
+        <details class="admin-operation">
+          <summary>Set a weekly timetable</summary>
+          <form class="admin-form grid gap-5" action="/admin-dashboard/groups/timetable" method="post" data-timetable>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-field">
+              <label for="timetable-group">Class ID</label>
+              <input id="timetable-group" name="classId" type="number" min="1" step="1" required>
+            </div>
+            <p class="form-hint">Include every meeting you want for this group. Saving replaces the existing timetable.</p>
+            <div class="grid gap-4" data-meetings>
+              <%- include("admin/meeting-fields") %>
+            </div>
+            <template data-meeting-template>
+              <%- include("admin/meeting-fields") %>
+            </template>
+            <button class="button button-outline justify-self-start" type="button" data-add-meeting>Add meeting</button>
+            <%- include("admin/save-button", { operation: "saveTimetable", label: "Save timetable" }) %>
+          </form>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="/js/admin-dashboard.js"></script>
+<%- include("../partials/footer") %>

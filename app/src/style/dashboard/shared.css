@@ -25,6 +25,15 @@
 .dashboard-heading .page-title {
   @apply text-[clamp(2.5rem,_4.2vw,_3.75rem)];
 }
+.teacher-group-picker {
+  @apply flex flex-wrap items-end gap-3;
+}
+.teacher-group-picker .form-field {
+  @apply w-full max-w-80;
+}
+.teacher-group-picker .button {
+  @apply min-h-11;
+}
 .dashboard-section {
   @apply scroll-mt-6;
 }
