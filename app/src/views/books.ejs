@@ -38,17 +38,29 @@
       </div>
       <% if (books.length) { %>
         <div class="book-grid grid">
-          <% for (const book of books) { %>
+          <% for (const [index, book] of books.entries()) { %>
             <article class="book-card min-w-0">
               <div class="book-image relative flex items-center justify-center">
                 <span class="book-level"><%= book.level %></span>
                 <% if (book.cover) { %>
-                  <img class="max-h-full max-w-full object-contain" src="<%= book.cover %>" alt="Cover of <%= book.title %>" loading="lazy">
+                  <%- include("partials/book-cover", {
+                    cover: book.cover, alt: "Cover of " + book.cover.title, lazy: index >= 3,
+                    imageClass: "max-h-full max-w-full object-contain",
+                    sizes: "(max-width: 560px) 125px, 155px",
+                  }) %>
                 <% } else { %>
                   <span class="text-sm text-neutral-400">Cover unavailable</span>
                 <% } %>
               </div>
-              <div class="book-card-body"><h3><%= book.title %></h3></div>
+              <div class="book-card-body">
+                <h3><%= book.title %></h3>
+                <% if (book.pdfKey) { %>
+                  <a class="book-open" href="/book/<%= book.id %>/open"
+                    aria-label="Open book: <%= book.title %>">Open book</a>
+                <% } else { %>
+                  <p class="book-unavailable">PDF unavailable</p>
+                <% } %>
+              </div>
             </article>
           <% } %>
         </div>
@@ -58,7 +70,7 @@
             <h3>No books match these filters</h3>
             <p><a class="page-text-link" href="/book">Clear filters</a></p>
           <% } else { %>
-            <h3>No books are listed yet</h3>
+            <h3>No course books are available to your account yet</h3>
           <% } %>
         </div>
       <% } %>

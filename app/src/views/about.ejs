@@ -1,51 +1,74 @@
 <%- include("partials/header") %>
 
-<main class="about-page wrap">
-  <section class="about-intro grid items-center gap-12" aria-labelledby="about-heading">
+<main class="about-page wrap" aria-labelledby="about-heading">
+  <div class="about-intro">
     <div>
       <h1 id="about-heading" class="page-title">About English Land</h1>
-      <p class="page-description mt-6">Find English classes by level and compare teachers, meeting times, and monthly prices.</p>
-      <div class="mt-8 flex flex-wrap items-center gap-6">
+      <p class="page-description mt-5">Find English classes by level, teacher, and weekly schedule.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
         <a class="button button-accent" href="/classes">View class schedule</a>
-        <% if (isAuthenticated) { %>
-          <a class="page-text-link" href="/book">Browse course books</a>
-        <% } %>
+        <a class="page-text-link" href="#levels-heading">Explore levels <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <figure class="about-bookshelf">
-      <div class="grid grid-cols-2 gap-5">
-        <img src="/images/covers/gateway-a1.jpg" alt="Gateway to the World A1 student book" width="300" height="400">
-        <img src="/images/covers/voices-a2.jpg" alt="Voices Elementary A2 student book" width="300" height="400">
-        <img src="/images/covers/voices-b1.jpg" alt="Voices Intermediate Plus B1 student book" width="300" height="400" loading="lazy">
-        <img src="/images/covers/ready-b2.jpg" alt="Ready for B2 First student book" width="300" height="400" loading="lazy">
-      </div>
-      <figcaption class="mt-6">Examples from the course book catalogue.</figcaption>
-    </figure>
-  </section>
 
-  <section class="about-learning grid gap-12" aria-labelledby="learning-heading">
-    <div>
-      <h2 id="learning-heading" class="page-section-title">How classes work</h2>
-      <p class="page-description mt-5">Each group has its own teacher and timetable. Multiple groups can share the same level.</p>
-    </div>
-    <ol class="about-steps grid gap-8">
-      <li><h3>Compare groups</h3><p>Use the class schedule to find a group by level, meeting times, and course dates.</p></li>
+    <section id="contact" class="about-contact" aria-labelledby="about-contact-heading">
+      <h2 id="about-contact-heading" class="page-section-title">Contact English Land</h2>
+      <p class="about-contact-note">Demo contact details</p>
+      <dl>
+        <div>
+          <dt>Address</dt>
+          <dd>Calle Aula de Ejemplo 120<br>La Molina, Lima, Perú</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>+51 1 XXX XXXX</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>contact@<wbr>englishland.example</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Monday–Friday, 9 a.m.–6 p.m. Lima time</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="about-learning" aria-labelledby="learning-heading">
+    <h2 id="learning-heading" class="page-section-title">How classes work</h2>
+    <ol class="about-steps" role="list">
+      <li><h3>Compare groups</h3><p>Compare teachers, monthly prices, and meeting times for your level.</p></li>
       <li><h3>Sign in</h3><p>Use the account provided by your course administrator.</p></li>
-      <li><h3>Find course books</h3><p>Once signed in, browse the catalogue by series or search by title or level.</p></li>
+      <li><h3>Find your book</h3><p>Open the course book assigned to your group.</p></li>
     </ol>
   </section>
 
-  <section class="about-levels" aria-labelledby="levels-heading">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div><h2 id="levels-heading" class="page-section-title">English levels</h2></div>
-      <a class="page-text-link" href="/classes">See the class schedule</a>
-    </div>
-    <dl class="mt-10 grid gap-8 sm:grid-cols-3">
-      <div><dt>A1 & A2</dt><dd>Build your foundations and get comfortable with everyday English.</dd></div>
-      <div><dt>B1 & B2</dt><dd>Develop your ideas and use English with more independence.</dd></div>
-      <div><dt>C1 & C2</dt><dd>Work with detail, nuance, and more demanding language.</dd></div>
-    </dl>
-  </section>
+  <div class="about-programme">
+    <section class="about-levels" aria-labelledby="levels-heading">
+      <h2 id="levels-heading" class="page-section-title">English levels</h2>
+      <dl>
+        <div><dt>A1–A2</dt><dd>Build your foundations and get comfortable with everyday English.</dd></div>
+        <div><dt>B1–B2</dt><dd>Develop your ideas and use English with more independence.</dd></div>
+        <div><dt>C1–C2</dt><dd>Work with detail, nuance, and more demanding language.</dd></div>
+      </dl>
+    </section>
+
+    <section class="about-bookshelf" aria-labelledby="about-books-heading">
+      <h2 id="about-books-heading" class="page-section-title">Course books</h2>
+      <div class="about-cover-grid">
+        <% for (const cover of Object.values(bookCovers)) { %>
+          <%- include("partials/book-cover", {
+            cover, alt: cover.title + " student book", lazy: true, imageClass: "",
+            sizes: "(max-width: 480px) 80px, (max-width: 850px) 105px, 125px",
+          }) %>
+        <% } %>
+      </div>
+      <% if (isAuthenticated) { %>
+        <a class="page-text-link mt-5 inline-block" href="/book">Browse course books</a>
+      <% } %>
+    </section>
+  </div>
 </main>
 
 <%- include("partials/footer") %>

@@ -12,6 +12,7 @@ import { showInternalError } from "./controllers/errorController.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
 import { loadViewerRole } from "./middleware/roleAccess.js";
+import { bookCovers } from "./models/bookCovers.js";
 
 
 
@@ -26,6 +27,7 @@ app.locals.loginError = "";
 app.locals.openLogin = false;
 app.locals.csrfToken = "";
 app.locals.isAuthenticated = false;
+app.locals.bookCovers = bookCovers;
 
 // Render forwards HTTPS requests through its proxy.
 if (process.env.NODE_ENV === "production") {

@@ -64,10 +64,10 @@
   @apply grid-cols-3 gap-4.5;
 }
 .book-card {
-  @apply bg-surface border border-[#2b2b2f] rounded-[14px] p-3.5;
+  @apply flex flex-col bg-surface border border-[#2b2b2f] rounded-[14px] p-3.5;
 }
 .book-image {
-  @apply h-55 p-3.5 rounded-[9px] bg-raised;
+  @apply h-55 shrink-0 p-3.5 rounded-[9px] bg-raised;
 }
 .book-image img {
   @apply shadow-[0_5px_20px_#0006];
@@ -82,10 +82,17 @@
   @apply right-3 bg-[#080809] text-white;
 }
 .book-card-body {
-  @apply pt-[15px] px-[3px] pb-0.5;
+  @apply flex flex-1 flex-col items-start gap-3 pt-[15px] px-[3px] pb-0.5;
 }
-.book-type {
-  @apply text-[#b9b6b8] mt-0 mx-0 mb-[5px] text-[.75rem];
+.book-open {
+  @apply mt-auto grid min-h-10 w-full place-items-center rounded-lg bg-[#2b2519] p-2.5
+    text-center text-[.8rem] font-bold text-[#efd192];
+}
+.book-open:hover {
+  @apply bg-[#3c3220] underline underline-offset-3;
+}
+.book-unavailable {
+  @apply mt-auto min-h-10 content-center text-muted text-sm;
 }
 .book-card h3 {
   @apply min-h-11.5 m-0 text-[.98rem] leading-[1.4];

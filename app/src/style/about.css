@@ -1,93 +1,93 @@
 .about-page {
-  @apply pb-24;
+  @apply pb-20;
+}
+.about-intro,
+.about-programme {
+  @apply grid grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)] items-center gap-[clamp(1.75rem,_6vw,_5.5rem)];
 }
 .about-intro {
-  @apply grid-cols-[1.1fr_.9fr] py-20;
+  @apply pt-[clamp(3rem,_6vw,_5.5rem)] pb-[clamp(2.5rem,_5vw,_4.5rem)];
 }
 .about-intro .page-title {
   @apply max-w-[12ch];
 }
 .about-intro .page-description {
-  @apply max-w-[47ch];
+  @apply max-w-[38ch];
 }
-.about-bookshelf {
-  @apply m-0 p-8 rounded-2xl bg-raised;
+.about-contact {
+  @apply scroll-mt-6 rounded-r-xl border-l-2 border-contrast bg-surface p-[clamp(1.125rem,_3vw,_2.25rem)];
 }
-.about-bookshelf img {
-  @apply w-full h-47.5 object-contain [transition:transform_.25s_ease-out];
+.about-contact-note {
+  @apply mt-2 text-sm text-muted;
 }
-.about-bookshelf img:nth-child(even) {
-  @apply [transform:translateY(8px)];
+.about-contact dl {
+  @apply mt-5 grid gap-y-3;
 }
-.about-bookshelf:hover img:nth-child(odd) {
-  @apply [transform:translateY(-4px)];
+.about-contact dl > div {
+  @apply grid grid-cols-[4rem_minmax(0,_1fr)] gap-x-3;
 }
-.about-bookshelf figcaption {
-  @apply text-muted text-center text-[.875rem];
+.about-contact dt {
+  @apply text-sm font-medium leading-relaxed text-muted;
+}
+.about-contact dd {
+  @apply m-0 text-[.95rem] leading-relaxed wrap-anywhere;
 }
 .about-learning {
-  @apply grid-cols-[1fr_1fr] pt-12 pb-20;
-}
-.about-learning > div {
-  @apply max-w-[43ch];
+  @apply border-y border-raised py-8;
 }
 .about-steps {
-  @apply pl-6;
-}
-.about-steps li {
-  @apply pl-3;
-}
-.about-steps li::marker {
-  @apply text-contrast font-[650];
+  @apply mt-5 grid grid-cols-3 gap-x-8 gap-y-5;
 }
 .about-steps h3 {
-  @apply m-0 text-[1.125rem] font-[650];
+  @apply text-base font-semibold;
 }
 .about-steps p {
-  @apply max-w-[49ch] mt-2.5 text-muted leading-[1.7];
+  @apply mt-1.5 max-w-[36ch] text-sm leading-relaxed text-muted;
 }
-.about-levels {
-  @apply p-10 rounded-2xl bg-surface;
+.about-programme {
+  @apply pt-11;
+}
+.about-programme h2 {
+  @apply scroll-mt-6;
+}
+.about-levels dl {
+  @apply mt-6 grid gap-y-6;
+}
+.about-levels dl > div {
+  @apply grid grid-cols-[4.75rem_minmax(0,_1fr)] gap-x-4;
 }
 .about-levels dt {
-  @apply text-contrast text-[1.5rem] font-[650];
+  @apply text-lg font-semibold text-contrast;
 }
 .about-levels dd {
-  @apply max-w-[32ch] mt-3 mx-0 mb-0 text-muted leading-[1.65];
+  @apply m-0 max-w-[36ch] text-[.95rem] leading-relaxed text-muted;
+}
+.about-bookshelf {
+  @apply rounded-2xl bg-surface p-[clamp(1rem,_3vw,_2rem)];
+}
+.about-cover-grid {
+  @apply mt-5 grid grid-cols-3 gap-x-3 gap-y-4;
+}
+.about-cover-grid img {
+  @apply h-[clamp(6.25rem,_12vw,_9.25rem)] w-full object-contain;
 }
 
-@media (max-width: 850px) {
-  .about-intro {
-    @apply gap-8;
-  }
-  .about-bookshelf {
-    @apply p-5.5;
-  }
-  .about-bookshelf img {
-    @apply h-37.5;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .about-page {
     @apply pb-14;
   }
-  .about-intro, .about-learning {
-    @apply grid-cols-[1fr];
-  }
-  .about-intro {
-    @apply py-12;
-  }
-  .about-bookshelf {
-    @apply max-w-105;
-  }
-  .about-bookshelf img {
-    @apply h-40;
+  .about-intro,
+  .about-programme,
+  .about-steps {
+    @apply grid-cols-1;
   }
   .about-learning {
-    @apply pt-6 pb-12 gap-7;
+    @apply py-6;
   }
-  .about-levels {
-    @apply p-6.5;
+  .about-programme {
+    @apply pt-8;
+  }
+  .about-cover-grid img {
+    @apply h-auto max-h-34 aspect-[.72];
   }
 }

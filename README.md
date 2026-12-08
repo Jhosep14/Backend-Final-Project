@@ -8,10 +8,10 @@ This project is an English classroom website built with an MVC structure and ser
 
 | Role | Access |
 | --- | --- |
-| Visitor | Public pages, including the Classes schedule |
-| Student | Books and personal account settings |
-| Teacher | Books, personal settings, and student rosters for their groups at `/dashboard` |
-| Admin | Books, personal settings, and the admin dashboard at `/admin-dashboard` |
+| Visitor | Public pages, including the Classes schedule and About Us |
+| Student | Their class group's book and personal account settings |
+| Teacher | Books and student rosters for their groups, plus personal account settings |
+| Admin | All course books, personal settings, and the admin dashboard at `/admin-dashboard` |
 
 Direct requests for Books or a dashboard return `401` when signed out. A signed-in user without the required dashboard role receives `403`. The old `/dashboard/admin-panel` URL redirects teachers to `/dashboard`.
 
@@ -19,7 +19,7 @@ The admin Directory lists class groups, teachers, and students. Filter class gro
 
 Each student belongs to one class group. Groups can share a level, such as A1 Morning and A1 Evening. Each group has a unique class code, one teacher, and one book. A teacher can teach multiple groups.
 
-The available books cover levels A1, A2, B1, and B2. C1 and C2 books are planned for later. Users will be able to change their profile photos and read books on the website.
+The catalogue includes covers for A1 through C2. **Open book** appears when a PDF is linked to a book. The C1 and C2 records currently have covers only. About Us shows fictional La Molina contact details at `/about#contact`.
 
 ## Technologies
 
@@ -32,6 +32,8 @@ The available books cover levels A1, A2, B1, and B2. C1 and C2 books are planned
 - **Deployment:** Render
 
 PostgreSQL stores book and user records, including paths to files in Supabase Storage.
+
+Book PDFs are served through short-lived signed URLs. Store the files in a private Supabase bucket and set `SUPABASE_BOOKS_BUCKET` if its name differs from the default `book-pdfs`. Each book's `book_pdf_key` is the file path inside that bucket.
 
 ## Current Project Layout
 
