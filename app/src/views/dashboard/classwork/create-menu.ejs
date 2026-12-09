@@ -1,0 +1,82 @@
+<%
+  const options = viewerRole === "teacher" ? [
+    { id: "unit", label: "Create a new unit", fields: ["title"] },
+    { id: "post", label: "Add a new post", fields: ["unit", "title", "message"] },
+    { id: "material", label: "Add a new material", fields: ["unit", "title", "description", "file"] },
+    { id: "worksheet", label: "Add a worksheet", fields: ["unit", "title", "instructions", "file", "deadline"] },
+    { id: "external-link", label: "Add an external link", fields: ["unit", "title", "url"] },
+    { id: "video-link", label: "Add a video link", fields: ["unit", "title", "url"] },
+  ] : [
+    { id: "student-link", label: "Add a link", fields: ["activity", "url"] },
+    { id: "student-file", label: "Add a file", fields: ["activity", "file"] },
+  ];
+  const student = viewerRole === "student";
+  const textFields = { message: "Message", description: "Description (optional)", instructions: "Instructions" };
+%>
+<details class="classwork-create" data-classwork-menu>
+  <summary class="button button-accent"><span aria-hidden="true">+</span> Create</summary>
+  <ul class="classwork-create-options" role="list">
+    <% for (const option of options) { %>
+      <li><button type="button" data-classwork-open="<%= option.id %>" aria-haspopup="dialog" aria-controls="classwork-editor"><%= option.label %></button></li>
+    <% } %>
+  </ul>
+</details>
+
+<dialog class="classwork-editor" id="classwork-editor" aria-label="Classwork editor" data-classwork-editor>
+  <% for (const option of options) { %>
+    <section data-classwork-panel="<%= option.id %>" hidden>
+      <div class="classwork-heading-row">
+        <h2 class="page-section-title" id="classwork-title-<%= option.id %>"><%= option.label %></h2>
+        <button type="button" class="classwork-close-editor" data-classwork-close>Close</button>
+      </div>
+
+      <%# Connect an action and enable the submit button when the corresponding route is ready. %>
+      <form class="classwork-form" method="post" enctype="multipart/form-data" data-classwork-draft="<%= option.id %>">
+        <% for (const field of option.fields) {
+          const id = "classwork-" + option.id + "-" + field;
+        %>
+          <div class="form-field">
+            <% if (field === "unit") { %>
+              <label for="<%= id %>">Unit</label>
+              <select id="<%= id %>" name="unitId" required>
+                <option value="">Choose a unit</option>
+                <% for (const unit of units) { %>
+                  <option value="<%= unit.id %>"><%= unit.title %></option>
+                <% } %>
+              </select>
+            <% } else if (field === "activity") { %>
+              <label for="<%= id %>">Activity</label>
+              <select id="<%= id %>" name="activityId" required>
+                <option value="">Choose an activity</option>
+                <% for (const activity of activities.filter(item => !item.closed)) { %>
+                  <option value="<%= activity.id %>"><%= activity.title %></option>
+                <% } %>
+              </select>
+            <% } else if (field === "title") { %>
+              <label for="<%= id %>"><%= option.id === "unit" ? "Unit title" : "Title" %></label>
+              <input id="<%= id %>" name="title" maxlength="120" required>
+            <% } else if (Object.hasOwn(textFields, field)) { %>
+              <label for="<%= id %>"><%= textFields[field] %></label>
+              <textarea id="<%= id %>" name="<%= field %>" rows="3" maxlength="4000"<% if (field !== "description") { %> required<% } %>></textarea>
+            <% } else if (field === "url") { %>
+              <label for="<%= id %>"><%= option.id === "video-link" ? "Video URL" : "URL" %></label>
+              <input id="<%= id %>" name="url" type="url" placeholder="https://example.com" required>
+            <% } else if (field === "file") { %>
+              <label for="<%= id %>"><%= option.id === "material" ? "Study guide" : "File" %></label>
+              <input id="<%= id %>" name="file" type="file" required
+                <% if (student) { %>accept=".pdf,.doc,.docx,.odt,.txt,.rtf,image/*" aria-describedby="<%= id %>-hint" data-classwork-file-limit<% } %>>
+              <% if (student) { %>
+                <p id="<%= id %>-hint" class="form-hint">PDF, document, or photo. Up to 5 MB per file.</p>
+                <p class="text-sm text-rose-300 mt-1" data-classwork-file-error role="alert" hidden>Choose a file no larger than 5 MB.</p>
+              <% } %>
+            <% } else if (field === "deadline") { %>
+              <label for="<%= id %>">Deadline (optional, Lima time)</label>
+              <input id="<%= id %>" name="dueAt" type="datetime-local">
+            <% } %>
+          </div>
+        <% } %>
+        <button class="button button-accent" type="submit" disabled><%= student ? "Add to activity" : "Save" %></button>
+      </form>
+    </section>
+  <% } %>
+</dialog>

@@ -1,6 +1,9 @@
 import { getClasses, getClassByLevel } from "../models/classesModel.js";
+import supabase from "../db/supabase.js";
 
-export async function showClasses(req, res) {
+const teacherPhotos = supabase.storage.from("profile-photos");
+
+export async function showCourses(req, res) {
     const { search = "", level: requestedLevel = "All" } = res.locals.filter || {};
 
     const allClasses = await getClasses();
@@ -15,9 +18,18 @@ export async function showClasses(req, res) {
         level: activeLevel
     });
 
-    res.render("classes", {
-        title: "Class schedule",
-        classes,
+    const photoKeys = [...new Set(classes.map(group => group.teacherPhotoKey).filter(Boolean))];
+    const { data: signedPhotos } = photoKeys.length
+        ? await teacherPhotos.createSignedUrls(photoKeys, 300)
+        : { data: [] };
+    const photoUrls = new Map((signedPhotos ?? []).map(photo => [photo.path, photo.signedUrl]));
+
+    res.render("courses", {
+        title: "Courses",
+        classes: classes.map(group => ({
+            ...group,
+            teacherPhotoUrl: photoUrls.get(group.teacherPhotoKey),
+        })),
         allClasses,
         levels,
         activeLevel,

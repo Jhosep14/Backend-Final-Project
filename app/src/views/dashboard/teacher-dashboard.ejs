@@ -11,6 +11,15 @@
     <% if (group) { %>
       <%- include("teacher/group-picker") %>
 
+      <% if (group.activitiesUrl) { %>
+        <section class="dashboard-section classwork-panel mt-8" aria-labelledby="teacher-classwork-heading">
+          <h2 id="teacher-classwork-heading" class="page-section-title">Classwork</h2>
+          <div class="classwork-teacher-actions">
+            <a class="button button-outline" href="<%= group.activitiesUrl %>">Open classwork</a>
+          </div>
+        </section>
+      <% } %>
+
       <section class="dashboard-section mt-8" aria-labelledby="teacher-roster-heading" data-directory-filter="students">
         <h2 id="teacher-roster-heading" class="page-section-title wrap-anywhere"><%= group.name %></h2>
         <p class="form-hint mt-2"><%= resources.students.length %> enrolled · <%= group.level %> · <%= group.code %></p>

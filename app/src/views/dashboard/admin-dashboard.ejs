@@ -75,7 +75,7 @@
           <summary>Create a group</summary>
           <form class="admin-form grid gap-5" action="/admin-dashboard/groups" method="post">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <%- include("admin/group-fields", { prefix: "new-group", includeTeacher: true }) %>
+            <%- include("admin/group-fields", { prefix: "new-group", includeTeacher: true, periods: directory.periods }) %>
             <%- include("admin/save-button", { operation: "createGroup", label: "Create group" }) %>
           </form>
         </details>
@@ -88,7 +88,7 @@
               <label for="edit-group-id">Class ID</label>
               <input id="edit-group-id" name="classId" type="number" min="1" step="1" required>
             </div>
-            <%- include("admin/group-fields", { prefix: "edit-group", includeTeacher: false }) %>
+            <%- include("admin/group-fields", { prefix: "edit-group", includeTeacher: false, periods: directory.periods }) %>
             <%- include("admin/save-button", { operation: "editGroup", label: "Save group details" }) %>
           </form>
         </details>

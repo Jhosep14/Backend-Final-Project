@@ -1,4 +1,4 @@
-export function classesFilter(req, res, next) {
+export function coursesFilter(req, res, next) {
     const search = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 25) : "";
     
     const level = typeof req.query.level === "string" 

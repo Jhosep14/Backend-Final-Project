@@ -15,7 +15,7 @@
         %>
           <li>
             <a class="class-filter-link flex items-center justify-between gap-2"
-              href="/classes?level=<%= encodeURIComponent(level) %><%= search ? '&q=' + encodeURIComponent(search) : '' %>"
+              href="/courses?level=<%= encodeURIComponent(level) %><%= search ? '&q=' + encodeURIComponent(search) : '' %>"
               <% if (level === activeLevel) { %>aria-current="page"<% } %>>
               <span><%= level === "All" ? "All levels" : level %></span>
               <span class="class-filter-count text-xs tabular-nums"><%= count %></span>
@@ -41,7 +41,7 @@
                 <div><dt>Group code</dt><dd><%= group.code %></dd></div>
                 <div><dt>Teacher</dt><dd><%= group.teacher %></dd></div>
                 <div><dt>Duration</dt><dd><%= group.duration %></dd></div>
-                <div class="col-span-full">
+                <div class="class-card-dates col-span-full">
                   <dt>Dates</dt>
                   <dd><time datetime="<%= group.startDate %>"><%= group.startDate %></time>
                     to <time datetime="<%= group.endDate %>"><%= group.endDate %></time></dd>
@@ -49,6 +49,11 @@
               </dl>
 
               <div class="class-card-schedule mt-5 pt-4 text-sm">
+                <span class="class-teacher-photo" aria-hidden="true">
+                  <img src="<%= group.teacherPhotoUrl || '/images/teacher-avatar.webp' %>"
+                    width="100" height="100" alt="" loading="lazy" decoding="async"
+                    <% if (group.teacherPhotoUrl) { %>onerror="this.onerror = null; this.src = '/images/teacher-avatar.webp'"<% } %>>
+                </span>
                 <h4 class="mb-2 font-semibold">Weekly meetings</h4>
                 <% if (group.schedule.length) { %>
                   <ul>
@@ -70,7 +75,7 @@
         <div class="class-card p-6">
           <% if (allClasses.length) { %>
             <h3 class="text-xl font-semibold">No groups match these filters</h3>
-            <a class="class-reset mt-3 inline-block font-semibold underline underline-offset-4" href="/classes">Show all groups</a>
+            <a class="class-reset mt-3 inline-block font-semibold underline underline-offset-4" href="/courses">Show all groups</a>
           <% } else { %>
             <h3 class="text-xl font-semibold">No class groups are listed yet</h3>
           <% } %>

@@ -1,0 +1,45 @@
+<%
+  const itemLabels = {
+    post: "Post", material: "Study guide", worksheet: "Worksheet",
+    link: "External link", video: "Video", activity: "Activity",
+  };
+%>
+<% for (const unit of units) { %>
+  <section class="classwork-unit" aria-labelledby="classwork-unit-<%= unit.id %>">
+    <h3 class="classwork-unit-title" id="classwork-unit-<%= unit.id %>"><%= unit.title %></h3>
+    <% if (unit.items?.length) { %>
+      <% for (const item of unit.items) { %>
+        <article class="classwork-unit-item">
+          <p class="text-sm text-muted"><%= itemLabels[item.type] || "Classwork" %></p>
+          <h4 class="font-semibold wrap-anywhere"><%= item.title %></h4>
+          <% if (item.description) { %>
+            <p class="classwork-instructions"><%= item.description %></p>
+          <% } %>
+          <% if (item.type === "post") { %>
+            <details class="classwork-submissions">
+              <summary>Replies (<%= item.replies?.length || 0 %>)</summary>
+              <ul class="classwork-submission-list" role="list">
+                <% for (const reply of item.replies || []) { %>
+                  <li><p class="font-semibold"><%= reply.author %></p><p class="classwork-instructions"><%= reply.message %></p></li>
+                <% } %>
+              </ul>
+              <% if (viewerRole === "student") { %>
+                <%# Connect this form to the post reply route when it is available. %>
+                <form method="post" class="classwork-form" data-classwork-draft="reply">
+                  <input type="hidden" name="postId" value="<%= item.id %>">
+                  <div class="form-field">
+                    <label for="post-reply-<%= item.id %>">Write a reply</label>
+                    <textarea id="post-reply-<%= item.id %>" name="message" rows="2" maxlength="2000" required></textarea>
+                  </div>
+                  <button type="submit" class="button button-outline" disabled>Reply</button>
+                </form>
+              <% } %>
+            </details>
+          <% } %>
+        </article>
+      <% } %>
+    <% } else { %>
+      <p class="classwork-unit-item text-sm text-muted">No items in this unit yet.</p>
+    <% } %>
+  </section>
+<% } %>

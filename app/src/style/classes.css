@@ -45,8 +45,32 @@
   @apply mt-[.2rem] wrap-anywhere;
 }
 
+.class-card {
+  --teacher-photo-offset: clamp(.5rem, 7vw, 2.25rem);
+}
+
+.class-card-dates {
+  padding-inline-end: calc(var(--teacher-photo-offset) + 4.875rem);
+}
+
+.class-teacher-photo {
+  @apply absolute -top-[3.875rem] z-1 grid size-25 place-items-center overflow-hidden rounded-full
+    border-2 border-surface bg-raised;
+  inset-inline-end: calc(var(--teacher-photo-offset) - 1.875rem);
+}
+
+.class-teacher-photo img {
+  @apply absolute inset-0 size-full object-cover;
+}
+
 .class-card-schedule {
-  @apply border-t border-[#343438];
+  @apply relative border-t border-[#343438];
+}
+
+@media (max-width: 560px) {
+  .classes-layout {
+    @apply flex-col items-stretch gap-5;
+  }
 }
 
 @media (min-width: 48rem) {

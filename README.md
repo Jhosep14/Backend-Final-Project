@@ -8,16 +8,16 @@ This project is an English classroom website built with an MVC structure and ser
 
 | Role | Access |
 | --- | --- |
-| Visitor | Public pages, including the Classes schedule and About Us |
-| Student | Their class group's book and personal account settings |
-| Teacher | Books and student rosters for their groups, plus personal account settings |
-| Admin | All course books, personal settings, and the admin dashboard at `/admin-dashboard` |
+| Visitor | Public pages, including Courses and About Us |
+| Student | Their assigned course book and personal account settings |
+| Teacher | Their groups, course books, student rosters, and personal account settings |
+| Admin | All groups, course books, personal settings, and the admin dashboard at `/admin-dashboard` |
 
-Direct requests for Books or a dashboard return `401` when signed out. A signed-in user without the required dashboard role receives `403`. The old `/dashboard/admin-panel` URL redirects teachers to `/dashboard`.
+Public Courses is available at `/courses`. Direct requests for Books or a dashboard return `401` when signed out. A signed-in user without the required dashboard role receives `403`. Both `/dashboard` and `/dashboard/admin-panel` redirect teachers to `/teacher-dashboard`. Account settings are at `/dashboard/settings`.
 
 The admin Directory lists class groups, teachers, and students. Filter class groups by level, group, or search text. Search Teachers by name, email, or ID. The admin forms accept input and will save once their database handlers are connected.
 
-Each student belongs to one class group. Groups can share a level, such as A1 Morning and A1 Evening. Each group has a unique class code, one teacher, and one book. A teacher can teach multiple groups.
+Each student belongs to one class group. Groups can share a level, such as `A1 Basic - Group A` and `A1 Basic - Group B`. Each group has a unique class code, one teacher, and one book. A teacher can teach multiple groups.
 
 The catalogue includes covers for A1 through C2. **Open book** appears when a PDF is linked to a book. The C1 and C2 records currently have covers only. About Us shows fictional La Molina contact details at `/about#contact`.
 
@@ -34,6 +34,14 @@ The catalogue includes covers for A1 through C2. **Open book** appears when a PD
 PostgreSQL stores book and user records, including paths to files in Supabase Storage.
 
 Book PDFs are served through short-lived signed URLs. Store the files in a private Supabase bucket and set `SUPABASE_BOOKS_BUCKET` if its name differs from the default `book-pdfs`. Each book's `book_pdf_key` is the file path inside that bucket.
+
+## Classwork
+
+The Classroom layout is in `app/src/views/classroom.ejs`. Its cards accept an `activitiesUrl` on each group record, along with optional `latestUnitTitle` and `latestActivityTitle` fields. The student Assessment card accepts an `assessmentUrl` view local for the external exam. The Activities view holds study guides, worksheets, and posts within each unit.
+
+The Activities template includes draft layouts for teacher creation, student links and files, and post replies. The student file picker checks 5 MB per file. To connect a draft, set the form's action and enable its submit button. Each form is identified by its `data-classwork-draft` attribute.
+
+The Activities template accepts an optional `units` array. Each unit has an `id`, a `title`, and an `items` array. Each item has an `id`, `type`, `title`, and optional `description`. A post can also supply `replies` with an `author` and `message` for each reply.
 
 ## Current Project Layout
 
@@ -62,9 +70,41 @@ Some folders are currently empty and will be developed as the project progresses
 
 ## Database Relationships
 
-The diagram shows the core classroom tables and their foreign keys. The [multiple groups migration](app/src/db/migrations/001_allow_multiple_groups_per_level.sql) allows `classes.class_level` to repeat. Student enrollments, teacher assignments, and weekly meetings still point to a specific group by ID.
+The [multiple groups migration](app/src/db/migrations/001_allow_multiple_groups_per_level.sql) allows `classes.class_level` to repeat. Student enrollments, teacher assignments, and weekly meetings point to a group by ID.
 
-![Classroom database relationship diagram](docs/images/classroom-database-relationships.png)
+The [class periods migration](app/src/db/migrations/004_class_periods.sql) adds editable periods. The 2027 periods run February–July and August–December. The [Activities migration](app/src/db/migrations/005_activities_panel.sql) allows group letters A–Z and keeps each letter unique within its level and period. It removes the two retired tables and brings other databases up to the schema applied through TablePlus. Apply it after migrations 001–004. The migration recognizes the schema already applied through TablePlus.
+
+The draft admin group forms use `periodId` and `groupLetter`. When connecting the save handlers, use the selected period for the group's dates and duration.
+
+```mermaid
+erDiagram
+    ROLES ||--o{ USERS : grants
+    USERS ||--o| USER_INFO : has
+    USERS ||--o| TEACHER_INFO : qualifies
+    TEACHER_INFO ||--o{ CLASSES : teaches
+    BOOK_INFO ||--o{ CLASSES : supplies
+    CLASS_PERIODS o|--o{ CLASSES : schedules
+    CLASSES o|--o{ USERS : enrolls
+    CLASSES ||--o| CLASS_INFO : names
+    CLASSES ||--o{ CLASS_SCHEDULE : meets
+```
+
+```mermaid
+erDiagram
+    CLASSES ||--o{ CLASS_UNITS : contains
+    CLASS_UNITS ||--o{ CLASS_MATERIALS : contains
+    CLASS_UNITS ||--o{ CLASS_ACTIVITIES : contains
+    CLASS_UNITS ||--o{ CLASS_POSTS : contains
+    CLASS_UNITS ||--o{ CLASS_LINKS : contains
+    CLASS_POSTS ||--o{ CLASS_POST_REPLIES : receives
+    CLASS_ACTIVITIES ||--o{ CLASS_SUBMISSIONS : receives
+    USERS ||--o{ CLASS_MATERIALS : uploads
+    USERS ||--o{ CLASS_ACTIVITIES : creates
+    USERS ||--o{ CLASS_POSTS : writes
+    USERS ||--o{ CLASS_LINKS : adds
+    USERS ||--o{ CLASS_POST_REPLIES : replies
+    USERS ||--o{ CLASS_SUBMISSIONS : submits
+```
 
 ## Demo Accounts
 
@@ -72,9 +112,9 @@ Use these accounts to test the roles in the configured PostgreSQL database.
 
 | Role | Sign-in email | What to check |
 | --- | --- | --- |
-| Student | `demo.student@example.test` | Books and enrollment in A1 Demo (`A1-DEMO`) |
-| Teacher | `demo.teacher@example.test` | A1 Demo roster |
-| Admin | `demo.admin@example.test` | Admin dashboard and Directory |
+| Student | `sofia.medina@example.com` | A1 Basic - Group A and its assigned book |
+| Teacher | `valeria.rojas@example.com` | A1 and A2 group rosters |
+| Admin | `daniela.salazar@example.com` | Admin dashboard and Directory |
 
 The generated passwords are in the local, Git-ignored file `output/demo-accounts-credentials.txt`.
 

@@ -1,0 +1,12 @@
+<%
+  const level = String(group.level).trim().toUpperCase();
+  const band = ["A1", "A2"].includes(level) ? "basic"
+    : ["B1", "B2"].includes(level) ? "intermediate"
+    : ["C1", "C2"].includes(level) ? "advanced" : null;
+%>
+<% if (band) { %>
+  <img class="classwork-group-banner" src="/images/classwork/english-<%= band %>.webp"
+    srcset="/images/classwork/english-<%= band %>-720.webp 720w, /images/classwork/english-<%= band %>.webp 1440w"
+    sizes="<%= typeof sizes === 'string' ? sizes : '(max-width: 850px) calc(100vw - 40px), (max-width: 1360px) calc(100vw - 80px), 1280px' %>"
+    width="1440" height="400" alt="" <% if (lazy) { %>loading="lazy" decoding="async"<% } %>>
+<% } %>

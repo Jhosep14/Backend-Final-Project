@@ -1,11 +1,11 @@
 <div class="grid gap-5 sm:grid-cols-2">
   <div class="form-field">
     <label for="<%= prefix %>-name">Group name</label>
-    <input id="<%= prefix %>-name" name="name" placeholder="A1 morning" required>
+    <input id="<%= prefix %>-name" name="name" placeholder="A1 Basic - Group A" required>
   </div>
   <div class="form-field">
     <label for="<%= prefix %>-code">Group code</label>
-    <input id="<%= prefix %>-code" name="code" placeholder="A1-MORNING" required>
+    <input id="<%= prefix %>-code" name="code" placeholder="2027-P1-A1-A" required>
   </div>
   <div class="form-field">
     <label for="<%= prefix %>-level">Level</label>
@@ -21,16 +21,22 @@
     <input id="<%= prefix %>-price" name="monthlyPrice" type="number" min="0" step="0.01" required>
   </div>
   <div class="form-field">
-    <label for="<%= prefix %>-start">Start date</label>
-    <input id="<%= prefix %>-start" name="startDate" type="date" required>
+    <label for="<%= prefix %>-period">Period</label>
+    <select id="<%= prefix %>-period" name="periodId" required>
+      <option value="">Select a period</option>
+      <% for (const period of periods) { %>
+        <option value="<%= period.id %>"><%= period.label %></option>
+      <% } %>
+    </select>
   </div>
   <div class="form-field">
-    <label for="<%= prefix %>-end">End date</label>
-    <input id="<%= prefix %>-end" name="endDate" type="date" required>
-  </div>
-  <div class="form-field">
-    <label for="<%= prefix %>-duration">Duration (months)</label>
-    <input id="<%= prefix %>-duration" name="durationMonths" type="number" min="1" max="32767" step="1" required>
+    <label for="<%= prefix %>-letter">Group letter</label>
+    <select id="<%= prefix %>-letter" name="groupLetter" required>
+      <option value="">Select a group letter</option>
+      <% for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { %>
+        <option value="<%= letter %>">Group <%= letter %></option>
+      <% } %>
+    </select>
   </div>
   <% if (includeTeacher) { %>
     <div class="form-field">

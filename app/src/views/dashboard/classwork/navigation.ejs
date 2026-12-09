@@ -1,0 +1,19 @@
+<nav class="classwork-navigation" aria-label="Classroom navigation">
+  <% if (classroom.url) { %>
+    <a class="page-text-link" href="<%= classroom.url %>">Classroom</a>
+  <% } else { %>
+    <span>Classroom</span>
+  <% } %>
+  <span aria-current="page">Activities</span>
+</nav>
+
+<header class="classwork-page-heading classwork-hero">
+  <%- include("group-banner", { group: classroom, lazy: false }) %>
+  <div class="classwork-hero-copy">
+    <% if (classroom.level && classroom.code) { %>
+      <p class="wrap-anywhere"><%= classroom.level %> · <%= classroom.code %></p>
+    <% } %>
+    <h1 id="classwork-heading" class="page-title wrap-anywhere"><%= classroom.name || "Activities" %></h1>
+    <% if (classroom.period) { %><p><%= classroom.period %></p><% } %>
+  </div>
+</header>

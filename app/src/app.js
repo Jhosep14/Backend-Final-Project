@@ -2,14 +2,16 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "node:url";
 import bookRoutes from "./routes/bookRoutes.js";
-import classRoutes from "./routes/classesRoutes.js";
+import coursesRoutes from "./routes/coursesRoutes.js";
+import classroomRoutes from "./routes/classroomRoutes.js";
 import aboutRoutes from "./routes/aboutRoutes.js";
 import loginRoutes from "./routes/loginRoutes.js";
 import { randomBytes } from "node:crypto";
 import sessionMiddleware from "./middleware/sessionMiddleware.js";
 import errorRoutes from "./routes/errorRoutes.js";
 import { showInternalError } from "./controllers/errorController.js";
-import dashboardRoutes from "./routes/dashboardRoutes.js";
+import legacyDashboardRoutes from "./routes/legacyDashboardRoutes.js";
+import teacherDashboardRoutes from "./routes/teacherDashboardRoutes.js";
 import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
 import { loadViewerRole } from "./middleware/roleAccess.js";
 import { bookCovers } from "./models/bookCovers.js";
@@ -56,10 +58,12 @@ app.use((req, res, next) => {
 app.use(express.static(path.join(currentDir, "../../public")));
 app.use(loadViewerRole);
 app.use("/book", bookRoutes);
-app.use("/classes", classRoutes);
+app.use("/courses", coursesRoutes);
+app.use("/classroom", classroomRoutes);
 app.use("/about", aboutRoutes)
 app.use("/login", loginRoutes)
-app.use("/dashboard", dashboardRoutes);
+app.use("/dashboard", legacyDashboardRoutes);
+app.use("/teacher-dashboard", teacherDashboardRoutes);
 app.use("/admin-dashboard", adminDashboardRoutes);
 
 app.get("/", (req, res) => {

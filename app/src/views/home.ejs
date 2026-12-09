@@ -11,7 +11,7 @@
             <a class="button button-dark" href="/admin-dashboard">Open admin dashboard</a>
           <% } else if (viewerRole === "teacher") { %>
             <p class="hero-description">See the class groups assigned to you and when they meet.</p>
-            <a class="button button-dark" href="/dashboard">Open teacher dashboard</a>
+            <a class="button button-dark" href="/teacher-dashboard">Open teacher dashboard</a>
           <% } else { %>
             <p class="hero-description">Check the class schedule and browse the course books.</p>
             <a class="button button-dark" href="/book">Browse course books</a>
@@ -19,7 +19,7 @@
         <% } else { %>
           <h1 id="home-heading">English classes</h1>
           <p class="hero-description">Compare class levels, teachers, weekly meeting times, and monthly prices.</p>
-          <a class="button button-dark" href="/classes">View class schedule</a>
+          <a class="button button-dark" href="/courses">View class schedule</a>
         <% } %>
       </div>
       <div class="hero-art" aria-hidden="true">

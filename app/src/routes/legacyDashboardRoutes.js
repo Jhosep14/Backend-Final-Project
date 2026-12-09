@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { timingSafeEqual } from "node:crypto";
 import multer from "multer";
-import { showDashboard } from "../controllers/dashboardController.js";
 import { requireRole } from "../middleware/roleAccess.js";
 import {
     showSettings, saveProfile, savePassword, savePhoto,
@@ -41,11 +40,10 @@ function readPhoto(req, res, next) {
     });
 }
 
-const requireTeacherDashboard = requireRole("teacher");
-
-router.get("/", requireTeacherDashboard, showDashboard);
-router.get("/admin-panel", requireTeacherDashboard, (req, res) => {
-    res.redirect("/dashboard");
+router.get(["/", "/admin-panel"], requireRole("teacher"), (req, res) => {
+    const { group } = req.query;
+    const selection = typeof group === "string" ? `?group=${encodeURIComponent(group)}` : "";
+    res.redirect(`/teacher-dashboard${selection}`);
 });
 router.use("/settings", requireSignIn);
 router.get("/settings", showSettings);

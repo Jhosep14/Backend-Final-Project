@@ -1,7 +1,7 @@
 import pool from "../db/postgres.js";
 
 export async function getAdminDirectory() {
-    const [groups, teachers, students] = await Promise.all([
+    const [groups, teachers, students, periods] = await Promise.all([
         pool.query(`
             SELECT
                 c.class_id AS id,
@@ -42,7 +42,13 @@ export async function getAdminDirectory() {
             WHERE r.role_name = 'student'
             ORDER BY ui.user_last_name, ui.user_name, u.user_id
         `),
+        pool.query(`
+            SELECT period_id AS id,
+                   to_char(start_date, 'FMMonth') || ' – ' || to_char(end_date, 'FMMonth YYYY') AS label
+            FROM public.class_periods
+            ORDER BY start_date, period_id
+        `),
     ]);
 
-    return { groups: groups.rows, teachers: teachers.rows, students: students.rows };
+    return { groups: groups.rows, teachers: teachers.rows, students: students.rows, periods: periods.rows };
 }

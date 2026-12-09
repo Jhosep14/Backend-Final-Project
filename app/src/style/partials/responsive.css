@@ -29,7 +29,7 @@
     @apply min-h-17 gap-3 flex-wrap pt-3 pb-3;
   }
   body > header nav {
-    @apply gap-[clamp(10px,_3.6vw,_15px)];
+    @apply min-w-0 max-w-full flex-wrap gap-x-[clamp(10px,_3.6vw,_15px)] gap-y-2;
   }
   body > header nav > a {
     @apply text-[.78rem];

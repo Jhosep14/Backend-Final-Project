@@ -15,6 +15,7 @@
 @import "./forms/login.css";
 @import "./forms/contact.css";
 @import "./dashboard/shared.css";
+@import "./dashboard/classwork.css";
 @import "./dashboard/settings.css";
 @import "./dashboard/admin-dashboard.css";
 @import "./errors/errors.css";
