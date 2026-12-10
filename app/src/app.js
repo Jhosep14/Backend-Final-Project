@@ -15,7 +15,7 @@ import teacherDashboardRoutes from "./routes/teacherDashboardRoutes.js";
 import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
 import { loadViewerRole } from "./middleware/roleAccess.js";
 import { bookCovers } from "./models/bookCovers.js";
-
+import activitiesRoutes from "./routes/activitiesRoutes.js";
 
 
 const app = express();
@@ -65,6 +65,7 @@ app.use("/login", loginRoutes)
 app.use("/dashboard", legacyDashboardRoutes);
 app.use("/teacher-dashboard", teacherDashboardRoutes);
 app.use("/admin-dashboard", adminDashboardRoutes);
+app.use("/classroom", activitiesRoutes);
 
 app.get("/", (req, res) => {
     res.redirect("/home");

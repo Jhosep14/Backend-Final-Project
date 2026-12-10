@@ -11,6 +11,12 @@
     { id: "student-file", label: "Add a file", fields: ["activity", "file"] },
   ];
   const student = viewerRole === "student";
+  const accepts = ".pdf,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif";
+  const paths = {
+    unit: "/units", post: "/posts", material: "/materials", worksheet: "/worksheets",
+    "external-link": "/links/external", "video-link": "/links/video",
+    "student-link": "/submissions/link", "student-file": "/submissions/file",
+  };
   const textFields = { message: "Message", description: "Description (optional)", instructions: "Instructions" };
 %>
 <details class="classwork-create" data-classwork-menu>
@@ -30,8 +36,8 @@
         <button type="button" class="classwork-close-editor" data-classwork-close>Close</button>
       </div>
 
-      <%# Connect an action and enable the submit button when the corresponding route is ready. %>
-      <form class="classwork-form" method="post" enctype="multipart/form-data" data-classwork-draft="<%= option.id %>">
+      <form class="classwork-form" action="<%= baseUrl + paths[option.id] %>" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <% for (const field of option.fields) {
           const id = "classwork-" + option.id + "-" + field;
         %>
@@ -63,8 +69,8 @@
               <input id="<%= id %>" name="url" type="url" placeholder="https://example.com" required>
             <% } else if (field === "file") { %>
               <label for="<%= id %>"><%= option.id === "material" ? "Study guide" : "File" %></label>
-              <input id="<%= id %>" name="file" type="file" required
-                <% if (student) { %>accept=".pdf,.doc,.docx,.odt,.txt,.rtf,image/*" aria-describedby="<%= id %>-hint" data-classwork-file-limit<% } %>>
+              <input id="<%= id %>" name="file" type="file" accept="<%= accepts %>" required
+                <% if (student) { %>aria-describedby="<%= id %>-hint" data-classwork-file-limit<% } %>>
               <% if (student) { %>
                 <p id="<%= id %>-hint" class="form-hint">PDF, document, or photo. Up to 5 MB per file.</p>
                 <p class="text-sm text-rose-300 mt-1" data-classwork-file-error role="alert" hidden>Choose a file no larger than 5 MB.</p>
@@ -75,7 +81,7 @@
             <% } %>
           </div>
         <% } %>
-        <button class="button button-accent" type="submit" disabled><%= student ? "Add to activity" : "Save" %></button>
+        <button class="button button-accent" type="submit"><%= student ? "Add to activity" : "Save" %></button>
       </form>
     </section>
   <% } %>

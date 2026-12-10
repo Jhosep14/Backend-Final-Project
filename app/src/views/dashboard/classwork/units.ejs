@@ -1,45 +1,66 @@
 <%
   const itemLabels = {
     post: "Post", material: "Study guide", worksheet: "Worksheet",
-    link: "External link", video: "Video", activity: "Activity",
+    link: "External link", video: "Video",
   };
 %>
 <% for (const unit of units) { %>
   <section class="classwork-unit" aria-labelledby="classwork-unit-<%= unit.id %>">
     <h3 class="classwork-unit-title" id="classwork-unit-<%= unit.id %>"><%= unit.title %></h3>
-    <% if (unit.items?.length) { %>
-      <% for (const item of unit.items) { %>
+    <% if (!unit.items.length) { %>
+      <p class="classwork-unit-item text-sm text-muted">No items in this unit yet.</p>
+    <% } %>
+
+    <% for (const item of unit.items) { %>
+      <% if (item.type === "worksheet") { %>
+        <%- include("worksheet", {
+          activity: item, submissions: submissionsByActivity.get(item.id) ?? [], baseUrl, dateLabel,
+        }) %>
+      <% } else { %>
         <article class="classwork-unit-item">
-          <p class="text-sm text-muted"><%= itemLabels[item.type] || "Classwork" %></p>
+          <p class="text-sm text-muted"><%= itemLabels[item.type] %></p>
           <h4 class="font-semibold wrap-anywhere"><%= item.title %></h4>
+
           <% if (item.description) { %>
             <p class="classwork-instructions"><%= item.description %></p>
           <% } %>
+          <% if (item.type === "material" && item.fileName) { %>
+            <a class="page-text-link mt-3 inline-block wrap-anywhere" href="<%= baseUrl %>/files/material/<%= item.id %>">
+              Download <%= item.fileName %>
+            </a>
+          <% } %>
+          <% if (item.url) { %>
+            <a class="page-text-link mt-3 inline-block wrap-anywhere" href="<%= item.url %>" rel="external noreferrer">
+              <%= item.type === "video" ? "Open video" : "Open link" %>
+            </a>
+          <% } %>
+
           <% if (item.type === "post") { %>
             <details class="classwork-submissions">
-              <summary>Replies (<%= item.replies?.length || 0 %>)</summary>
+              <summary>Replies (<%= item.replies.length %>)</summary>
               <ul class="classwork-submission-list" role="list">
-                <% for (const reply of item.replies || []) { %>
-                  <li><p class="font-semibold"><%= reply.author %></p><p class="classwork-instructions"><%= reply.message %></p></li>
+                <% for (const reply of item.replies) { %>
+                  <li>
+                    <p class="font-semibold"><%= reply.author %></p>
+                    <p class="classwork-instructions"><%= reply.message %></p>
+                  </li>
                 <% } %>
               </ul>
               <% if (viewerRole === "student") { %>
-                <%# Connect this form to the post reply route when it is available. %>
-                <form method="post" class="classwork-form" data-classwork-draft="reply">
+                <form action="<%= baseUrl %>/replies" method="post" enctype="multipart/form-data" class="classwork-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                   <input type="hidden" name="postId" value="<%= item.id %>">
                   <div class="form-field">
                     <label for="post-reply-<%= item.id %>">Write a reply</label>
                     <textarea id="post-reply-<%= item.id %>" name="message" rows="2" maxlength="2000" required></textarea>
                   </div>
-                  <button type="submit" class="button button-outline" disabled>Reply</button>
+                  <button type="submit" class="button button-outline">Reply</button>
                 </form>
               <% } %>
             </details>
           <% } %>
         </article>
       <% } %>
-    <% } else { %>
-      <p class="classwork-unit-item text-sm text-muted">No items in this unit yet.</p>
     <% } %>
   </section>
 <% } %>

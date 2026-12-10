@@ -1,82 +1,25 @@
 <%- include("../partials/header", { title: "Activities" }) %>
 <%
-  const group = typeof classroom !== "undefined" && classroom ? classroom : {};
-  const classworkUnits = typeof units !== "undefined" && Array.isArray(units) ? units : [];
-  const classworkActivities = typeof activities !== "undefined" && Array.isArray(activities) ? activities : [];
-  const recordedSubmissions = typeof submissionsByActivity !== "undefined" && submissionsByActivity instanceof Map
-    ? submissionsByActivity : new Map();
-  const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Lima" });
-  const dateLabel = typeof formatDate === "function" ? formatDate : value => dateFormatter.format(new Date(value));
+  const baseUrl = "/classroom/" + classroom.id + "/activities";
+  const formatter = new Intl.DateTimeFormat("en", {
+    dateStyle: "medium", timeStyle: "short", timeZone: "America/Lima",
+  });
+  const dateLabel = value => formatter.format(new Date(value));
 %>
 
 <main class="wrap classwork-page" aria-labelledby="classwork-heading">
-  <%- include("classwork/navigation", { classroom: group }) %>
+  <%- include("classwork/navigation", { classroom }) %>
 
   <div class="classwork-heading-row mb-5">
     <h2 class="page-section-title">Classwork</h2>
     <% if (viewerRole === "teacher" || viewerRole === "student") { %>
-      <%- include("classwork/create-menu", { units: classworkUnits, activities: classworkActivities }) %>
+      <%- include("classwork/create-menu", { baseUrl, units, activities }) %>
     <% } %>
   </div>
 
-  <%- include("classwork/units", { units: classworkUnits }) %>
-
-  <% if (classworkActivities.length) { %>
-    <div class="classwork-list">
-      <% for (const activity of classworkActivities) {
-        const submissions = recordedSubmissions.get(activity.id) || [];
-        const submission = submissions[0];
-      %>
-        <article class="classwork-panel" id="activity-<%= activity.id %>" aria-labelledby="activity-title-<%= activity.id %>">
-          <div class="classwork-heading-row">
-            <h2 class="page-section-title wrap-anywhere" id="activity-title-<%= activity.id %>"><%= activity.title %></h2>
-            <% if (activity.dueAt) { %>
-              <p class="text-sm text-muted"><%= activity.closed ? "Closed" : "Due" %> · <time datetime="<%= new Date(activity.dueAt).toISOString() %>"><%= dateLabel(activity.dueAt) %> Lima time</time></p>
-            <% } %>
-          </div>
-          <p class="classwork-instructions"><%= activity.instructions %></p>
-          <% if (activity.fileName && activity.downloadUrl) { %>
-            <a class="page-text-link mt-3 inline-block wrap-anywhere" href="<%= activity.downloadUrl %>">Download <%= activity.fileName %></a>
-          <% } %>
-
-          <% if (viewerRole === "student") { %>
-            <div class="classwork-submissions">
-              <% if (submission) { %>
-                <p class="text-sm">Submitted <time datetime="<%= new Date(submission.submittedAt).toISOString() %>"><%= dateLabel(submission.submittedAt) %></time> Lima time</p>
-                <% if (submission.downloadUrl) { %>
-                  <a class="page-text-link mt-2 inline-block" href="<%= submission.downloadUrl %>">Download your submission</a>
-                <% } %>
-              <% } else if (activity.closed) { %>
-                <p class="text-sm text-muted">The submission deadline has passed.</p>
-              <% } %>
-            </div>
-          <% } else { %>
-            <details class="classwork-submissions">
-              <summary>Submissions (<%= submissions.length %>)</summary>
-              <% if (submissions.length) { %>
-                <ul class="classwork-submission-list" role="list">
-                  <% for (const item of submissions) { %>
-                    <li class="classwork-heading-row">
-                      <div class="min-w-0">
-                        <p class="font-semibold wrap-anywhere"><%= item.studentName || 'Student ' + item.studentId %></p>
-                        <p class="text-sm text-muted wrap-anywhere"><%= item.fileName %> · <time datetime="<%= new Date(item.submittedAt).toISOString() %>"><%= dateLabel(item.submittedAt) %></time> Lima time</p>
-                      </div>
-                      <% if (item.downloadUrl) { %>
-                        <a class="page-text-link" href="<%= item.downloadUrl %>"
-                          aria-label="Download submission from <%= item.studentName || 'student ' + item.studentId %>">Download</a>
-                      <% } %>
-                    </li>
-                  <% } %>
-                </ul>
-              <% } else { %>
-                <p class="mt-3 text-sm text-muted">No submissions yet.</p>
-              <% } %>
-            </details>
-          <% } %>
-        </article>
-      <% } %>
-    </div>
-  <% } else if (!classworkUnits.length) { %>
+  <% if (units.length) { %>
+    <%- include("classwork/units", { baseUrl, units, submissionsByActivity, dateLabel }) %>
+  <% } else { %>
     <p class="page-description mt-6">No activities have been published yet.</p>
   <% } %>
 </main>

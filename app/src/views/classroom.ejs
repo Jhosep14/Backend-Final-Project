@@ -1,81 +1,89 @@
 <%- include("partials/header", { title: "Classroom" }) %>
-<%
-  const isStudent = typeof viewerRole !== "undefined" && viewerRole === "student";
-  const classroomGroups = typeof groups !== "undefined" && Array.isArray(groups) ? groups : [];
-  const visibleGroups = isStudent ? classroomGroups.slice(0, 1) : classroomGroups;
-  const exam = isStudent && typeof assessmentUrl === "string" && URL.canParse(assessmentUrl)
-    ? new URL(assessmentUrl) : null;
-  const examHref = exam && ["http:", "https:"].includes(exam.protocol) ? exam.href : "";
-  const cardImageSizes = isStudent
-    ? "(max-width: 639px) calc(100vw - 40px), 50vw"
-    : "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 44vw, 410px";
-%>
+  <% const isStudent=typeof viewerRole !=="undefined" && viewerRole==="student" ; const classroomGroups=typeof groups
+    !=="undefined" && Array.isArray(groups) ? groups : []; const visibleGroups=isStudent ? classroomGroups.slice(0, 1) :
+    classroomGroups; const exam=isStudent && typeof assessmentUrl==="string" && URL.canParse(assessmentUrl) ? new
+    URL(assessmentUrl) : null; const examHref=exam && ["http:", "https:" ].includes(exam.protocol) ? exam.href : "" ;
+    const cardImageSizes=isStudent ? "(max-width: 639px) calc(100vw - 40px), 50vw"
+    : "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 44vw, 410px" ; %>
 
-<main class="wrap classwork-page" aria-labelledby="classroom-heading">
-  <h1 id="classroom-heading" class="page-title">Classroom</h1>
+    <main class="wrap classwork-page" aria-labelledby="classroom-heading">
+      <h1 id="classroom-heading" class="page-title">Classroom</h1>
 
-  <% if (visibleGroups.length || isStudent) { %>
-    <ul class="classroom-grid<%= isStudent ? ' classroom-student-grid' : '' %>" role="list">
-      <% for (const [index, group] of visibleGroups.entries()) { %>
-        <li id="class-<%= group.id %>" class="min-w-0 scroll-mt-6">
-          <a class="classroom-card"<% if (group.activitiesUrl) { %> href="<%= group.activitiesUrl %>"<% } %>
-            aria-labelledby="class-title-<%= group.id %>" aria-describedby="class-period-<%= group.id %> classwork-summary-<%= group.id %>">
-            <div class="classroom-card-banner">
-              <%- include("dashboard/classwork/group-banner", {
-                group, lazy: index > 2,
-                sizes: cardImageSizes,
-              }) %>
-              <div class="classroom-card-identity">
-                <h2 class="text-base font-semibold wrap-anywhere" id="class-title-<%= group.id %>"><%= group.name %></h2>
-                <p class="mt-1 text-sm" id="class-period-<%= group.id %>"><%= group.period %></p>
-              </div>
-            </div>
-            <div class="classroom-card-summary" id="classwork-summary-<%= group.id %>">
-              <% if (group.latestUnitTitle) { %>
-                <h3 class="font-semibold wrap-anywhere"><%= group.latestUnitTitle %></h3>
-              <% } %>
-              <dl>
-                <dt class="text-xs text-muted">Activity</dt>
-                <dd class="mt-1 text-sm wrap-anywhere"><%= group.latestActivityTitle || "No activity yet" %></dd>
-              </dl>
-            </div>
-          </a>
-        </li>
-      <% } %>
-      <% if (isStudent) { %>
-        <% if (!visibleGroups.length) { %>
-          <li class="min-w-0">
-            <article class="classroom-card">
-              <div class="classroom-card-banner">
-                <div class="classroom-card-identity"><h2 class="text-base font-semibold">Class</h2></div>
-              </div>
-              <div class="classroom-card-summary"><p class="text-sm text-muted">No class assigned yet.</p></div>
-            </article>
-          </li>
-        <% } %>
-        <li class="min-w-0">
-          <a class="classroom-card"<% if (examHref) { %> href="<%= examHref %>" rel="external"<% } %>
-            aria-labelledby="assessment-card-title" aria-describedby="assessment-card-description">
-            <div class="classroom-card-banner">
-              <img src="/images/classwork/activities.webp"
-                srcset="/images/classwork/activities-600.webp 600w, /images/classwork/activities.webp 1200w"
-                sizes="<%= cardImageSizes %>" width="1200" height="132" alt="">
-              <div class="classroom-card-identity">
-                <h2 class="text-base font-semibold" id="assessment-card-title">Assessment</h2>
-              </div>
-            </div>
-            <div class="classroom-card-summary">
-              <p class="text-sm <%= examHref ? 'font-semibold text-contrast' : 'text-muted' %>" id="assessment-card-description">
-                <%= examHref ? "Open external exam" : "Exam link unavailable." %>
-              </p>
-            </div>
-          </a>
-        </li>
-      <% } %>
-    </ul>
-  <% } else { %>
-    <p class="page-description mt-4">No class groups are available to your account yet.</p>
-  <% } %>
-</main>
+      <% if (visibleGroups.length || isStudent) { %>
+        <ul class="classroom-grid<%= isStudent ? ' classroom-student-grid' : '' %>" role="list">
+          <% for (const [index, group] of visibleGroups.entries()) { %>
+            <li id="class-<%= group.id %>" class="min-w-0 scroll-mt-6">
+              <a class="classroom-card" <% if (group.activitiesUrl) { %> href="<%= group.activitiesUrl %>"<% } %>
+                    aria-labelledby="class-title-<%= group.id %>" aria-describedby="class-period-<%= group.id %>
+                        classwork-summary-<%= group.id %>">
+                          <div class="classroom-card-banner">
+                            <%- include("dashboard/classwork/group-banner", { group, lazy: index> 2,
+                              sizes: cardImageSizes,
+                              }) %>
+                              <div class="classroom-card-identity">
+                                <h2 class="text-base font-semibold wrap-anywhere" id="class-title-<%= group.id %>">
+                                  <%= group.name %>
+                                </h2>
+                                <p class="mt-1 text-sm" id="class-period-<%= group.id %>">
+                                  <%= group.period %>
+                                </p>
+                              </div>
+                          </div>
+                          <div class="classroom-card-summary" id="classwork-summary-<%= group.id %>">
+                            <% if (group.latestUnitTitle) { %>
+                              <h3 class="font-semibold wrap-anywhere">
+                                <%= group.latestUnitTitle %>
+                              </h3>
+                              <% } %>
+                                <dl>
+                                  <dt class="text-lg font-bold text-muted">Activity</dt>
+                                  <dd class="mt-1 text-sm wrap-anywhere">
+                                    <%= group.latestActivityTitle || "No activity yet" %>
+                                  </dd>
+                                </dl>
+                          </div>
+              </a>
+            </li>
+            <% } %>
+              <% if (isStudent) { %>
+                <% if (!visibleGroups.length) { %>
+                  <li class="min-w-0">
+                    <article class="classroom-card">
+                      <div class="classroom-card-banner">
+                        <div class="classroom-card-identity">
+                          <h2 class="text-base font-semibold">Class</h2>
+                        </div>
+                      </div>
+                      <div class="classroom-card-summary">
+                        <p class="text-sm text-muted">No class assigned yet.</p>
+                      </div>
+                    </article>
+                  </li>
+                  <% } %>
+                    <li class="min-w-0">
+                      <a class="classroom-card" <% if (examHref) { %> href="<%= examHref %>" rel="external"<% } %>
+                            aria-labelledby="assessment-card-title" aria-describedby="assessment-card-description">
+                            <div class="classroom-card-banner">
+                              <img src="/images/classwork/activities.webp"
+                                srcset="/images/classwork/activities-600.webp 600w, /images/classwork/activities.webp 1200w"
+                                sizes="<%= cardImageSizes %>" width="1200" height="132" alt="">
+                              <div class="classroom-card-identity">
+                                <h2 class="text-base font-semibold" id="assessment-card-title">Assessment</h2>
+                              </div>
+                            </div>
+                            <div class="classroom-card-summary">
+                              <p class="text-sm <%= examHref ? 'font-semibold text-contrast' : 'text-muted' %>"
+                                id="assessment-card-description">
+                                <%= examHref ? "Open external exam" : "Exam link unavailable." %>
+                              </p>
+                            </div>
+                      </a>
+                    </li>
+                    <% } %>
+        </ul>
+        <% } else { %>
+          <p class="page-description mt-4">No class groups are available to your account yet.</p>
+          <% } %>
+    </main>
 
-<%- include("partials/footer") %>
+    <%- include("partials/footer") %>

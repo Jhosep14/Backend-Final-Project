@@ -15,7 +15,7 @@ if (editor) {
     editor.setAttribute("aria-labelledby", panel.querySelector("h2").id);
     menu.open = false;
     editor.showModal();
-    panel.querySelector("input, select, textarea").focus();
+    panel.querySelector('input:not([type="hidden"]), select, textarea')?.focus();
   });
 
   for (const button of editor.querySelectorAll("[data-classwork-close]")) {
@@ -31,10 +31,4 @@ if (editor) {
       error.hidden = !tooLarge;
     });
   }
-}
-
-for (const form of document.querySelectorAll("[data-classwork-draft]")) {
-  form.addEventListener("submit", event => {
-    if (!form.hasAttribute("action")) event.preventDefault();
-  });
 }
