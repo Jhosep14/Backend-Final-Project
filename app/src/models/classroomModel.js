@@ -24,13 +24,19 @@ export async function getClassroom(userId) {
         LEFT JOIN LATERAL (
             SELECT item.unit_id, item.title
             FROM (
-                SELECT unit_id, title, created_at, activity_id AS id, 'worksheet' AS kind
-                FROM public.class_activities
-                WHERE class_id = c.class_id
+                SELECT p.unit_id, p.title, p.created_at, p.post_id AS id, 'post' AS kind
+                FROM public.class_posts AS p
+                JOIN public.class_units AS u USING (unit_id)
+                WHERE u.class_id = c.class_id
                 UNION ALL
                 SELECT unit_id, title, created_at, material_id AS id, 'material' AS kind
                 FROM public.class_materials
                 WHERE class_id = c.class_id
+                UNION ALL
+                SELECT l.unit_id, l.title, l.created_at, l.link_id AS id, 'link' AS kind
+                FROM public.class_links AS l
+                JOIN public.class_units AS u USING (unit_id)
+                WHERE u.class_id = c.class_id
             ) AS item
             ORDER BY item.created_at DESC, item.id DESC, item.kind
             LIMIT 1

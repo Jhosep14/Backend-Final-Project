@@ -9,9 +9,9 @@ This project is an English classroom website built with an MVC structure and ser
 | Role | Access |
 | --- | --- |
 | Visitor | Public pages, including Courses and About Us |
-| Student | Their assigned course book and personal account settings |
-| Teacher | Their groups, course books, student rosters, and personal account settings |
-| Admin | All groups, course books, personal settings, and the admin dashboard at `/admin-dashboard` |
+| Student | Their classroom and course book, classwork submissions, and personal account settings |
+| Teacher | Their groups, course books, student rosters, classwork publishing, and personal account settings |
+| Admin | All groups, classwork publishing across groups, course books, personal settings, and the admin dashboard at `/admin-dashboard` |
 
 Public Courses is available at `/courses`. Direct requests for Books or a dashboard return `401` when signed out. A signed-in user without the required dashboard role receives `403`. Both `/dashboard` and `/dashboard/admin-panel` redirect teachers to `/teacher-dashboard`. Account settings are at `/dashboard/settings`.
 
@@ -37,11 +37,13 @@ Book PDFs are served through short-lived signed URLs. Store the files in a priva
 
 ## Classwork
 
-The Classroom layout is in `app/src/views/classroom.ejs`. Its cards accept an `activitiesUrl` on each group record, along with optional `latestUnitTitle` and `latestActivityTitle` fields. The student Assessment card accepts an `assessmentUrl` view local for the external exam. The Activities view holds study guides, worksheets, and posts within each unit.
+The Classroom layout is in `app/src/views/classroom.ejs`. Its cards link to Activities and show the latest classwork. The student Assessment card uses the class's external exam URL. The Activities view holds study guides, posts, and links within each unit.
 
-The Activities template includes draft layouts for teacher creation, student links and files, and post replies. The student file picker checks 5 MB per file. To connect a draft, set the form's action and enable its submit button. Each form is identified by its `data-classwork-draft` attribute.
+Teachers publish in their assigned classes, and admins can publish in any class. Students can reply to posts and submit one link and one file up to 5 MB per post. The student and the class staff can open that student's submission.
 
-The Activities template accepts an optional `units` array. Each unit has an `id`, a `title`, and an `items` array. Each item has an `id`, `type`, `title`, and optional `description`. A post can also supply `replies` with an `author` and `message` for each reply.
+The actions button on a unit or item opens Rename and Remove. Removing a unit also removes its contents, including replies and submissions. Apply the [classwork deletion migration](app/src/db/migrations/007_classwork_deletion.sql) after migration 006.
+
+Apply the [post submissions migration](app/src/db/migrations/006_post_submissions.sql) after migrations 001–005. It stores new submissions by post and copies any historical student submissions to corresponding posts.
 
 ## Current Project Layout
 
@@ -93,17 +95,15 @@ erDiagram
 erDiagram
     CLASSES ||--o{ CLASS_UNITS : contains
     CLASS_UNITS ||--o{ CLASS_MATERIALS : contains
-    CLASS_UNITS ||--o{ CLASS_ACTIVITIES : contains
     CLASS_UNITS ||--o{ CLASS_POSTS : contains
     CLASS_UNITS ||--o{ CLASS_LINKS : contains
     CLASS_POSTS ||--o{ CLASS_POST_REPLIES : receives
-    CLASS_ACTIVITIES ||--o{ CLASS_SUBMISSIONS : receives
+    CLASS_POSTS ||--o{ CLASS_POST_SUBMISSIONS : receives
     USERS ||--o{ CLASS_MATERIALS : uploads
-    USERS ||--o{ CLASS_ACTIVITIES : creates
     USERS ||--o{ CLASS_POSTS : writes
     USERS ||--o{ CLASS_LINKS : adds
     USERS ||--o{ CLASS_POST_REPLIES : replies
-    USERS ||--o{ CLASS_SUBMISSIONS : submits
+    USERS ||--o{ CLASS_POST_SUBMISSIONS : submits
 ```
 
 ## Demo Accounts

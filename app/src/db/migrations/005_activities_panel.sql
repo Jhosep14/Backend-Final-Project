@@ -143,7 +143,7 @@ BEGIN
         created_at timestamptz NOT NULL DEFAULT now()
     );
 
-    -- One submission per student per worksheet, with one file, one URL, or both.
+    -- One submission per student per classwork item, with one file, one URL, or both.
     ALTER TABLE public.class_submissions
         ALTER COLUMN file_name DROP NOT NULL,
         ALTER COLUMN file_type DROP NOT NULL,

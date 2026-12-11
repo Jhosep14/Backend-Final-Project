@@ -1,0 +1,31 @@
+<% const ownSubmission = viewerRole === "student"; %>
+<details class="classwork-submissions">
+  <summary><%= ownSubmission ? "Your submission" : "Submissions (" + submissions.length + ")" %></summary>
+  <% if (submissions.length) { %>
+    <ul class="classwork-submission-list" role="list">
+      <% for (const submission of submissions) { %>
+        <li>
+          <% if (!ownSubmission) { %>
+            <p class="font-semibold wrap-anywhere"><%= submission.studentName || "Student " + submission.studentId %></p>
+          <% } %>
+          <p class="text-sm text-muted">
+            Submitted <time datetime="<%= new Date(submission.submittedAt).toISOString() %>"><%= dateLabel(submission.submittedAt) %></time> Lima time
+          </p>
+          <% if (submission.fileName) { %>
+            <a class="page-text-link mt-2 inline-block wrap-anywhere"
+               href="<%= baseUrl %>/files/submission/<%= postId %>?studentId=<%= submission.studentId %>">
+              Download <%= submission.fileName %>
+            </a>
+          <% } %>
+          <% if (submission.submissionUrl) { %>
+            <a class="page-text-link mt-2 inline-block" href="<%= submission.submissionUrl %>" rel="external noreferrer">
+              Open submitted link
+            </a>
+          <% } %>
+        </li>
+      <% } %>
+    </ul>
+  <% } else { %>
+    <p class="text-sm text-muted">No submissions yet.</p>
+  <% } %>
+</details>

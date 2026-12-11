@@ -67,20 +67,6 @@ function submittedUrl(value) {
     return url;
 }
 
-function limaDeadline(value) {
-    if (!value) return null;
-
-    // The browser sends a local date and time. Use UTC here only to check the calendar.
-    if (typeof value !== "string" || !/^[1-9]\d{3}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) {
-        throw new ActivityInputError("Enter a valid deadline in Lima time.");
-    }
-    const checked = new Date(`${value}:00Z`);
-    if (!Number.isFinite(checked.getTime()) || checked.toISOString().slice(0, 16) !== value) {
-        throw new ActivityInputError("Enter a valid deadline in Lima time.");
-    }
-    return value;
-}
-
 async function uploadValues(file, maxMB) {
     if (!Buffer.isBuffer(file?.buffer) || !file.buffer.length || file.buffer.length > maxMB * MB) {
         throw new ActivityInputError(`Choose one nonempty file up to ${maxMB} MB.`);
@@ -126,7 +112,7 @@ export async function getActivitiesPanel(scope) {
     `);
     if (!classroom) return null;
 
-    const [units, items, worksheets, replies, submissions] = await Promise.all([
+    const [units, items, replies, submissions] = await Promise.all([
         queryForClass(scope, `
             SELECT u.unit_id AS id, u.title
             FROM class_access AS access JOIN public.class_units AS u USING (class_id)
@@ -149,13 +135,6 @@ export async function getActivitiesPanel(scope) {
             ) AS item ON true
         `),
         queryForClass(scope, `
-            SELECT a.activity_id AS id, a.unit_id AS "unitId", a.title, a.instructions,
-                   a.file_name AS "fileName", a.due_at AS "dueAt", a.created_at AS "createdAt",
-                   COALESCE(a.due_at <= now(), false) AS closed
-            FROM class_access AS access JOIN public.class_activities AS a USING (class_id)
-            ORDER BY a.created_at, a.activity_id
-        `),
-        queryForClass(scope, `
             SELECT p.post_id AS "postId", reply.message,
                    COALESCE(NULLIF(concat_ws(' ', i.user_name, i.user_last_name), ''), 'Student') AS author
             FROM class_access AS access
@@ -166,13 +145,14 @@ export async function getActivitiesPanel(scope) {
             ORDER BY reply.created_at, reply.reply_id
         `),
         queryForClass(scope, `
-            SELECT s.activity_id AS "activityId", s.student_id AS "studentId",
+            SELECT s.post_id AS "postId", s.student_id AS "studentId",
                    s.file_name AS "fileName", s.submission_url AS "submissionUrl",
                    s.submitted_at AS "submittedAt",
                    NULLIF(concat_ws(' ', i.user_name, i.user_last_name), '') AS "studentName"
             FROM class_access AS access
-            JOIN public.class_activities AS a USING (class_id)
-            JOIN public.class_submissions AS s USING (activity_id)
+            JOIN public.class_units AS u USING (class_id)
+            JOIN public.class_posts AS p USING (unit_id)
+            JOIN public.class_post_submissions AS s USING (post_id)
             LEFT JOIN public.user_info AS i ON i.user_id = s.student_id
             WHERE access.role_name IN ('teacher', 'admin') OR s.student_id = access.user_id
             ORDER BY s.submitted_at DESC, s.student_id
@@ -180,14 +160,11 @@ export async function getActivitiesPanel(scope) {
     ]);
 
     const repliesByPost = groupBy(replies.rows, "postId");
-    const unitItems = [
-        ...items.rows.map(item => ({
-            ...item,
-            url: httpUrl(item.url),
-            replies: item.type === "post" ? repliesByPost.get(item.id) ?? [] : [],
-        })),
-        ...worksheets.rows.map(item => ({ ...item, type: "worksheet" })),
-    ].sort((left, right) => left.createdAt - right.createdAt ||
+    const unitItems = items.rows.map(item => ({
+        ...item,
+        url: httpUrl(item.url),
+        replies: item.type === "post" ? repliesByPost.get(item.id) ?? [] : [],
+    })).sort((left, right) => left.createdAt - right.createdAt ||
         left.type.localeCompare(right.type) || left.id - right.id);
     const itemsByUnit = groupBy(unitItems, "unitId");
 
@@ -198,10 +175,10 @@ export async function getActivitiesPanel(scope) {
             url: "/classroom",
         },
         units: units.rows.map(unit => ({ ...unit, items: itemsByUnit.get(unit.id) ?? [] })),
-        activities: worksheets.rows,
-        submissionsByActivity: groupBy(
+        posts: unitItems.filter(item => item.type === "post"),
+        submissionsByPost: groupBy(
             submissions.rows.map(item => ({ ...item, submissionUrl: httpUrl(item.submissionUrl) })),
-            "activityId",
+            "postId",
         ),
     };
 }
@@ -209,7 +186,7 @@ export async function getActivitiesPanel(scope) {
 export async function createUnit(scope, form) {
     const { rowCount } = await queryForClass(scope, `
         INSERT INTO public.class_units (class_id, title)
-        SELECT class_id, $3 FROM class_access WHERE role_name = 'teacher'
+        SELECT class_id, $3 FROM class_access WHERE role_name IN ('teacher', 'admin')
     `, [text(form.title, "Unit title", 120)]);
     return rowCount === 1;
 }
@@ -219,7 +196,7 @@ export async function createPost(scope, form) {
         INSERT INTO public.class_posts (unit_id, created_by, title, message)
         SELECT u.unit_id, access.user_id, $4, $5
         FROM class_access AS access JOIN public.class_units AS u USING (class_id)
-        WHERE access.role_name = 'teacher' AND u.unit_id = $3
+        WHERE access.role_name IN ('teacher', 'admin') AND u.unit_id = $3
     `, [formId(form.unitId, "unit"), text(form.title, "Title", 120),
     text(form.message, "Message", 4000)]);
     return rowCount === 1;
@@ -233,22 +210,7 @@ export async function createMaterial(scope, form, file) {
             (class_id, unit_id, uploaded_by, title, description, file_name, file_type, file_content)
         SELECT u.class_id, u.unit_id, access.user_id, $4, $5, $6, $7, $8
         FROM class_access AS access JOIN public.class_units AS u USING (class_id)
-        WHERE access.role_name = 'teacher' AND u.unit_id = $3
-    `, values);
-    return rowCount === 1;
-}
-
-export async function createWorksheet(scope, form, file) {
-    const values = [formId(form.unitId, "unit"), text(form.title, "Title", 120),
-    text(form.instructions, "Instructions", 4000), limaDeadline(form.dueAt),
-    ...await uploadValues(file, 10)];
-    const { rowCount } = await queryForClass(scope, `
-        INSERT INTO public.class_activities
-            (class_id, unit_id, created_by, title, instructions, due_at, file_name, file_type, file_content)
-        SELECT u.class_id, u.unit_id, access.user_id, $4, $5,
-               $6::timestamp AT TIME ZONE 'America/Lima', $7, $8, $9
-        FROM class_access AS access JOIN public.class_units AS u USING (class_id)
-        WHERE access.role_name = 'teacher' AND u.unit_id = $3
+        WHERE access.role_name IN ('teacher', 'admin') AND u.unit_id = $3
     `, values);
     return rowCount === 1;
 }
@@ -258,7 +220,7 @@ async function createLink(scope, form, type) {
         INSERT INTO public.class_links (unit_id, created_by, title, link_type, url)
         SELECT u.unit_id, access.user_id, $4, $5, $6
         FROM class_access AS access JOIN public.class_units AS u USING (class_id)
-        WHERE access.role_name = 'teacher' AND u.unit_id = $3
+        WHERE access.role_name IN ('teacher', 'admin') AND u.unit_id = $3
     `, [formId(form.unitId, "unit"), text(form.title, "Title", 120), type, submittedUrl(form.url)]);
     return rowCount === 1;
 }
@@ -269,6 +231,43 @@ export function createExternalLink(scope, form) {
 
 export function createVideoLink(scope, form) {
     return createLink(scope, form, "video");
+}
+
+const classworkItems = {
+    unit: { table: "class_units", id: "unit_id" },
+    post: { table: "class_posts", id: "post_id" },
+    material: { table: "class_materials", id: "material_id" },
+    link: { table: "class_links", id: "link_id" },
+};
+
+function classworkItem(form) {
+    if (typeof form.kind !== "string" || !Object.hasOwn(classworkItems, form.kind)) {
+        throw new ActivityInputError("Choose a valid classwork item.");
+    }
+    return { ...classworkItems[form.kind], itemId: formId(form.itemId, "classwork item") };
+}
+
+export async function renameClasswork(scope, form) {
+    const { table, id, itemId } = classworkItem(form);
+    const { rowCount } = await queryForClass(scope, `
+        UPDATE public.${table} AS item
+        SET title = $4
+        FROM class_access AS access JOIN public.class_units AS unit USING (class_id)
+        WHERE access.role_name IN ('teacher', 'admin')
+          AND item.unit_id = unit.unit_id AND item.${id} = $3
+    `, [itemId, text(form.title, "Title", 120)]);
+    return rowCount === 1;
+}
+
+export async function removeClasswork(scope, form) {
+    const { table, id, itemId } = classworkItem(form);
+    const { rowCount } = await queryForClass(scope, `
+        DELETE FROM public.${table} AS item
+        USING class_access AS access JOIN public.class_units AS unit USING (class_id)
+        WHERE access.role_name IN ('teacher', 'admin')
+          AND item.unit_id = unit.unit_id AND item.${id} = $3
+    `, [itemId]);
+    return rowCount === 1;
 }
 
 export async function replyToPost(scope, form) {
@@ -283,32 +282,33 @@ export async function replyToPost(scope, form) {
     return rowCount === 1;
 }
 
-async function saveSubmission(scope, activityId, url, [name, mime, bytes]) {
+async function saveSubmission(scope, postId, url, [name, mime, bytes]) {
     const { rowCount } = await queryForClass(scope, `
-        INSERT INTO public.class_submissions AS existing
-            (activity_id, student_id, submission_url, file_name, file_type, file_content)
-        SELECT a.activity_id, access.user_id, $4, $5, $6, $7
-        FROM class_access AS access JOIN public.class_activities AS a USING (class_id)
-        WHERE access.role_name = 'student' AND a.activity_id = $3
-          AND (a.due_at IS NULL OR a.due_at > now())
-        ON CONFLICT (activity_id, student_id) DO UPDATE
+        INSERT INTO public.class_post_submissions AS existing
+            (post_id, student_id, submission_url, file_name, file_type, file_content)
+        SELECT p.post_id, access.user_id, $4, $5, $6, $7
+        FROM class_access AS access
+        JOIN public.class_units AS u USING (class_id)
+        JOIN public.class_posts AS p USING (unit_id)
+        WHERE access.role_name = 'student' AND p.post_id = $3
+        ON CONFLICT (post_id, student_id) DO UPDATE
         SET submission_url = COALESCE(EXCLUDED.submission_url, existing.submission_url),
             file_name = COALESCE(EXCLUDED.file_name, existing.file_name),
             file_type = COALESCE(EXCLUDED.file_type, existing.file_type),
             file_content = COALESCE(EXCLUDED.file_content, existing.file_content),
             submitted_at = now()
-    `, [activityId, url, name, mime, bytes]);
+    `, [postId, url, name, mime, bytes]);
     return rowCount === 1;
 }
 
 export function submitLink(scope, form) {
-    return saveSubmission(scope, formId(form.activityId, "worksheet"), submittedUrl(form.url),
+    return saveSubmission(scope, formId(form.postId, "post"), submittedUrl(form.url),
         [null, null, null]);
 }
 
 export async function submitFile(scope, form, file) {
-    const activityId = formId(form.activityId, "worksheet");
-    return saveSubmission(scope, activityId, null, await uploadValues(file, 5));
+    const postId = formId(form.postId, "post");
+    return saveSubmission(scope, postId, null, await uploadValues(file, 5));
 }
 
 const downloads = {
@@ -317,17 +317,13 @@ const downloads = {
         FROM class_access AS access JOIN public.class_materials AS m USING (class_id)
         WHERE m.material_id = $3
     `,
-    worksheet: `
-        SELECT a.file_name AS name, a.file_content AS bytes
-        FROM class_access AS access JOIN public.class_activities AS a USING (class_id)
-        WHERE a.activity_id = $3 AND a.file_content IS NOT NULL
-    `,
     submission: `
         SELECT s.file_name AS name, s.file_content AS bytes
         FROM class_access AS access
-        JOIN public.class_activities AS a USING (class_id)
-        JOIN public.class_submissions AS s USING (activity_id)
-        WHERE a.activity_id = $3 AND s.student_id = $4 AND s.file_content IS NOT NULL
+        JOIN public.class_units AS u USING (class_id)
+        JOIN public.class_posts AS p USING (unit_id)
+        JOIN public.class_post_submissions AS s USING (post_id)
+        WHERE p.post_id = $3 AND s.student_id = $4 AND s.file_content IS NOT NULL
           AND (access.role_name IN ('teacher', 'admin') OR s.student_id = access.user_id)
     `,
 };

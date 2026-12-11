@@ -12,13 +12,13 @@
 
   <div class="classwork-heading-row mb-5">
     <h2 class="page-section-title">Classwork</h2>
-    <% if (viewerRole === "teacher" || viewerRole === "student") { %>
-      <%- include("classwork/create-menu", { baseUrl, units, activities }) %>
+    <% if (["teacher", "student", "admin"].includes(viewerRole)) { %>
+      <%- include("classwork/create-menu", { baseUrl, units, posts }) %>
     <% } %>
   </div>
 
   <% if (units.length) { %>
-    <%- include("classwork/units", { baseUrl, units, submissionsByActivity, dateLabel }) %>
+    <%- include("classwork/units", { baseUrl, units, submissionsByPost, dateLabel }) %>
   <% } else { %>
     <p class="page-description mt-6">No activities have been published yet.</p>
   <% } %>

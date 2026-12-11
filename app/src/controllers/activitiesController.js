@@ -1,7 +1,7 @@
 import {
     ActivityInputError, getActivitiesPanel, getActivityDownload,
-    createUnit, createPost, createMaterial, createWorksheet, createExternalLink,
-    createVideoLink, replyToPost, submitLink, submitFile,
+    createUnit, createPost, createMaterial, createExternalLink,
+    createVideoLink, renameClasswork, removeClasswork, replyToPost, submitLink, submitFile,
 } from "../models/activitiesModel.js";
 import { showNotFound } from "./errorController.js";
 
@@ -46,9 +46,10 @@ function saveActivity(save) {
 export const saveUnit = saveActivity(createUnit);
 export const savePost = saveActivity(createPost);
 export const saveMaterial = saveActivity(createMaterial);
-export const saveWorksheet = saveActivity(createWorksheet);
 export const saveExternalLink = saveActivity(createExternalLink);
 export const saveVideoLink = saveActivity(createVideoLink);
+export const saveClassworkTitle = saveActivity(renameClasswork);
+export const deleteClasswork = saveActivity(removeClasswork);
 export const saveReply = saveActivity(replyToPost);
 export const saveStudentLink = saveActivity(submitLink);
 export const saveStudentFile = saveActivity(submitFile);

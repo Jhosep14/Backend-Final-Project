@@ -3,7 +3,7 @@ import { Router } from "express";
 import multer from "multer";
 import {
     showActivitiesPanel, downloadActivityFile, saveUnit, savePost, saveMaterial,
-    saveWorksheet, saveExternalLink, saveVideoLink, saveReply, saveStudentLink,
+    saveExternalLink, saveVideoLink, saveClassworkTitle, deleteClasswork, saveReply, saveStudentLink,
     saveStudentFile,
 } from "../controllers/activitiesController.js";
 import { requireRole } from "../middleware/roleAccess.js";
@@ -11,7 +11,7 @@ import { requireRole } from "../middleware/roleAccess.js";
 const router = Router();
 const panel = "/:classId/activities";
 const readAccess = requireRole("student", "teacher", "admin");
-const teacher = requireRole("teacher");
+const publishAccess = requireRole("teacher", "admin");
 const student = requireRole("student");
 
 function verifyFormToken(req, res, next) {
@@ -49,18 +49,19 @@ function readFile(maxMB, fields) {
 }
 
 const formFields = readMultipart(multer({ limits: { fields: 4, fieldSize: 32 * 1024 } }).none());
-const teacherFile = readFile(10, 5);
+const materialFile = readFile(10, 4);
 const studentFile = readFile(5, 2);
 
 router.get(panel, readAccess, showActivitiesPanel);
 router.get(`${panel}/files/:kind/:itemId`, readAccess, downloadActivityFile);
 
-router.post(`${panel}/units`, teacher, formFields, verifyFormToken, saveUnit);
-router.post(`${panel}/posts`, teacher, formFields, verifyFormToken, savePost);
-router.post(`${panel}/materials`, teacher, teacherFile, verifyFormToken, saveMaterial);
-router.post(`${panel}/worksheets`, teacher, teacherFile, verifyFormToken, saveWorksheet);
-router.post(`${panel}/links/external`, teacher, formFields, verifyFormToken, saveExternalLink);
-router.post(`${panel}/links/video`, teacher, formFields, verifyFormToken, saveVideoLink);
+router.post(`${panel}/units`, publishAccess, formFields, verifyFormToken, saveUnit);
+router.post(`${panel}/posts`, publishAccess, formFields, verifyFormToken, savePost);
+router.post(`${panel}/materials`, publishAccess, materialFile, verifyFormToken, saveMaterial);
+router.post(`${panel}/links/external`, publishAccess, formFields, verifyFormToken, saveExternalLink);
+router.post(`${panel}/links/video`, publishAccess, formFields, verifyFormToken, saveVideoLink);
+router.post(`${panel}/rename`, publishAccess, formFields, verifyFormToken, saveClassworkTitle);
+router.post(`${panel}/remove`, publishAccess, formFields, verifyFormToken, deleteClasswork);
 
 router.post(`${panel}/replies`, student, formFields, verifyFormToken, saveReply);
 router.post(`${panel}/submissions/link`, student, formFields, verifyFormToken, saveStudentLink);
