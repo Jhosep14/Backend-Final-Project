@@ -37,7 +37,7 @@ Book PDFs are served through short-lived signed URLs. Store the files in a priva
 
 ## Classwork
 
-The Classroom layout is in `app/src/views/classroom.ejs`. Its cards link to Activities and show the latest classwork. The student Assessment card uses the class's external exam URL. The Activities view holds study guides, posts, and links within each unit.
+The Classroom layout is in `app/src/views/classroom.ejs`. Its cards link to Activities and show the latest classwork. Each visible class has an Assessment card beside it, using that class's external exam URL. Without a URL, the Assessment card remains visible with “Exam link unavailable.” Students see their enrolled class, teachers see their assigned classes, and admins see all classes. The Activities view holds study guides, posts, and links within each unit.
 
 Teachers publish in their assigned classes, and admins can publish in any class. Students can reply to posts and submit one link and one file up to 5 MB per post. The student and the class staff can open that student's submission.
 

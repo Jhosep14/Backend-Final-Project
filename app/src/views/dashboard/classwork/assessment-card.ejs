@@ -1,0 +1,38 @@
+<%
+  const groupId = group?.id ?? "unassigned";
+  const titleId = "assessment-title-" + groupId;
+  const descriptionId = "assessment-description-" + groupId;
+  const address = typeof group?.assessmentUrl === "string" ? group.assessmentUrl.trim() : "";
+  const exam = address && URL.canParse(address) ? new URL(address) : null;
+  const examHref = exam && ["http:", "https:"].includes(exam.protocol) && !exam.username && !exam.password
+    ? exam.href : "";
+%>
+<li id="assessment-<%= groupId %>" class="min-w-0">
+  <% if (examHref) { %>
+    <a class="classroom-card" href="<%= examHref %>" rel="external"
+      aria-labelledby="<%= titleId %>" aria-describedby="<%= descriptionId %>">
+  <% } else { %>
+    <article class="classroom-card" aria-labelledby="<%= titleId %>" aria-describedby="<%= descriptionId %>">
+  <% } %>
+    <div class="classroom-card-banner">
+      <img src="/images/classwork/activities.webp"
+        srcset="/images/classwork/activities-600.webp 600w, /images/classwork/activities.webp 1200w"
+        sizes="<%= cardImageSizes %>" width="1200" height="132" alt="">
+      <div class="classroom-card-identity">
+        <h2 class="text-base font-semibold" id="<%= titleId %>">Assessment</h2>
+        <% if (group?.name) { %>
+          <p class="mt-1 text-sm"><%= group.name %></p>
+        <% } %>
+      </div>
+    </div>
+    <div class="classroom-card-summary">
+      <p class="text-sm <%= examHref ? 'font-semibold text-contrast' : 'text-muted' %>" id="<%= descriptionId %>">
+        <%= examHref ? "Open external exam" : "Exam link unavailable." %>
+      </p>
+    </div>
+  <% if (examHref) { %>
+    </a>
+  <% } else { %>
+    </article>
+  <% } %>
+</li>

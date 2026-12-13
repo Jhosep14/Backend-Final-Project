@@ -4,8 +4,8 @@
 .classroom-grid {
   @apply mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
 }
-.classroom-grid.classroom-student-grid {
-  @apply lg:grid-cols-2;
+.classroom-grid.classroom-paired-grid {
+  @apply lg:grid-cols-4;
 }
 .classroom-card {
   @apply block h-full overflow-hidden rounded-xl border border-[#3a3a3e] bg-surface;

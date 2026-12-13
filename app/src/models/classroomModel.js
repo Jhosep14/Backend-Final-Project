@@ -9,7 +9,7 @@ export async function getClassroom(userId) {
             ci.class_name AS name,
             COALESCE(p.start_date, c.start_date)::text AS "startDate",
             COALESCE(p.end_date, c.end_date)::text AS "endDate",
-            CASE WHEN r.role_name = 'student' THEN c.assessment_url END AS "assessmentUrl",
+            c.assessment_url AS "assessmentUrl",
             unit.title AS "latestUnitTitle",
             latest.title AS "latestActivityTitle"
         FROM public.users AS viewer
@@ -57,10 +57,11 @@ export async function getClassroom(userId) {
         id: row.id,
         level: row.level,
         name: row.name,
+        assessmentUrl: row.assessmentUrl,
         period: formatPeriod(row.startDate, row.endDate),
         latestUnitTitle: row.latestUnitTitle,
         latestActivityTitle: row.latestActivityTitle,
     }));
 
-    return { groups, assessmentUrl: rows[0]?.assessmentUrl ?? null };
+    return { groups };
 }
