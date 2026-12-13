@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc">
+<title id="title">Legacy classwork and session storage</title><desc id="desc">Exact PostgreSQL column names and keys from the database schema. Asterisks identify composite keys. Foreign-key details are in tooltips and README.md.</desc>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#525258"/></pattern></defs>
+<rect width="1440" height="1060" rx="18" fill="#1b1b1d"/><rect width="1440" height="1060" rx="18" fill="url(#dots)" opacity=".6"/>
+<rect x="30" y="20" width="1380" height="90" rx="13" fill="#1b1b1d"/>
+<text x="46" y="57" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f6f6f7" text-anchor="start">Legacy classwork and session storage</text>
+<text x="48" y="85" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c7c8ce" text-anchor="start">English Land / PostgreSQL · Schema checked 12 Dec 2026</text>
+<text x="1394" y="85" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#d9dade" text-anchor="end">PK Primary key   FK Foreign key   UQ Unique   * Composite key</text>
+<path d="M540 212 H406" fill="none" stroke="#d9d9dd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>class_submissions (activity_id) → class_activities (activity_id)</title></path>
+<g data-table="class_activities"><rect x="46" y="150" width="360" height="440" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<text x="226" y="178" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">class_activities</text>
+<path d="M47 194 H405" stroke="#404148"/>
+<g data-column="activity_id"><title>class_activities.activity_id: integer; not null</title>
+<text x="60" y="218" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">activity_id</text>
+<text x="394" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">PK</text>
+<path d="M47 230 H405" stroke="#323238"/>
+</g>
+<g data-column="class_id"><title>class_activities.class_id: integer; not null</title>
+<text x="60" y="254" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">class_id</text>
+<text x="394" y="253" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">FK*</text>
+<path d="M47 266 H405" stroke="#323238"/>
+</g>
+<g data-column="created_by"><title>class_activities.created_by: integer; not null</title>
+<text x="60" y="290" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">created_by</text>
+<text x="394" y="289" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">FK</text>
+<path d="M47 302 H405" stroke="#323238"/>
+</g>
+<g data-column="title"><title>class_activities.title: text; not null</title>
+<text x="60" y="326" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">title</text>
+<path d="M47 338 H405" stroke="#323238"/>
+</g>
+<g data-column="instructions"><title>class_activities.instructions: text; not null</title>
+<text x="60" y="362" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">instructions</text>
+<path d="M47 374 H405" stroke="#323238"/>
+</g>
+<g data-column="due_at"><title>class_activities.due_at: timestamp with time zone; nullable</title>
+<text x="60" y="398" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">due_at</text>
+<path d="M47 410 H405" stroke="#323238"/>
+</g>
+<g data-column="file_name"><title>class_activities.file_name: text; nullable</title>
+<text x="60" y="434" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_name</text>
+<path d="M47 446 H405" stroke="#323238"/>
+</g>
+<g data-column="file_type"><title>class_activities.file_type: text; nullable</title>
+<text x="60" y="470" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_type</text>
+<path d="M47 482 H405" stroke="#323238"/>
+</g>
+<g data-column="file_content"><title>class_activities.file_content: bytea; nullable</title>
+<text x="60" y="506" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_content</text>
+<path d="M47 518 H405" stroke="#323238"/>
+</g>
+<g data-column="created_at"><title>class_activities.created_at: timestamp with time zone; not null</title>
+<text x="60" y="542" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">created_at</text>
+<path d="M47 554 H405" stroke="#323238"/>
+</g>
+<g data-column="unit_id"><title>class_activities.unit_id: integer; nullable</title>
+<text x="60" y="578" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">unit_id</text>
+<text x="394" y="577" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">FK*</text>
+</g>
+</g>
+<g data-table="class_submissions"><rect x="540" y="150" width="360" height="296" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<text x="720" y="178" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">class_submissions</text>
+<path d="M541 194 H899" stroke="#404148"/>
+<g data-column="activity_id"><title>class_submissions.activity_id: integer; not null</title>
+<text x="554" y="218" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">activity_id</text>
+<text x="888" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">PK* · FK</text>
+<path d="M541 230 H899" stroke="#323238"/>
+</g>
+<g data-column="student_id"><title>class_submissions.student_id: integer; not null</title>
+<text x="554" y="254" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">student_id</text>
+<text x="888" y="253" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">PK* · FK</text>
+<path d="M541 266 H899" stroke="#323238"/>
+</g>
+<g data-column="file_name"><title>class_submissions.file_name: text; nullable</title>
+<text x="554" y="290" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_name</text>
+<path d="M541 302 H899" stroke="#323238"/>
+</g>
+<g data-column="file_type"><title>class_submissions.file_type: text; nullable</title>
+<text x="554" y="326" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_type</text>
+<path d="M541 338 H899" stroke="#323238"/>
+</g>
+<g data-column="file_content"><title>class_submissions.file_content: bytea; nullable</title>
+<text x="554" y="362" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">file_content</text>
+<path d="M541 374 H899" stroke="#323238"/>
+</g>
+<g data-column="submitted_at"><title>class_submissions.submitted_at: timestamp with time zone; not null</title>
+<text x="554" y="398" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">submitted_at</text>
+<path d="M541 410 H899" stroke="#323238"/>
+</g>
+<g data-column="submission_url"><title>class_submissions.submission_url: text; nullable</title>
+<text x="554" y="434" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">submission_url</text>
+</g>
+</g>
+<g data-table="user_sessions"><rect x="1034" y="150" width="360" height="152" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<text x="1214" y="178" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">user_sessions</text>
+<path d="M1035 194 H1393" stroke="#404148"/>
+<g data-column="sid"><title>user_sessions.sid: character varying; not null</title>
+<text x="1048" y="218" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">sid</text>
+<text x="1382" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">PK</text>
+<path d="M1035 230 H1393" stroke="#323238"/>
+</g>
+<g data-column="sess"><title>user_sessions.sess: json; not null</title>
+<text x="1048" y="254" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">sess</text>
+<path d="M1035 266 H1393" stroke="#323238"/>
+</g>
+<g data-column="expire"><title>user_sessions.expire: timestamp without time zone; not null</title>
+<text x="1048" y="290" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">expire</text>
+</g>
+</g>
+<rect x="30" y="904" width="1380" height="148" rx="12" fill="#1b1b1d"/>
+<text x="46" y="928" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">Legacy classwork is retained in the database; the current Activities workflow uses class_posts.</text>
+<text x="46" y="955" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_activities.class_id → classes.class_id; class_activities.created_by → users.user_id.</text>
+<text x="46" y="982" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_activities FK*: (class_id, unit_id) → class_units (class_id, unit_id).</text>
+<text x="46" y="1009" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_submissions.student_id → users.user_id. PK*: (activity_id, student_id).</text>
+<text x="46" y="1036" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">user_sessions has no database foreign keys; its sess JSON stores application session data.</text>
+</svg>

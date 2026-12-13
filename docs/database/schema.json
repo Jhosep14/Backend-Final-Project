@@ -1,0 +1,3060 @@
+{
+  "capturedAt": "2026-12-13T02:15:47.113Z",
+  "tables": [
+    {
+      "table_name": "book_info"
+    },
+    {
+      "table_name": "class_activities"
+    },
+    {
+      "table_name": "class_info"
+    },
+    {
+      "table_name": "class_links"
+    },
+    {
+      "table_name": "class_materials"
+    },
+    {
+      "table_name": "class_periods"
+    },
+    {
+      "table_name": "class_post_replies"
+    },
+    {
+      "table_name": "class_post_submissions"
+    },
+    {
+      "table_name": "class_posts"
+    },
+    {
+      "table_name": "class_schedule"
+    },
+    {
+      "table_name": "class_submissions"
+    },
+    {
+      "table_name": "class_units"
+    },
+    {
+      "table_name": "classes"
+    },
+    {
+      "table_name": "roles"
+    },
+    {
+      "table_name": "teacher_info"
+    },
+    {
+      "table_name": "user_info"
+    },
+    {
+      "table_name": "user_sessions"
+    },
+    {
+      "table_name": "users"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "book_info",
+      "column_name": "book_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_level",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_code",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_pdf_key",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_cover_key",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "activity_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "created_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "title",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "instructions",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "due_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "file_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "file_type",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "file_content",
+      "data_type": "bytea",
+      "udt_name": "bytea",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_activities",
+      "column_name": "unit_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_info",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_info",
+      "column_name": "class_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_info",
+      "column_name": "class_code",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "link_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "unit_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "created_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "title",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "link_type",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "url",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_links",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "material_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "uploaded_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "title",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "file_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "file_type",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "file_content",
+      "data_type": "bytea",
+      "udt_name": "bytea",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "unit_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_materials",
+      "column_name": "description",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_periods",
+      "column_name": "period_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_periods",
+      "column_name": "academic_year",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_periods",
+      "column_name": "period_number",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_periods",
+      "column_name": "start_date",
+      "data_type": "date",
+      "udt_name": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_periods",
+      "column_name": "end_date",
+      "data_type": "date",
+      "udt_name": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_replies",
+      "column_name": "reply_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_replies",
+      "column_name": "post_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_replies",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_replies",
+      "column_name": "message",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_replies",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "post_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "file_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "file_type",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "file_content",
+      "data_type": "bytea",
+      "udt_name": "bytea",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "submission_url",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_post_submissions",
+      "column_name": "submitted_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "post_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "unit_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "created_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "title",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "message",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_posts",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_schedule",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_schedule",
+      "column_name": "weekday",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_schedule",
+      "column_name": "start_time",
+      "data_type": "time without time zone",
+      "udt_name": "time",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_schedule",
+      "column_name": "end_time",
+      "data_type": "time without time zone",
+      "udt_name": "time",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "activity_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "file_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "file_type",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "file_content",
+      "data_type": "bytea",
+      "udt_name": "bytea",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "submitted_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_submissions",
+      "column_name": "submission_url",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_units",
+      "column_name": "unit_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_units",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_units",
+      "column_name": "title",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_units",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "classes",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "teacher_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "book_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "class_level",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "monthly_price",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "start_date",
+      "data_type": "date",
+      "udt_name": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "end_date",
+      "data_type": "date",
+      "udt_name": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "duration_months",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "period_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "group_letter",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "classes",
+      "column_name": "assessment_url",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "roles",
+      "column_name": "role_id",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "roles",
+      "column_name": "role_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "teacher_info",
+      "column_name": "teacher_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "teacher_info",
+      "column_name": "role_id",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "2"
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_last_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_dob",
+      "data_type": "date",
+      "udt_name": "date",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_email",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_password_hash",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_info",
+      "column_name": "user_image_key",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_sessions",
+      "column_name": "sid",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_sessions",
+      "column_name": "sess",
+      "data_type": "json",
+      "udt_name": "json",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "user_sessions",
+      "column_name": "expire",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "user_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "role_id",
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "users",
+      "column_name": "class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_code_key",
+      "contype": "u",
+      "definition": "UNIQUE (book_code)",
+      "columns": [
+        "book_code"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_code_not_null",
+      "contype": "n",
+      "definition": "NOT NULL book_code",
+      "columns": [
+        "book_code"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL book_id",
+      "columns": [
+        "book_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_level_check",
+      "contype": "c",
+      "definition": "CHECK (((book_level)::text = ANY ((ARRAY['A1'::character varying, 'A2'::character varying, 'B1'::character varying, 'B2'::character varying, 'C1'::character varying, 'C2'::character varying])::text[])))",
+      "columns": [
+        "book_level"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_level_not_null",
+      "contype": "n",
+      "definition": "NOT NULL book_level",
+      "columns": [
+        "book_level"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL book_name",
+      "columns": [
+        "book_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (book_id)",
+      "columns": [
+        "book_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (role_id)",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_role_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL role_id",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_role_name_key",
+      "contype": "u",
+      "definition": "UNIQUE (role_name)",
+      "columns": [
+        "role_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_role_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL role_name",
+      "columns": [
+        "role_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "users",
+      "conname": "users_check",
+      "contype": "c",
+      "definition": "CHECK (((role_id = 1) = (class_id IS NOT NULL)))",
+      "columns": [
+        "role_id",
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "users",
+      "conname": "users_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "users",
+      "conname": "users_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (user_id)",
+      "columns": [
+        "user_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "users",
+      "conname": "users_role_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (role_id) REFERENCES roles(role_id)",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": "roles",
+      "target_columns": [
+        "role_id"
+      ]
+    },
+    {
+      "table_name": "users",
+      "conname": "users_role_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL role_id",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "users",
+      "conname": "users_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "columns": [
+        "user_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "users",
+      "conname": "users_user_id_role_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (user_id, role_id)",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (user_id)",
+      "columns": [
+        "user_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_email_key",
+      "contype": "u",
+      "definition": "UNIQUE (user_email)",
+      "columns": [
+        "user_email"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_email_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_email",
+      "columns": [
+        "user_email"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)",
+      "columns": [
+        "user_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "columns": [
+        "user_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_last_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_last_name",
+      "columns": [
+        "user_last_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_info",
+      "conname": "user_info_user_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_name",
+      "columns": [
+        "user_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "teacher_info",
+      "conname": "teacher_info_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (teacher_id)",
+      "columns": [
+        "teacher_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "teacher_info",
+      "conname": "teacher_info_role_id_check",
+      "contype": "c",
+      "definition": "CHECK ((role_id = 2))",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "teacher_info",
+      "conname": "teacher_info_role_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL role_id",
+      "columns": [
+        "role_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "teacher_info",
+      "conname": "teacher_info_teacher_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL teacher_id",
+      "columns": [
+        "teacher_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "teacher_info",
+      "conname": "teacher_info_teacher_id_role_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (teacher_id, role_id) REFERENCES users(user_id, role_id)",
+      "columns": [
+        "teacher_id",
+        "role_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id",
+        "role_id"
+      ]
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_assessment_url_check",
+      "contype": "c",
+      "definition": "CHECK ((assessment_url ~* '^https?://[^[:space:]/?#]+[^[:space:]]*$'::text))",
+      "columns": [
+        "assessment_url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_book_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (book_id) REFERENCES book_info(book_id)",
+      "columns": [
+        "book_id"
+      ],
+      "target_table": "book_info",
+      "target_columns": [
+        "book_id"
+      ]
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_book_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL book_id",
+      "columns": [
+        "book_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_check",
+      "contype": "c",
+      "definition": "CHECK ((end_date >= start_date))",
+      "columns": [
+        "end_date",
+        "start_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_class_level_check",
+      "contype": "c",
+      "definition": "CHECK ((class_level = ANY (ARRAY['A1'::text, 'A2'::text, 'B1'::text, 'B2'::text, 'C1'::text, 'C2'::text])))",
+      "columns": [
+        "class_level"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_class_level_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_level",
+      "columns": [
+        "class_level"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_duration_months_check",
+      "contype": "c",
+      "definition": "CHECK ((duration_months > 0))",
+      "columns": [
+        "duration_months"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_duration_months_not_null",
+      "contype": "n",
+      "definition": "NOT NULL duration_months",
+      "columns": [
+        "duration_months"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_end_date_not_null",
+      "contype": "n",
+      "definition": "NOT NULL end_date",
+      "columns": [
+        "end_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_monthly_price_check",
+      "contype": "c",
+      "definition": "CHECK ((monthly_price >= (0)::numeric))",
+      "columns": [
+        "monthly_price"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_monthly_price_not_null",
+      "contype": "n",
+      "definition": "NOT NULL monthly_price",
+      "columns": [
+        "monthly_price"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_period_group_letter_check",
+      "contype": "c",
+      "definition": "CHECK ((((period_id IS NULL) AND (group_letter IS NULL)) OR ((period_id IS NOT NULL) AND (group_letter IS NOT NULL) AND (group_letter ~ '^[A-Z]$'::text))))",
+      "columns": [
+        "period_id",
+        "group_letter"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_period_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (period_id) REFERENCES class_periods(period_id)",
+      "columns": [
+        "period_id"
+      ],
+      "target_table": "class_periods",
+      "target_columns": [
+        "period_id"
+      ]
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_start_date_not_null",
+      "contype": "n",
+      "definition": "NOT NULL start_date",
+      "columns": [
+        "start_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_teacher_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (teacher_id) REFERENCES teacher_info(teacher_id)",
+      "columns": [
+        "teacher_id"
+      ],
+      "target_table": "teacher_info",
+      "target_columns": [
+        "teacher_id"
+      ]
+    },
+    {
+      "table_name": "classes",
+      "conname": "classes_teacher_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL teacher_id",
+      "columns": [
+        "teacher_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_class_code_key",
+      "contype": "u",
+      "definition": "UNIQUE (class_code)",
+      "columns": [
+        "class_code"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_class_code_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_code",
+      "columns": [
+        "class_code"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_class_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_name",
+      "columns": [
+        "class_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_info",
+      "conname": "class_info_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_check",
+      "contype": "c",
+      "definition": "CHECK ((end_time > start_time))",
+      "columns": [
+        "end_time",
+        "start_time"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_end_time_not_null",
+      "contype": "n",
+      "definition": "NOT NULL end_time",
+      "columns": [
+        "end_time"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (class_id, weekday, start_time)",
+      "columns": [
+        "class_id",
+        "weekday",
+        "start_time"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_start_time_not_null",
+      "contype": "n",
+      "definition": "NOT NULL start_time",
+      "columns": [
+        "start_time"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_weekday_check",
+      "contype": "c",
+      "definition": "CHECK (((weekday >= 1) AND (weekday <= 7)))",
+      "columns": [
+        "weekday"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_schedule",
+      "conname": "class_schedule_weekday_not_null",
+      "contype": "n",
+      "definition": "NOT NULL weekday",
+      "columns": [
+        "weekday"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_sessions",
+      "conname": "user_sessions_expire_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expire",
+      "columns": [
+        "expire"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_sessions",
+      "conname": "user_sessions_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (sid)",
+      "columns": [
+        "sid"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_sessions",
+      "conname": "user_sessions_sess_not_null",
+      "contype": "n",
+      "definition": "NOT NULL sess",
+      "columns": [
+        "sess"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "user_sessions",
+      "conname": "user_sessions_sid_not_null",
+      "contype": "n",
+      "definition": "NOT NULL sid",
+      "columns": [
+        "sid"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_description_check",
+      "contype": "c",
+      "definition": "CHECK ((char_length(description) <= 4000))",
+      "columns": [
+        "description"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_file_content_check",
+      "contype": "c",
+      "definition": "CHECK (((octet_length(file_content) >= 1) AND (octet_length(file_content) <= 10485760)))",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_file_content_not_null",
+      "contype": "n",
+      "definition": "NOT NULL file_content",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_file_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL file_name",
+      "columns": [
+        "file_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_file_type_not_null",
+      "contype": "n",
+      "definition": "NOT NULL file_type",
+      "columns": [
+        "file_type"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_material_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL material_id",
+      "columns": [
+        "material_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (material_id)",
+      "columns": [
+        "material_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_unit_fk",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id, unit_id) REFERENCES class_units(class_id, unit_id) ON DELETE CASCADE",
+      "columns": [
+        "class_id",
+        "unit_id"
+      ],
+      "target_table": "class_units",
+      "target_columns": [
+        "class_id",
+        "unit_id"
+      ]
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_unit_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL unit_id",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_uploaded_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (uploaded_by) REFERENCES users(user_id)",
+      "columns": [
+        "uploaded_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_materials",
+      "conname": "class_materials_uploaded_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL uploaded_by",
+      "columns": [
+        "uploaded_by"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_activity_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL activity_id",
+      "columns": [
+        "activity_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_check",
+      "contype": "c",
+      "definition": "CHECK ((num_nonnulls(file_name, file_type, file_content) = ANY (ARRAY[0, 3])))",
+      "columns": [
+        "file_name",
+        "file_type",
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_created_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(user_id)",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_created_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_by",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_file_content_check",
+      "contype": "c",
+      "definition": "CHECK (((octet_length(file_content) >= 1) AND (octet_length(file_content) <= 10485760)))",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_instructions_not_null",
+      "contype": "n",
+      "definition": "NOT NULL instructions",
+      "columns": [
+        "instructions"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (activity_id)",
+      "columns": [
+        "activity_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_activities",
+      "conname": "class_activities_unit_fk",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id, unit_id) REFERENCES class_units(class_id, unit_id) ON DELETE SET NULL (unit_id)",
+      "columns": [
+        "class_id",
+        "unit_id"
+      ],
+      "target_table": "class_units",
+      "target_columns": [
+        "class_id",
+        "unit_id"
+      ]
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_activity_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (activity_id) REFERENCES class_activities(activity_id) ON DELETE CASCADE",
+      "columns": [
+        "activity_id"
+      ],
+      "target_table": "class_activities",
+      "target_columns": [
+        "activity_id"
+      ]
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_activity_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL activity_id",
+      "columns": [
+        "activity_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_file_at_most_5_mb",
+      "contype": "c",
+      "definition": "CHECK ((octet_length(file_content) <= 5242880))",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_file_content_check",
+      "contype": "c",
+      "definition": "CHECK (((octet_length(file_content) >= 1) AND (octet_length(file_content) <= 10485760)))",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_has_content",
+      "contype": "c",
+      "definition": "CHECK (((num_nonnulls(file_name, file_type, file_content) = ANY (ARRAY[0, 3])) AND ((file_content IS NOT NULL) OR (submission_url IS NOT NULL))))",
+      "columns": [
+        "file_name",
+        "file_type",
+        "file_content",
+        "submission_url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (activity_id, student_id)",
+      "columns": [
+        "activity_id",
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_student_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(user_id)",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_student_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL student_id",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_submission_url_check",
+      "contype": "c",
+      "definition": "CHECK ((submission_url ~* '^https?://[^[:space:]/?#]+[^[:space:]]*$'::text))",
+      "columns": [
+        "submission_url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_submissions",
+      "conname": "class_submissions_submitted_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL submitted_at",
+      "columns": [
+        "submitted_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_academic_year_not_null",
+      "contype": "n",
+      "definition": "NOT NULL academic_year",
+      "columns": [
+        "academic_year"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_academic_year_period_number_key",
+      "contype": "u",
+      "definition": "UNIQUE (academic_year, period_number)",
+      "columns": [
+        "academic_year",
+        "period_number"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_check",
+      "contype": "c",
+      "definition": "CHECK ((start_date <= end_date))",
+      "columns": [
+        "start_date",
+        "end_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_check1",
+      "contype": "c",
+      "definition": "CHECK (((EXTRACT(year FROM start_date) = (academic_year)::numeric) AND (EXTRACT(year FROM end_date) = (academic_year)::numeric)))",
+      "columns": [
+        "start_date",
+        "academic_year",
+        "end_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_daterange_excl",
+      "contype": "x",
+      "definition": "EXCLUDE USING gist (daterange(start_date, end_date, '[]'::text) WITH &&)",
+      "columns": [],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_end_date_not_null",
+      "contype": "n",
+      "definition": "NOT NULL end_date",
+      "columns": [
+        "end_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_period_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL period_id",
+      "columns": [
+        "period_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_period_number_check",
+      "contype": "c",
+      "definition": "CHECK ((period_number = ANY (ARRAY[1, 2])))",
+      "columns": [
+        "period_number"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_period_number_not_null",
+      "contype": "n",
+      "definition": "NOT NULL period_number",
+      "columns": [
+        "period_number"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (period_id)",
+      "columns": [
+        "period_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_periods",
+      "conname": "class_periods_start_date_not_null",
+      "contype": "n",
+      "definition": "NOT NULL start_date",
+      "columns": [
+        "start_date"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL class_id",
+      "columns": [
+        "class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_class_id_unit_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (class_id, unit_id)",
+      "columns": [
+        "class_id",
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (unit_id)",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_title_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 120)))",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_units",
+      "conname": "class_units_unit_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL unit_id",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_created_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(user_id)",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_created_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_by",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_message_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(message)) >= 1) AND (char_length(btrim(message)) <= 4000)))",
+      "columns": [
+        "message"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_message_not_null",
+      "contype": "n",
+      "definition": "NOT NULL message",
+      "columns": [
+        "message"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (post_id)",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_post_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL post_id",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_title_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 120)))",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_unit_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (unit_id) REFERENCES class_units(unit_id) ON DELETE CASCADE",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": "class_units",
+      "target_columns": [
+        "unit_id"
+      ]
+    },
+    {
+      "table_name": "class_posts",
+      "conname": "class_posts_unit_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL unit_id",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_message_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(message)) >= 1) AND (char_length(btrim(message)) <= 2000)))",
+      "columns": [
+        "message"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_message_not_null",
+      "contype": "n",
+      "definition": "NOT NULL message",
+      "columns": [
+        "message"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (reply_id)",
+      "columns": [
+        "reply_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_post_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (post_id) REFERENCES class_posts(post_id) ON DELETE CASCADE",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": "class_posts",
+      "target_columns": [
+        "post_id"
+      ]
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_post_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL post_id",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_reply_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL reply_id",
+      "columns": [
+        "reply_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_student_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(user_id)",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_post_replies",
+      "conname": "class_post_replies_student_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL student_id",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "columns": [
+        "created_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_created_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(user_id)",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_created_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_by",
+      "columns": [
+        "created_by"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_link_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL link_id",
+      "columns": [
+        "link_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_link_type_check",
+      "contype": "c",
+      "definition": "CHECK ((link_type = ANY (ARRAY['link'::text, 'video'::text])))",
+      "columns": [
+        "link_type"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_link_type_not_null",
+      "contype": "n",
+      "definition": "NOT NULL link_type",
+      "columns": [
+        "link_type"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (link_id)",
+      "columns": [
+        "link_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_title_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 120)))",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "columns": [
+        "title"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_unit_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (unit_id) REFERENCES class_units(unit_id) ON DELETE CASCADE",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": "class_units",
+      "target_columns": [
+        "unit_id"
+      ]
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_unit_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL unit_id",
+      "columns": [
+        "unit_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_url_check",
+      "contype": "c",
+      "definition": "CHECK ((url ~* '^https?://[^[:space:]/?#]+[^[:space:]]*$'::text))",
+      "columns": [
+        "url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_links",
+      "conname": "class_links_url_not_null",
+      "contype": "n",
+      "definition": "NOT NULL url",
+      "columns": [
+        "url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_check",
+      "contype": "c",
+      "definition": "CHECK ((num_nonnulls(file_name, file_type, file_content) = ANY (ARRAY[0, 3])))",
+      "columns": [
+        "file_name",
+        "file_type",
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_check1",
+      "contype": "c",
+      "definition": "CHECK (((file_content IS NOT NULL) OR (submission_url IS NOT NULL)))",
+      "columns": [
+        "file_content",
+        "submission_url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_file_content_check",
+      "contype": "c",
+      "definition": "CHECK (((octet_length(file_content) >= 1) AND (octet_length(file_content) <= 5242880)))",
+      "columns": [
+        "file_content"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (post_id, student_id)",
+      "columns": [
+        "post_id",
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_post_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (post_id) REFERENCES class_posts(post_id) ON DELETE CASCADE",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": "class_posts",
+      "target_columns": [
+        "post_id"
+      ]
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_post_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL post_id",
+      "columns": [
+        "post_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_student_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(user_id)",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_student_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL student_id",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_submission_url_check",
+      "contype": "c",
+      "definition": "CHECK ((submission_url ~* '^https?://[^[:space:]/?#]+[^[:space:]]*$'::text))",
+      "columns": [
+        "submission_url"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_post_submissions",
+      "conname": "class_post_submissions_submitted_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL submitted_at",
+      "columns": [
+        "submitted_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "book_info",
+      "indexname": "book_info_book_code_key",
+      "indexdef": "CREATE UNIQUE INDEX book_info_book_code_key ON public.book_info USING btree (book_code)"
+    },
+    {
+      "table_name": "book_info",
+      "indexname": "book_info_pkey",
+      "indexdef": "CREATE UNIQUE INDEX book_info_pkey ON public.book_info USING btree (book_id)"
+    },
+    {
+      "table_name": "class_activities",
+      "indexname": "class_activities_group_idx",
+      "indexdef": "CREATE INDEX class_activities_group_idx ON public.class_activities USING btree (class_id, activity_id DESC)"
+    },
+    {
+      "table_name": "class_activities",
+      "indexname": "class_activities_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_activities_pkey ON public.class_activities USING btree (activity_id)"
+    },
+    {
+      "table_name": "class_activities",
+      "indexname": "class_activities_unit_idx",
+      "indexdef": "CREATE INDEX class_activities_unit_idx ON public.class_activities USING btree (class_id, unit_id)"
+    },
+    {
+      "table_name": "class_info",
+      "indexname": "class_info_class_code_key",
+      "indexdef": "CREATE UNIQUE INDEX class_info_class_code_key ON public.class_info USING btree (class_code)"
+    },
+    {
+      "table_name": "class_info",
+      "indexname": "class_info_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_info_pkey ON public.class_info USING btree (class_id)"
+    },
+    {
+      "table_name": "class_links",
+      "indexname": "class_links_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_links_pkey ON public.class_links USING btree (link_id)"
+    },
+    {
+      "table_name": "class_links",
+      "indexname": "class_links_unit_idx",
+      "indexdef": "CREATE INDEX class_links_unit_idx ON public.class_links USING btree (unit_id, created_at, link_id)"
+    },
+    {
+      "table_name": "class_materials",
+      "indexname": "class_materials_group_idx",
+      "indexdef": "CREATE INDEX class_materials_group_idx ON public.class_materials USING btree (class_id, material_id DESC)"
+    },
+    {
+      "table_name": "class_materials",
+      "indexname": "class_materials_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_materials_pkey ON public.class_materials USING btree (material_id)"
+    },
+    {
+      "table_name": "class_materials",
+      "indexname": "class_materials_unit_idx",
+      "indexdef": "CREATE INDEX class_materials_unit_idx ON public.class_materials USING btree (class_id, unit_id)"
+    },
+    {
+      "table_name": "class_periods",
+      "indexname": "class_periods_academic_year_period_number_key",
+      "indexdef": "CREATE UNIQUE INDEX class_periods_academic_year_period_number_key ON public.class_periods USING btree (academic_year, period_number)"
+    },
+    {
+      "table_name": "class_periods",
+      "indexname": "class_periods_daterange_excl",
+      "indexdef": "CREATE INDEX class_periods_daterange_excl ON public.class_periods USING gist (daterange(start_date, end_date, '[]'::text))"
+    },
+    {
+      "table_name": "class_periods",
+      "indexname": "class_periods_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_periods_pkey ON public.class_periods USING btree (period_id)"
+    },
+    {
+      "table_name": "class_post_replies",
+      "indexname": "class_post_replies_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_post_replies_pkey ON public.class_post_replies USING btree (reply_id)"
+    },
+    {
+      "table_name": "class_post_replies",
+      "indexname": "class_post_replies_post_idx",
+      "indexdef": "CREATE INDEX class_post_replies_post_idx ON public.class_post_replies USING btree (post_id, created_at, reply_id)"
+    },
+    {
+      "table_name": "class_post_submissions",
+      "indexname": "class_post_submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_post_submissions_pkey ON public.class_post_submissions USING btree (post_id, student_id)"
+    },
+    {
+      "table_name": "class_posts",
+      "indexname": "class_posts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_posts_pkey ON public.class_posts USING btree (post_id)"
+    },
+    {
+      "table_name": "class_posts",
+      "indexname": "class_posts_unit_idx",
+      "indexdef": "CREATE INDEX class_posts_unit_idx ON public.class_posts USING btree (unit_id, created_at, post_id)"
+    },
+    {
+      "table_name": "class_schedule",
+      "indexname": "class_schedule_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_schedule_pkey ON public.class_schedule USING btree (class_id, weekday, start_time)"
+    },
+    {
+      "table_name": "class_submissions",
+      "indexname": "class_submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_submissions_pkey ON public.class_submissions USING btree (activity_id, student_id)"
+    },
+    {
+      "table_name": "class_units",
+      "indexname": "class_units_class_id_unit_id_key",
+      "indexdef": "CREATE UNIQUE INDEX class_units_class_id_unit_id_key ON public.class_units USING btree (class_id, unit_id)"
+    },
+    {
+      "table_name": "class_units",
+      "indexname": "class_units_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_units_pkey ON public.class_units USING btree (unit_id)"
+    },
+    {
+      "table_name": "classes",
+      "indexname": "classes_period_level_group_idx",
+      "indexdef": "CREATE UNIQUE INDEX classes_period_level_group_idx ON public.classes USING btree (period_id, class_level, group_letter)"
+    },
+    {
+      "table_name": "classes",
+      "indexname": "classes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX classes_pkey ON public.classes USING btree (class_id)"
+    },
+    {
+      "table_name": "roles",
+      "indexname": "roles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (role_id)"
+    },
+    {
+      "table_name": "roles",
+      "indexname": "roles_role_name_key",
+      "indexdef": "CREATE UNIQUE INDEX roles_role_name_key ON public.roles USING btree (role_name)"
+    },
+    {
+      "table_name": "teacher_info",
+      "indexname": "teacher_info_pkey",
+      "indexdef": "CREATE UNIQUE INDEX teacher_info_pkey ON public.teacher_info USING btree (teacher_id)"
+    },
+    {
+      "table_name": "user_info",
+      "indexname": "user_info_pkey",
+      "indexdef": "CREATE UNIQUE INDEX user_info_pkey ON public.user_info USING btree (user_id)"
+    },
+    {
+      "table_name": "user_info",
+      "indexname": "user_info_user_email_key",
+      "indexdef": "CREATE UNIQUE INDEX user_info_user_email_key ON public.user_info USING btree (user_email)"
+    },
+    {
+      "table_name": "user_sessions",
+      "indexname": "user_sessions_expire_idx",
+      "indexdef": "CREATE INDEX user_sessions_expire_idx ON public.user_sessions USING btree (expire)"
+    },
+    {
+      "table_name": "user_sessions",
+      "indexname": "user_sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX user_sessions_pkey ON public.user_sessions USING btree (sid)"
+    },
+    {
+      "table_name": "users",
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (user_id)"
+    },
+    {
+      "table_name": "users",
+      "indexname": "users_user_id_role_id_key",
+      "indexdef": "CREATE UNIQUE INDEX users_user_id_role_id_key ON public.users USING btree (user_id, role_id)"
+    }
+  ]
+}
