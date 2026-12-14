@@ -14,7 +14,7 @@ import legacyDashboardRoutes from "./routes/legacyDashboardRoutes.js";
 import teacherDashboardRoutes from "./routes/teacherDashboardRoutes.js";
 import adminDashboardRoutes from "./routes/adminDashboardRoutes.js";
 import { loadViewerRole } from "./middleware/roleAccess.js";
-import { bookCovers } from "./models/bookCovers.js";
+import { showHome } from "./controllers/homeController.js";
 import activitiesRoutes from "./routes/activitiesRoutes.js";
 
 
@@ -29,7 +29,6 @@ app.locals.loginError = "";
 app.locals.openLogin = false;
 app.locals.csrfToken = "";
 app.locals.isAuthenticated = false;
-app.locals.bookCovers = bookCovers;
 
 // Render forwards HTTPS requests through its proxy.
 if (process.env.NODE_ENV === "production") {
@@ -72,11 +71,7 @@ app.get("/", (req, res) => {
 
 });
 
-app.get("/home", (req, res) => {
-    res.render("home", {
-        title: "Home",
-    });
-});
+app.get("/home", showHome);
 
 // Error handlers
 app.use(errorRoutes);

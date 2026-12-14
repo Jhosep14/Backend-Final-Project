@@ -24,14 +24,14 @@
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-orbit"></div>
-        <%- include("partials/book-cover", {
-          cover: bookCovers["ENG-A2-001"], alt: "", lazy: false, imageClass: "hero-cover hero-cover-back",
+        <% if (bookCovers[1]) { %><%- include("partials/book-cover", {
+          cover: bookCovers[1], alt: "", lazy: false, imageClass: "hero-cover hero-cover-back",
           sizes: "(max-width: 560px) 168px, (max-width: 850px) 208px, 272px",
-        }) %>
-        <%- include("partials/book-cover", {
-          cover: bookCovers["ENG-A1-001"], alt: "", lazy: false, imageClass: "hero-cover hero-cover-front",
+        }) %><% } %>
+        <% if (bookCovers[0]) { %><%- include("partials/book-cover", {
+          cover: bookCovers[0], alt: "", lazy: false, imageClass: "hero-cover hero-cover-front",
           sizes: "(max-width: 560px) 150px, (max-width: 850px) 185px, 241px",
-        }) %>
+        }) %><% } %>
       </div>
     </div>
   </section>

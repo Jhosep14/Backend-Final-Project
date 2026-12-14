@@ -112,8 +112,8 @@ export async function getAdminDirectory() {
     return { groups: groups.rows, teachers: teachers.rows, students: students.rows, periods: periods.rows };
 }
 
-export async function moveStudentToGroup(studentId, classId) {
-    const { rowCount } = await pool.query(`
+export async function moveStudentToGroup(studentId, classId, client = pool) {
+    const { rowCount } = await client.query(`
         UPDATE public.users AS u
         SET class_id = $2
         FROM public.roles AS r

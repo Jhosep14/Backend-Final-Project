@@ -1,8 +1,11 @@
 {
-  "capturedAt": "2026-12-13T02:15:47.113Z",
+  "capturedAt": "2026-12-14T02:12:09.928Z",
   "tables": [
     {
       "table_name": "book_info"
+    },
+    {
+      "table_name": "book_series"
     },
     {
       "table_name": "class_activities"
@@ -33,6 +36,9 @@
     },
     {
       "table_name": "class_submissions"
+    },
+    {
+      "table_name": "class_transfer_requests"
     },
     {
       "table_name": "class_units"
@@ -108,6 +114,60 @@
       "data_type": "text",
       "udt_name": "text",
       "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "series_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_cover_srcset",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_cover_width",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_info",
+      "column_name": "book_cover_height",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "book_series",
+      "column_name": "series_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "book_series",
+      "column_name": "series_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
       "is_identity": "NO",
       "column_default": null
     },
@@ -697,6 +757,132 @@
       "column_default": null
     },
     {
+      "table_name": "class_transfer_requests",
+      "column_name": "request_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "student_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "from_class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "to_class_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "status",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "'requested'::text"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "request_reason",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "''::text"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "requested_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "is_identity": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "approved_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "approved_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "completed_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "rejected_by",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "rejected_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "column_name": "rejection_reason",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO",
+      "column_default": null
+    },
+    {
       "table_name": "class_units",
       "column_name": "unit_id",
       "data_type": "integer",
@@ -1010,6 +1196,39 @@
     },
     {
       "table_name": "book_info",
+      "conname": "book_info_book_cover_height_check",
+      "contype": "c",
+      "definition": "CHECK ((book_cover_height > 0))",
+      "columns": [
+        "book_cover_height"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_cover_srcset_check",
+      "contype": "c",
+      "definition": "CHECK ((char_length(btrim(book_cover_srcset)) > 0))",
+      "columns": [
+        "book_cover_srcset"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_book_cover_width_check",
+      "contype": "c",
+      "definition": "CHECK ((book_cover_width > 0))",
+      "columns": [
+        "book_cover_width"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_info",
       "conname": "book_info_book_id_not_null",
       "contype": "n",
       "definition": "NOT NULL book_id",
@@ -1062,6 +1281,19 @@
       ],
       "target_table": null,
       "target_columns": []
+    },
+    {
+      "table_name": "book_info",
+      "conname": "book_info_series_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (series_id) REFERENCES book_series(series_id) ON DELETE SET NULL",
+      "columns": [
+        "series_id"
+      ],
+      "target_table": "book_series",
+      "target_columns": [
+        "series_id"
+      ]
     },
     {
       "table_name": "roles",
@@ -2878,6 +3110,317 @@
       ],
       "target_table": null,
       "target_columns": []
+    },
+    {
+      "table_name": "book_series",
+      "conname": "book_series_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (series_id)",
+      "columns": [
+        "series_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_series",
+      "conname": "book_series_series_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL series_id",
+      "columns": [
+        "series_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_series",
+      "conname": "book_series_series_name_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(series_name)) >= 1) AND (char_length(btrim(series_name)) <= 80)))",
+      "columns": [
+        "series_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_series",
+      "conname": "book_series_series_name_key",
+      "contype": "u",
+      "definition": "UNIQUE (series_name)",
+      "columns": [
+        "series_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "book_series",
+      "conname": "book_series_series_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL series_name",
+      "columns": [
+        "series_name"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_actor_dates",
+      "contype": "c",
+      "definition": "CHECK (((num_nonnulls(approved_by, approved_at) = ANY (ARRAY[0, 2])) AND (num_nonnulls(completed_by, completed_at) = ANY (ARRAY[0, 2])) AND (num_nonnulls(rejected_by, rejected_at, rejection_reason) = ANY (ARRAY[0, 3]))))",
+      "columns": [
+        "approved_by",
+        "approved_at",
+        "completed_by",
+        "completed_at",
+        "rejected_by",
+        "rejected_at",
+        "rejection_reason"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_approved_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES users(user_id)",
+      "columns": [
+        "approved_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_completed_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (completed_by) REFERENCES users(user_id)",
+      "columns": [
+        "completed_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_dates",
+      "contype": "c",
+      "definition": "CHECK (((approved_at >= requested_at) AND (completed_at >= approved_at) AND (rejected_at >= COALESCE(approved_at, requested_at))))",
+      "columns": [
+        "approved_at",
+        "requested_at",
+        "completed_at",
+        "rejected_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_different_groups",
+      "contype": "c",
+      "definition": "CHECK ((from_class_id <> to_class_id))",
+      "columns": [
+        "from_class_id",
+        "to_class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_from_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (from_class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "from_class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_from_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL from_class_id",
+      "columns": [
+        "from_class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (request_id)",
+      "columns": [
+        "request_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_rejected_by_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (rejected_by) REFERENCES users(user_id)",
+      "columns": [
+        "rejected_by"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_rejection_reason_check",
+      "contype": "c",
+      "definition": "CHECK (((char_length(btrim(rejection_reason)) >= 1) AND (char_length(btrim(rejection_reason)) <= 1000)))",
+      "columns": [
+        "rejection_reason"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_request_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL request_id",
+      "columns": [
+        "request_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_request_reason_check",
+      "contype": "c",
+      "definition": "CHECK ((char_length(request_reason) <= 1000))",
+      "columns": [
+        "request_reason"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_request_reason_not_null",
+      "contype": "n",
+      "definition": "NOT NULL request_reason",
+      "columns": [
+        "request_reason"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_requested_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL requested_at",
+      "columns": [
+        "requested_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_stage",
+      "contype": "c",
+      "definition": "CHECK ((((status = 'requested'::text) AND (approved_at IS NULL) AND (completed_at IS NULL) AND (rejected_at IS NULL)) OR ((status = 'approved'::text) AND (approved_at IS NOT NULL) AND (completed_at IS NULL) AND (rejected_at IS NULL)) OR ((status = 'completed'::text) AND (approved_at IS NOT NULL) AND (completed_at IS NOT NULL) AND (rejected_at IS NULL)) OR ((status = 'rejected'::text) AND (completed_at IS NULL) AND (rejected_at IS NOT NULL))))",
+      "columns": [
+        "status",
+        "approved_at",
+        "completed_at",
+        "rejected_at"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_status_check",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['requested'::text, 'approved'::text, 'completed'::text, 'rejected'::text])))",
+      "columns": [
+        "status"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "columns": [
+        "status"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_student_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (student_id) REFERENCES users(user_id)",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "user_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_student_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL student_id",
+      "columns": [
+        "student_id"
+      ],
+      "target_table": null,
+      "target_columns": []
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_to_class_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (to_class_id) REFERENCES classes(class_id)",
+      "columns": [
+        "to_class_id"
+      ],
+      "target_table": "classes",
+      "target_columns": [
+        "class_id"
+      ]
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "conname": "class_transfer_requests_to_class_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL to_class_id",
+      "columns": [
+        "to_class_id"
+      ],
+      "target_table": null,
+      "target_columns": []
     }
   ],
   "indexes": [
@@ -2890,6 +3433,21 @@
       "table_name": "book_info",
       "indexname": "book_info_pkey",
       "indexdef": "CREATE UNIQUE INDEX book_info_pkey ON public.book_info USING btree (book_id)"
+    },
+    {
+      "table_name": "book_info",
+      "indexname": "book_info_series_idx",
+      "indexdef": "CREATE INDEX book_info_series_idx ON public.book_info USING btree (series_id)"
+    },
+    {
+      "table_name": "book_series",
+      "indexname": "book_series_pkey",
+      "indexdef": "CREATE UNIQUE INDEX book_series_pkey ON public.book_series USING btree (series_id)"
+    },
+    {
+      "table_name": "book_series",
+      "indexname": "book_series_series_name_key",
+      "indexdef": "CREATE UNIQUE INDEX book_series_series_name_key ON public.book_series USING btree (series_name)"
     },
     {
       "table_name": "class_activities",
@@ -2990,6 +3548,26 @@
       "table_name": "class_submissions",
       "indexname": "class_submissions_pkey",
       "indexdef": "CREATE UNIQUE INDEX class_submissions_pkey ON public.class_submissions USING btree (activity_id, student_id)"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "indexname": "class_transfer_requests_active_student_idx",
+      "indexdef": "CREATE UNIQUE INDEX class_transfer_requests_active_student_idx ON public.class_transfer_requests USING btree (student_id) WHERE (status = ANY (ARRAY['requested'::text, 'approved'::text]))"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "indexname": "class_transfer_requests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX class_transfer_requests_pkey ON public.class_transfer_requests USING btree (request_id)"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "indexname": "class_transfer_requests_queue_idx",
+      "indexdef": "CREATE INDEX class_transfer_requests_queue_idx ON public.class_transfer_requests USING btree (status, requested_at, request_id)"
+    },
+    {
+      "table_name": "class_transfer_requests",
+      "indexname": "class_transfer_requests_student_idx",
+      "indexdef": "CREATE INDEX class_transfer_requests_student_idx ON public.class_transfer_requests USING btree (student_id, requested_at DESC, request_id DESC)"
     },
     {
       "table_name": "class_units",

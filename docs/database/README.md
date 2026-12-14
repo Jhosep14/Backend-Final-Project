@@ -1,8 +1,10 @@
 # Database reference
 
-Schema snapshot: 2026-12-13T02:15:47.113Z. Names and keys are copied from PostgreSQL, without renaming.
+Schema snapshot: 2026-12-14T02:12:09.928Z. Names and keys are copied from PostgreSQL, without renaming.
 
 - [Accounts, groups, books and periods](classroom-database-relationships.svg)
+- [Book covers and series](book-metadata-database-relationships.svg)
+- [Student group transfer workflow](transfer-workflow-database-relationships.svg)
 - [Current classwork and submissions](classwork-database-relationships.svg)
 - [Legacy classwork and sessions](legacy-and-session-database-relationships.svg)
 
@@ -26,8 +28,22 @@ The generator exports SVGs, this reference and schema.json. On macOS it also exp
 | book_code | text | No | UQ |
 | book_pdf_key | text | Yes |  |
 | book_cover_key | text | Yes |  |
+| series_id | integer | Yes | FK |
+| book_cover_srcset | text | Yes |  |
+| book_cover_width | integer | Yes |  |
+| book_cover_height | integer | Yes |  |
 
+- Foreign key: (series_id) → book_series (series_id).
 - Unique: (book_code).
+
+## book_series
+
+| Column | PostgreSQL type | Nullable | Keys |
+| --- | --- | --- | --- |
+| series_id | integer | No | PK |
+| series_name | text | No | UQ |
+
+- Unique: (series_name).
 
 ## class_activities
 
@@ -173,6 +189,32 @@ The generator exports SVGs, this reference and schema.json. On macOS it also exp
 
 - Foreign key: (activity_id) → class_activities (activity_id).
 - Foreign key: (student_id) → users (user_id).
+
+## class_transfer_requests
+
+| Column | PostgreSQL type | Nullable | Keys |
+| --- | --- | --- | --- |
+| request_id | integer | No | PK |
+| student_id | integer | No | FK |
+| from_class_id | integer | No | FK |
+| to_class_id | integer | No | FK |
+| status | text | No |  |
+| request_reason | text | No |  |
+| requested_at | timestamp with time zone | No |  |
+| approved_by | integer | Yes | FK |
+| approved_at | timestamp with time zone | Yes |  |
+| completed_by | integer | Yes | FK |
+| completed_at | timestamp with time zone | Yes |  |
+| rejected_by | integer | Yes | FK |
+| rejected_at | timestamp with time zone | Yes |  |
+| rejection_reason | text | Yes |  |
+
+- Foreign key: (approved_by) → users (user_id).
+- Foreign key: (completed_by) → users (user_id).
+- Foreign key: (from_class_id) → classes (class_id).
+- Foreign key: (rejected_by) → users (user_id).
+- Foreign key: (student_id) → users (user_id).
+- Foreign key: (to_class_id) → classes (class_id).
 
 ## class_units
 

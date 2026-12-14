@@ -1,13 +1,15 @@
 import bcrypt from "bcrypt";
 import { timingSafeEqual } from "node:crypto";
 import { findUserByEmail } from "../models/userModel.js";
+import { getBookCovers } from "../models/bookModel.js";
 
 // Reopen the login dialog with an error.
-function loginError(res, status, email, message) {
+async function loginError(res, status, email, message) {
     return res.status(status).render("home", {
         title: "Sign in",
         loginEmail: email,
         loginError: message,
+        bookCovers: await getBookCovers(),
     });
 }
 

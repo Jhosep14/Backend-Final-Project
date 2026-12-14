@@ -1,7 +1,9 @@
 -- Optional, fictional demo records for a NEW English Land database.
 -- Apply schema.sql first. This refuses to seed a database containing records.
 -- Demo passwords are public: use these accounts only in a development database.
--- Activities, sessions, assessment URLs and storage keys are intentionally empty.
+-- Activities, sessions, assessment URLs and Supabase storage keys are empty.
+-- Cover metadata points to the existing images distributed in public/.
+-- Transfer requests start empty; use the student and admin forms to create them.
 
 BEGIN;
 
@@ -35,15 +37,27 @@ BEGIN
     INSERT INTO public.roles (role_id, role_name)
     VALUES (1, 'student'), (2, 'teacher'), (3, 'admin');
 
-    -- Codes match the existing local cover images. PDFs must be uploaded separately.
-    INSERT INTO public.book_info (book_name, book_level, book_code)
-    VALUES
-        ('Gateway to the World A1 - Student Book', 'A1', 'ENG-A1-001'),
-        ('Voices - Elementary - Student Book - A2', 'A2', 'ENG-A2-001'),
-        ('Voices - Intermediate Plus - Student Book - B1', 'B1', 'ENG-B1-001'),
-        ('Ready for B2 First - Student Book', 'B2', 'ENG-B2-001'),
-        ('Voices Advanced C1', 'C1', 'ENG-C1-001'),
-        ('Ready for C2 Proficiency', 'C2', 'ENG-C2-001');
+    INSERT INTO public.book_series (series_name)
+    VALUES ('Gateway'), ('Voices'), ('Ready For');
+
+    -- Codes and image paths match the existing local covers; upload PDFs separately.
+    INSERT INTO public.book_info
+        (book_name, book_level, book_code, series_id, book_cover_key,
+         book_cover_srcset, book_cover_width, book_cover_height)
+    SELECT metadata.title, metadata.level, metadata.code, series.series_id,
+        '/images/covers/' || metadata.filename || '.webp',
+        '/images/covers/' || metadata.filename || '-320.webp 320w, /images/covers/' ||
+            metadata.filename || '.webp ' || metadata.width || 'w',
+        metadata.width, metadata.height
+    FROM (VALUES
+        ('Gateway to the World A1 - Student Book', 'A1', 'ENG-A1-001', 'Gateway', 'gateway-a1', 425, 600),
+        ('Voices - Elementary - Student Book - A2', 'A2', 'ENG-A2-001', 'Voices', 'voices-a2', 480, 600),
+        ('Voices - Intermediate Plus - Student Book - B1', 'B1', 'ENG-B1-001', 'Voices', 'voices-b1', 464, 600),
+        ('Ready for B2 First - Student Book', 'B2', 'ENG-B2-001', 'Ready For', 'ready-b2', 426, 600),
+        ('Voices Advanced C1', 'C1', 'ENG-C1-001', 'Voices', 'voices-c1', 640, 854),
+        ('Ready for C2 Proficiency', 'C2', 'ENG-C2-001', 'Ready For', 'ready-c2', 640, 906)
+    ) AS metadata(title, level, code, series_name, filename, width, height)
+    JOIN public.book_series AS series ON series.series_name = metadata.series_name;
 
     SELECT book_id INTO STRICT a1_book_id
     FROM public.book_info WHERE book_code = 'ENG-A1-001';

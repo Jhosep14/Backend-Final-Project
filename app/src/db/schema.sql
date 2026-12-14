@@ -1,4 +1,4 @@
--- English Land: current public schema after migrations 001-007.
+-- English Land: current public schema after migrations 001-009.
 -- PostgreSQL 18+. Run once in a NEW database, then run seed.sql if desired.
 -- Historical migrations are already included; do not reapply them afterward.
 -- Contains no application records, credentials, storage objects, owners or grants.
@@ -22,6 +22,12 @@ $guard$;
 
 CREATE SCHEMA IF NOT EXISTS public;
 
+CREATE TABLE public.book_series (
+    series_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    series_name text NOT NULL UNIQUE
+        CHECK (char_length(btrim(series_name)) BETWEEN 1 AND 80)
+);
+
 --
 -- Name: book_info; Type: TABLE; Schema: public; Owner: -
 --
@@ -33,8 +39,14 @@ CREATE TABLE public.book_info (
     book_code text NOT NULL,
     book_pdf_key text,
     book_cover_key text,
+    series_id integer REFERENCES public.book_series (series_id) ON DELETE SET NULL,
+    book_cover_srcset text CHECK (char_length(btrim(book_cover_srcset)) > 0),
+    book_cover_width integer CHECK (book_cover_width > 0),
+    book_cover_height integer CHECK (book_cover_height > 0),
     CONSTRAINT book_info_book_level_check CHECK (((book_level)::text = ANY ((ARRAY['A1'::character varying, 'A2'::character varying, 'B1'::character varying, 'B2'::character varying, 'C1'::character varying, 'C2'::character varying])::text[])))
 );
+
+CREATE INDEX book_info_series_idx ON public.book_info (series_id);
 
 
 --
@@ -974,5 +986,52 @@ ALTER TABLE public.class_submissions ENABLE ROW LEVEL SECURITY;
 --
 
 ALTER TABLE public.class_units ENABLE ROW LEVEL SECURITY;
+
+
+-- Student group transfer workflow (migration 009).
+CREATE TABLE public.class_transfer_requests (
+    request_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    student_id integer NOT NULL REFERENCES public.users (user_id),
+    from_class_id integer NOT NULL REFERENCES public.classes (class_id),
+    to_class_id integer NOT NULL REFERENCES public.classes (class_id),
+    status text NOT NULL DEFAULT 'requested'
+        CHECK (status IN ('requested', 'approved', 'completed', 'rejected')),
+    request_reason text NOT NULL DEFAULT '' CHECK (char_length(request_reason) <= 1000),
+    requested_at timestamptz NOT NULL DEFAULT now(),
+    approved_by integer REFERENCES public.users (user_id),
+    approved_at timestamptz,
+    completed_by integer REFERENCES public.users (user_id),
+    completed_at timestamptz,
+    rejected_by integer REFERENCES public.users (user_id),
+    rejected_at timestamptz,
+    rejection_reason text CHECK (char_length(btrim(rejection_reason)) BETWEEN 1 AND 1000),
+    CONSTRAINT class_transfer_requests_different_groups CHECK (from_class_id <> to_class_id),
+    CONSTRAINT class_transfer_requests_actor_dates CHECK (
+        num_nonnulls(approved_by, approved_at) IN (0, 2)
+        AND num_nonnulls(completed_by, completed_at) IN (0, 2)
+        AND num_nonnulls(rejected_by, rejected_at, rejection_reason) IN (0, 3)
+    ),
+    CONSTRAINT class_transfer_requests_dates CHECK (
+        approved_at >= requested_at
+        AND completed_at >= approved_at
+        AND rejected_at >= COALESCE(approved_at, requested_at)
+    ),
+    CONSTRAINT class_transfer_requests_stage CHECK (
+        (status = 'requested' AND approved_at IS NULL AND completed_at IS NULL AND rejected_at IS NULL)
+        OR (status = 'approved' AND approved_at IS NOT NULL AND completed_at IS NULL AND rejected_at IS NULL)
+        OR (status = 'completed' AND approved_at IS NOT NULL AND completed_at IS NOT NULL AND rejected_at IS NULL)
+        OR (status = 'rejected' AND completed_at IS NULL AND rejected_at IS NOT NULL)
+    )
+);
+
+CREATE UNIQUE INDEX class_transfer_requests_active_student_idx
+    ON public.class_transfer_requests (student_id)
+    WHERE status IN ('requested', 'approved');
+CREATE INDEX class_transfer_requests_student_idx
+    ON public.class_transfer_requests (student_id, requested_at DESC, request_id DESC);
+CREATE INDEX class_transfer_requests_queue_idx
+    ON public.class_transfer_requests (status, requested_at, request_id);
+
+ALTER TABLE public.class_transfer_requests ENABLE ROW LEVEL SECURITY;
 
 COMMIT;

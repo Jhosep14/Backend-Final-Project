@@ -63,6 +63,9 @@
         <% } else { %>
           <p class="page-description mt-4">No class groups are available to your account yet.</p>
           <% } %>
+      <% if (isStudent && transferData) { %>
+        <%- include("dashboard/transfers/student") %>
+      <% } %>
     </main>
 
     <%- include("partials/footer") %>

@@ -1,0 +1,81 @@
+.transfer-list,
+.transfer-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+}
+
+.transfer-card {
+  min-width: 0;
+  max-width: 52rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-raised);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.transfer-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.transfer-stage {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-raised);
+  border-radius: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.transfer-stage[data-reached="true"] {
+  border-color: var(--color-contrast);
+  color: var(--color-text);
+}
+
+.transfer-stage[aria-current="step"] {
+  background: var(--color-contrast);
+  color: var(--color-page);
+  font-weight: 650;
+}
+
+.transfer-details {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.transfer-details > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 6rem) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.transfer-details dt {
+  color: var(--color-muted);
+}
+
+.transfer-note {
+  margin-top: 1rem;
+  white-space: pre-wrap;
+  font-size: 0.9375rem;
+}
+
+.transfer-form textarea {
+  min-height: 6rem;
+}
+
+.transfer-reject > summary {
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.transfer-reject > summary::marker {
+  color: var(--color-contrast);
+}

@@ -163,6 +163,7 @@ export async function getActivitiesPanel(scope) {
     const unitItems = items.rows.map(item => ({
         ...item,
         url: httpUrl(item.url),
+        embedUrl: item.type === "video" ? youtubeEmbed(item.url) : null,
         replies: item.type === "post" ? repliesByPost.get(item.id) ?? [] : [],
     })).sort((left, right) => left.createdAt - right.createdAt ||
         left.type.localeCompare(right.type) || left.id - right.id);
@@ -333,4 +334,26 @@ export async function getActivityDownload(scope, { kind, itemId, studentId }) {
     const values = kind === "submission" ? [itemId, studentId] : [itemId];
     const { rows } = await queryForClass(scope, downloads[kind], values);
     return rows[0] ?? null;
+}
+
+
+function youtubeEmbed(value) {
+    const href = httpUrl(value);
+    if (!href) return null;
+
+    const url = new URL(href);
+    const host = url.hostname.replace(/^www\./, "");
+    let id;
+
+    if (host === "youtu.be") {
+        id = url.pathname.slice(1);
+    } else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+        id = url.pathname === "/watch"
+            ? url.searchParams.get("v")
+            : url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})\/?$/)?.[1];
+    }
+
+    return /^[\w-]{11}$/.test(id ?? "")
+        ? `https://www.youtube-nocookie.com/embed/${id}`
+        : null;
 }

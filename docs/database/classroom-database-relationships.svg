@@ -4,7 +4,7 @@
 <rect width="1300" height="1490" rx="18" fill="#1b1b1d"/><rect width="1300" height="1490" rx="18" fill="url(#dots)" opacity=".6"/>
 <rect x="30" y="20" width="1240" height="90" rx="13" fill="#1b1b1d"/>
 <text x="46" y="57" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f6f6f7" text-anchor="start">Classroom database relationships</text>
-<text x="48" y="85" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c7c8ce" text-anchor="start">English Land / PostgreSQL · Schema checked 12 Dec 2026</text>
+<text x="48" y="85" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c7c8ce" text-anchor="start">English Land / PostgreSQL · Schema checked 13 Dec 2026</text>
 <text x="1254" y="85" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#d9dade" text-anchor="end">PK Primary key   FK Foreign key   UQ Unique   * Composite key</text>
 <path d="M346 212 H402 V282 H500" fill="none" stroke="#d9d9dd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>user_info (user_id) → users (user_id)</title></path>
 <path d="M820 318 H900 V487 H974" fill="none" stroke="#d9d9dd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>users (role_id) → roles (role_id)</title></path>
@@ -174,7 +174,7 @@
 <text x="514" y="908" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">assessment_url</text>
 </g>
 </g>
-<g data-table="book_info"><rect x="974" y="650" width="280" height="260" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<g data-table="book_info"><rect x="974" y="650" width="280" height="404" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
 <text x="1114" y="678" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">book_info</text>
 <path d="M975 694 H1253" stroke="#404148"/>
 <g data-column="book_id"><title>book_info.book_id: integer; not null</title>
@@ -201,6 +201,23 @@
 </g>
 <g data-column="book_cover_key"><title>book_info.book_cover_key: text; nullable</title>
 <text x="988" y="898" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_key</text>
+<path d="M975 910 H1253" stroke="#323238"/>
+</g>
+<g data-column="series_id"><title>book_info.series_id: integer; nullable</title>
+<text x="988" y="934" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">series_id</text>
+<text x="1242" y="933" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">FK</text>
+<path d="M975 946 H1253" stroke="#323238"/>
+</g>
+<g data-column="book_cover_srcset"><title>book_info.book_cover_srcset: text; nullable</title>
+<text x="988" y="970" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_srcset</text>
+<path d="M975 982 H1253" stroke="#323238"/>
+</g>
+<g data-column="book_cover_width"><title>book_info.book_cover_width: integer; nullable</title>
+<text x="988" y="1006" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_width</text>
+<path d="M975 1018 H1253" stroke="#323238"/>
+</g>
+<g data-column="book_cover_height"><title>book_info.book_cover_height: integer; nullable</title>
+<text x="988" y="1042" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_height</text>
 </g>
 </g>
 <g data-table="class_info"><rect x="46" y="1000" width="300" height="152" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
@@ -242,9 +259,10 @@
 <text x="988" y="1286" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">end_time</text>
 </g>
 </g>
-<rect x="30" y="1361" width="1240" height="121" rx="12" fill="#1b1b1d"/>
-<text x="46" y="1385" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">classes UQ*: (period_id, class_level, group_letter); class_level alone is not unique.</text>
-<text x="46" y="1412" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_periods UQ*: (academic_year, period_number). users UQ*: (user_id, role_id).</text>
-<text x="46" y="1439" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_schedule PK*: (class_id, weekday, start_time).</text>
-<text x="46" y="1466" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">teacher_info FK*: (teacher_id, role_id) → users (user_id, role_id).</text>
+<rect x="30" y="1334" width="1240" height="148" rx="12" fill="#1b1b1d"/>
+<text x="46" y="1358" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">classes UQ*: (period_id, class_level, group_letter); class_level alone is not unique.</text>
+<text x="46" y="1385" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_periods UQ*: (academic_year, period_number). users UQ*: (user_id, role_id).</text>
+<text x="46" y="1412" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">class_schedule PK*: (class_id, weekday, start_time).</text>
+<text x="46" y="1439" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">teacher_info FK*: (teacher_id, role_id) → users (user_id, role_id).</text>
+<text x="46" y="1466" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">book_info.series_id → book_series.series_id (see the book metadata diagram).</text>
 </svg>

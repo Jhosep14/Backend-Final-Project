@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780" role="img" aria-labelledby="title desc">
+<title id="title">Book covers and series</title><desc id="desc">Exact PostgreSQL column names and keys from the database schema. Asterisks identify composite keys. Foreign-key details are in tooltips and README.md.</desc>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#525258"/></pattern></defs>
+<rect width="1080" height="780" rx="18" fill="#1b1b1d"/><rect width="1080" height="780" rx="18" fill="url(#dots)" opacity=".6"/>
+<rect x="30" y="20" width="1020" height="90" rx="13" fill="#1b1b1d"/>
+<text x="46" y="57" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f6f6f7" text-anchor="start">Book covers and series</text>
+<text x="48" y="85" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#c7c8ce" text-anchor="start">English Land / PostgreSQL · Schema checked 13 Dec 2026</text>
+<text x="1034" y="85" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#d9dade" text-anchor="end">PK Primary key   FK Foreign key   UQ Unique   * Composite key</text>
+<path d="M486 428 H600 V212 H710" fill="none" stroke="#d9d9dd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><title>book_info (series_id) → book_series (series_id)</title></path>
+<text x="610" y="330" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#bfc8cc" text-anchor="start">series</text>
+<g data-table="book_info"><rect x="46" y="150" width="440" height="404" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<text x="266" y="178" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">book_info</text>
+<path d="M47 194 H485" stroke="#404148"/>
+<g data-column="book_id"><title>book_info.book_id: integer; not null</title>
+<text x="60" y="218" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_id</text>
+<text x="474" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">PK</text>
+<path d="M47 230 H485" stroke="#323238"/>
+</g>
+<g data-column="book_name"><title>book_info.book_name: text; not null</title>
+<text x="60" y="254" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_name</text>
+<path d="M47 266 H485" stroke="#323238"/>
+</g>
+<g data-column="book_level"><title>book_info.book_level: character varying; not null</title>
+<text x="60" y="290" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_level</text>
+<path d="M47 302 H485" stroke="#323238"/>
+</g>
+<g data-column="book_code"><title>book_info.book_code: text; not null</title>
+<text x="60" y="326" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_code</text>
+<text x="474" y="325" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">UQ</text>
+<path d="M47 338 H485" stroke="#323238"/>
+</g>
+<g data-column="book_pdf_key"><title>book_info.book_pdf_key: text; nullable</title>
+<text x="60" y="362" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_pdf_key</text>
+<path d="M47 374 H485" stroke="#323238"/>
+</g>
+<g data-column="book_cover_key"><title>book_info.book_cover_key: text; nullable</title>
+<text x="60" y="398" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_key</text>
+<path d="M47 410 H485" stroke="#323238"/>
+</g>
+<g data-column="series_id"><title>book_info.series_id: integer; nullable</title>
+<text x="60" y="434" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">series_id</text>
+<text x="474" y="433" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#a3ecf1" text-anchor="end">FK</text>
+<path d="M47 446 H485" stroke="#323238"/>
+</g>
+<g data-column="book_cover_srcset"><title>book_info.book_cover_srcset: text; nullable</title>
+<text x="60" y="470" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_srcset</text>
+<path d="M47 482 H485" stroke="#323238"/>
+</g>
+<g data-column="book_cover_width"><title>book_info.book_cover_width: integer; nullable</title>
+<text x="60" y="506" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_width</text>
+<path d="M47 518 H485" stroke="#323238"/>
+</g>
+<g data-column="book_cover_height"><title>book_info.book_cover_height: integer; nullable</title>
+<text x="60" y="542" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">book_cover_height</text>
+</g>
+</g>
+<g data-table="book_series"><rect x="710" y="150" width="324" height="116" rx="14" fill="#09090a" stroke="#b2b3ba" stroke-width="1.4"/>
+<text x="872" y="178" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f9f9fa" text-anchor="middle">book_series</text>
+<path d="M711 194 H1033" stroke="#404148"/>
+<g data-column="series_id"><title>book_series.series_id: integer; not null</title>
+<text x="724" y="218" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">series_id</text>
+<text x="1022" y="217" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">PK</text>
+<path d="M711 230 H1033" stroke="#323238"/>
+</g>
+<g data-column="series_name"><title>book_series.series_name: text; not null</title>
+<text x="724" y="254" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#ececf0" text-anchor="start">series_name</text>
+<text x="1022" y="253" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffd684" text-anchor="end">UQ</text>
+</g>
+</g>
+<rect x="30" y="651" width="1020" height="121" rx="12" fill="#1b1b1d"/>
+<text x="46" y="675" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">book_info.series_id → book_series.series_id; a book may have no series.</text>
+<text x="46" y="702" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">Cover files stay in public/ or at a public image URL; PostgreSQL stores the image metadata.</text>
+<text x="46" y="729" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">book_cover_srcset, book_cover_width and book_cover_height are optional.</text>
+<text x="46" y="756" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#c7c8ce" text-anchor="start">book_pdf_key remains the path inside the private Supabase book-pdfs bucket.</text>
+</svg>

@@ -82,6 +82,19 @@ const sheets = [
             "class_periods UQ*: (academic_year, period_number). users UQ*: (user_id, role_id).",
             "class_schedule PK*: (class_id, weekday, start_time).",
             "teacher_info FK*: (teacher_id, role_id) → users (user_id, role_id).",
+            "book_info.series_id → book_series.series_id (see the book metadata diagram).",
+        ],
+    },
+    {
+        file: "book-metadata-database-relationships.svg", title: "Book covers and series",
+        width: 1080, height: 780,
+        cards: [["book_info", 46, 150, 440], ["book_series", 710, 150, 324]],
+        edges: [["book_info", "book_series", "M486 428 H600 V212 H710", "series", 610, 330]],
+        notes: [
+            "book_info.series_id → book_series.series_id; a book may have no series.",
+            "Cover files stay in public/ or at a public image URL; PostgreSQL stores the image metadata.",
+            "book_cover_srcset, book_cover_width and book_cover_height are optional.",
+            "book_pdf_key remains the path inside the private Supabase book-pdfs bucket.",
         ],
     },
     {
@@ -109,6 +122,22 @@ const sheets = [
             "class_post_replies.student_id, class_post_submissions.student_id → users.user_id.",
             "class_materials FK*: (class_id, unit_id) → class_units (class_id, unit_id).",
             "class_units UQ*: (class_id, unit_id). class_post_submissions PK*: (post_id, student_id).",
+        ],
+    },
+    {
+        file: "transfer-workflow-database-relationships.svg", title: "Student group transfer workflow",
+        width: 1500, height: 1000,
+        cards: [["users", 46, 150, 300], ["class_transfer_requests", 550, 150, 430], ["classes", 1090, 150, 360]],
+        edges: [
+            ["class_transfer_requests", "users", "M550 248 H460 V212 H346", "student / admins", 350, 340],
+            ["class_transfer_requests", "classes", "M980 284 H1020 V212 H1090", "from", 985, 270],
+            ["class_transfer_requests", "classes", "M980 320 H1060 V212 H1090", "to", 985, 310],
+        ],
+        notes: [
+            "Stages: requested → approved → completed; requested or approved → rejected (with a reason).",
+            "student_id, approved_by, completed_by and rejected_by reference users.user_id; roles are checked by the server.",
+            "from_class_id and to_class_id reference classes.class_id. Only completion changes users.class_id.",
+            "One active (requested or approved) request per student. Approval, rejection and completion retain their actors and dates.",
         ],
     },
     {
@@ -199,6 +228,8 @@ function renderSheet(schema, sheet) {
 function reference(schema) {
     const lines = ["# Database reference", "", `Schema snapshot: ${schema.capturedAt}. Names and keys are copied from PostgreSQL, without renaming.`, "",
         "- [Accounts, groups, books and periods](classroom-database-relationships.svg)",
+        "- [Book covers and series](book-metadata-database-relationships.svg)",
+        "- [Student group transfer workflow](transfer-workflow-database-relationships.svg)",
         "- [Current classwork and submissions](classwork-database-relationships.svg)",
         "- [Legacy classwork and sessions](legacy-and-session-database-relationships.svg)", "",
         "The core diagram replaces the retired clearance table with class_periods. class_level is not individually unique. An asterisk means a column participates in a composite key; it is not necessarily unique by itself.", "",

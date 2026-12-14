@@ -1,8 +1,29 @@
 import pool from "../db/postgres.js";
-import { bookCovers } from "./bookCovers.js";
 
-// Your database currently has no series column.
-const seriesNames = ["Gateway", "Voices", "Ready For"];
+function bookCover(row) {
+  return row.coverKey ? {
+    src: row.coverKey,
+    srcset: row.coverSrcset,
+    width: row.coverWidth,
+    height: row.coverHeight,
+    title: row.recordTitle,
+  } : null;
+}
+
+// Public pages show cover metadata only, never PDF keys or signed book URLs.
+export async function getBookCovers() {
+  const { rows } = await pool.query(`
+    SELECT book_name AS "recordTitle",
+      NULLIF(btrim(book_cover_key), '') AS "coverKey",
+      NULLIF(btrim(book_cover_srcset), '') AS "coverSrcset",
+      book_cover_width AS "coverWidth", book_cover_height AS "coverHeight"
+    FROM public.book_info
+    WHERE NULLIF(btrim(book_cover_key), '') IS NOT NULL
+    ORDER BY book_level, book_id
+  `);
+
+  return rows.map(bookCover);
+}
 
 export async function getBooksForViewer({ userId, role }, bookId = null) {
   const { rows } = await pool.query(`
@@ -11,8 +32,14 @@ export async function getBooksForViewer({ userId, role }, bookId = null) {
       b.book_name AS "recordTitle",
       b.book_level AS level,
       b.book_code AS code,
-      NULLIF(btrim(b.book_pdf_key), '') AS "pdfKey"
+      NULLIF(btrim(b.book_pdf_key), '') AS "pdfKey",
+      NULLIF(btrim(b.book_cover_key), '') AS "coverKey",
+      NULLIF(btrim(b.book_cover_srcset), '') AS "coverSrcset",
+      b.book_cover_width AS "coverWidth",
+      b.book_cover_height AS "coverHeight",
+      s.series_name AS series
     FROM public.book_info AS b
+    LEFT JOIN public.book_series AS s ON s.series_id = b.series_id
     WHERE ($3::int IS NULL OR b.book_id = $3)
       AND (
         $1::text = 'admin'
@@ -31,21 +58,16 @@ export async function getBooksForViewer({ userId, role }, bookId = null) {
     ORDER BY b.book_level, b.book_id
   `, [role, userId, bookId]);
 
-  return rows.map((book) => {
-    const cover = bookCovers[book.code];
-    const title = cover && book.recordTitle === `${book.level} Student Book`
-      ? cover.title
-      : book.recordTitle;
-
-    return {
-      ...book,
-      title,
-      cover,
-      series: seriesNames.find((series) =>
-        title.toLowerCase().startsWith(series.toLowerCase())
-      ) ?? null,
-    };
-  });
+  return rows.map((row) => ({
+    id: row.id,
+    recordTitle: row.recordTitle,
+    title: row.recordTitle,
+    level: row.level,
+    code: row.code,
+    pdfKey: row.pdfKey,
+    series: row.series,
+    cover: bookCover(row),
+  }));
 }
 
 export function findBooks(

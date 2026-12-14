@@ -7,6 +7,7 @@
       <a href="#directory">Directory</a>
       <a href="#accounts">Accounts</a>
       <a href="#groups">Class groups</a>
+      <a href="#transfers">Transfer requests</a>
       <a href="#timetable">Timetable</a>
     </div>
   </nav>
@@ -14,13 +15,14 @@
   <div class="min-w-0">
     <header class="dashboard-heading">
       <h1 class="page-title">Admin dashboard</h1>
-      <p class="page-description mt-4">Look up class groups, teachers, and students.</p>
+      <p class="page-description mt-4">Manage accounts, class groups, and student transfer requests.</p>
     </header>
     <% if (!enabledForms.length) { %>
       <p class="admin-save-notice form-hint mt-5">You can browse the directory. Saving changes is currently unavailable.</p>
     <% } %>
 
     <%- include("admin/directory") %>
+    <%- include("transfers/admin") %>
 
     <section id="accounts" class="dashboard-section mt-10" aria-labelledby="accounts-heading">
       <h2 id="accounts-heading" class="page-section-title">Accounts</h2>
@@ -112,9 +114,10 @@
         </details>
 
         <details class="admin-operation">
-          <summary>Move a student to another group</summary>
+          <summary>Move a student directly</summary>
           <form class="admin-form grid gap-5" action="/admin-dashboard/groups/student" method="post">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <p class="form-hint">This moves the student immediately. Use Transfer requests to approve and complete a student's request.</p>
             <div class="grid gap-5 sm:grid-cols-2">
               <div class="form-field">
                 <label for="move-student-id">Student ID</label>

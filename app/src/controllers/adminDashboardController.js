@@ -3,12 +3,26 @@ import {
     AdminOperationError, getAdminDirectory, moveStudentToGroup,
     editProfile, createAccount, changeAccountRole, assignGroupTeacher, createGroup, editGroup,
 } from "../models/adminModel.js";
+import { getAdminTransferRequests } from "../models/transferModel.js";
 
 export async function showAdminDashboard(req, res) {
-    const directory = await getAdminDirectory();
-    res.render("dashboard/admin-dashboard", {
+    return renderAdminDashboard(req, res);
+}
+
+export async function renderAdminDashboard(req, res, { status = 200, transferError = "", transferForm = {} } = {}) {
+    const [directory, transferRequests] = await Promise.all([getAdminDirectory(), getAdminTransferRequests()]);
+    const transferMessages = {
+        approved: "Request approved. The student remains in their current group until completion.",
+        completed: "Transfer completed. The student is now enrolled in the requested group.",
+        rejected: "Transfer request rejected. The student's enrollment is unchanged.",
+    };
+    return res.status(status).render("dashboard/admin-dashboard", {
         title: "Admin dashboard",
         directory,
+        transferRequests,
+        transferError,
+        transferForm,
+        transferMessage: Object.hasOwn(transferMessages, req.query.transfer) ? transferMessages[req.query.transfer] : "",
         enabledForms: [
             "createAccount", "editProfile", "changeRole", "createGroup",
             "editGroup", "assignTeacher", "moveStudent",

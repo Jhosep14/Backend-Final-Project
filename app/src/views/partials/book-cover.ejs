@@ -1,3 +1,5 @@
-<img class="<%= imageClass %>" src="<%= cover.src %>" srcset="<%= cover.srcset %>" sizes="<%= sizes %>"
-  alt="<%= alt %>" width="<%= cover.width %>" height="<%= cover.height %>"
+<img class="<%= imageClass %>" src="<%= cover.src %>" alt="<%= alt %>"
+  <% if (cover.srcset) { %>srcset="<%= cover.srcset %>" sizes="<%= sizes %>"<% } %>
+  <% if (cover.width) { %>width="<%= cover.width %>"<% } %>
+  <% if (cover.height) { %>height="<%= cover.height %>"<% } %>
   <% if (lazy) { %>loading="lazy" decoding="async"<% } %>>

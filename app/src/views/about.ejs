@@ -57,7 +57,7 @@
     <section class="about-bookshelf" aria-labelledby="about-books-heading">
       <h2 id="about-books-heading" class="page-section-title">Course books</h2>
       <div class="about-cover-grid">
-        <% for (const cover of Object.values(bookCovers)) { %>
+        <% for (const cover of bookCovers) { %>
           <%- include("partials/book-cover", {
             cover, alt: cover.title + " student book", lazy: true, imageClass: "",
             sizes: "(max-width: 480px) 80px, (max-width: 850px) 105px, 125px",

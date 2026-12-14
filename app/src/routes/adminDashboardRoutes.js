@@ -5,11 +5,15 @@ import {
 } from "../controllers/adminDashboardController.js";
 import { requireRole } from "../middleware/roleAccess.js";
 import verifyFormToken from "../middleware/verifyFormToken.js";
+import { approveTransfer, completeTransfer, rejectTransfer } from "../controllers/transferController.js";
 
 const router = Router();
 
 router.use(requireRole("admin"));
 router.get("/", showAdminDashboard);
+router.post("/transfers/:requestId/approve", verifyFormToken, approveTransfer);
+router.post("/transfers/:requestId/complete", verifyFormToken, completeTransfer);
+router.post("/transfers/:requestId/reject", verifyFormToken, rejectTransfer);
 router.post("/accounts", verifyFormToken, saveAccount);
 router.post("/accounts/profile", verifyFormToken, saveAccountProfile);
 router.post("/accounts/role", verifyFormToken, saveAccountRole);

@@ -10,7 +10,10 @@ export async function showTeacherDashboard(req, res) {
     res.render("dashboard/teacher-dashboard", {
         title: "Teacher dashboard",
         classes,
-        group,
+        group: group ? {
+            ...group,
+            activitiesUrl: `/classroom/${group.id}/activities`,
+        } : null,
         resources,
     });
 }

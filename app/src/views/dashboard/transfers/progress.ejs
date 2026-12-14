@@ -1,0 +1,17 @@
+<% const transferStages = [
+  { label: "Requested", reached: true },
+  ...(request.status !== "rejected" || request.approvedAt ? [{ label: "Approved", reached: Boolean(request.approvedAt) }] : []),
+  request.status === "rejected"
+    ? { label: "Rejected", reached: true }
+    : { label: "Completed", reached: Boolean(request.completedAt) },
+];
+const currentStage = request.status === "rejected" ? "Rejected"
+  : request.status === "completed" ? "Completed"
+  : request.status === "approved" ? "Approved" : "Requested";
+%>
+<ol class="transfer-progress" aria-label="Transfer request stages">
+  <% for (const stage of transferStages) { %>
+    <li class="transfer-stage" data-reached="<%= stage.reached %>"
+      <% if (stage.label === currentStage) { %>aria-current="step"<% } %>><%= stage.label %></li>
+  <% } %>
+</ol>

@@ -1,0 +1,24 @@
+<% const transferDate = value => new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "America/Lima",
+}).format(value); %>
+<%- include("progress", { request }) %>
+<dl class="transfer-details">
+  <div><dt>From</dt><dd><%= request.fromName %></dd></div>
+  <div><dt>To</dt><dd><%= request.toName %></dd></div>
+  <div><dt>Requested</dt><dd><%= transferDate(request.requestedAt) %> (Lima)</dd></div>
+  <% if (request.approvedAt) { %>
+    <div><dt>Approved</dt><dd><%= transferDate(request.approvedAt) %> · <%= request.approvedByName %></dd></div>
+  <% } %>
+  <% if (request.completedAt) { %>
+    <div><dt>Completed</dt><dd><%= transferDate(request.completedAt) %> · <%= request.completedByName %></dd></div>
+  <% } %>
+  <% if (request.rejectedAt) { %>
+    <div><dt>Rejected</dt><dd><%= transferDate(request.rejectedAt) %> · <%= request.rejectedByName %></dd></div>
+  <% } %>
+</dl>
+<% if (request.reason) { %>
+  <p class="transfer-note"><strong>Student's reason:</strong> <%= request.reason %></p>
+<% } %>
+<% if (request.rejectionReason) { %>
+  <p class="transfer-note"><strong>Rejection reason:</strong> <%= request.rejectionReason %></p>
+<% } %>
